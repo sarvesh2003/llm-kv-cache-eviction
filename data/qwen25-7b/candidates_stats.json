@@ -1,0 +1,20 @@
+{
+  "tokenizer": "Qwen/Qwen2.5-7B-Instruct",
+  "n_train": 7000,
+  "limit": null,
+  "pool": 9417,
+  "pool_2hop": 8252,
+  "reasons": {
+    "ok": 6102,
+    "leak_bridge": 316,
+    "no_DB_match": 561,
+    "no_C_match": 1214,
+    "answer_in_question": 55,
+    "not_2hop": 1165,
+    "too_few_distractors": 4
+  },
+  "kept_by_split": {
+    "dev": 935,
+    "train": 5167
+  }
+}

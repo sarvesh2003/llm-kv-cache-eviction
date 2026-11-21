@@ -10,8 +10,9 @@ figures/. Runs other than main get a prefix, e.g. figures/smoke_fig2_outcomes_<m
   wrong rate. One figure per model.
 - Fig 3 (decomposition forest plot): residue and gap effects on wrong (left) and IDK
   (right) with 95% CIs; rows are model x order x target.
-- Fig 5 (error sources): added together with src.error_analysis, which writes the
-  stats/error_sources.csv it is drawn from.
+- Fig 5 (error sources): share of wrong answers by source under E-DEL, E-DKP and E-EVI in
+  each order, one panel per model, from stats/error_sources.csv (src.error_analysis).
+  Skipped for a model without that file.
 """
 import argparse
 from pathlib import Path
@@ -28,6 +29,11 @@ EFFECT_STYLE = {"residue": ("#0072B2", "o"), "gap": ("#E69F00", "s")}
 STACK = ("wrong", "idk", "correct")                                          # bottom to top
 LABEL = {"wrong": "Wrong", "idk": "I don't know", "correct": "Correct"}
 ORDERS, TARGETS = ("aft", "bef"), ("E", "C")
+SOURCE_STYLE = {"bridge_entity": ("#0072B2", "Bridge entity"),
+                "bridge_para": ("#56B4E9", "Bridge paragraph"),
+                "evidence_text": ("#CC79A7", "Evidence text (exploratory)"),
+                "distractor": ("#E69F00", "Distractor"),
+                "nowhere": ("#BBBBBB", "Nowhere in context")}
 
 plt.rcParams.update({"font.size": 8, "axes.titlesize": 9, "axes.labelsize": 8,
                      "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8,
@@ -107,6 +113,33 @@ def fig3_decomposition(contrasts):
     return fig
 
 
+def fig5_error_sources(tables):
+    """tables: {model: error_sources DataFrame}. Stacked share of wrong answers by source."""
+    conds = [f"{o}-E-{m}" for o in ORDERS for m in ("DEL", "DKP", "EVI")]
+    fig, axes = plt.subplots(1, len(tables), figsize=(3.6 * len(tables), 3.4), sharey=True, squeeze=False)
+    for ax, (model, T) in zip(axes[0], tables.items()):
+        x, bottom = np.arange(len(conds)), np.zeros(len(conds))
+        for src, (color, label) in SOURCE_STYLE.items():
+            h = np.array([100 * float(r["share"].iloc[0]) if len(r) and pd.notna(r["share"].iloc[0]) else 0.0
+                          for r in (T[(T["cond"] == c) & (T["source"] == src)] for c in conds)])
+            ax.bar(x, h, 0.65, bottom=bottom, color=color, label=label, edgecolor="white", linewidth=0.5)
+            bottom += h
+        for xi, c in zip(x, conds):
+            n = T.loc[T["cond"] == c, "n_wrong"]
+            ax.text(xi, 101.5, f"n={int(n.iloc[0]) if len(n) else 0}", ha="center", va="bottom", fontsize=8)
+        ax.axvline(2.5, color="black", lw=0.6, ls=":")
+        ax.set_xticks(x, conds, rotation=25, ha="right")
+        ax.set_ylim(0, 110)
+        ax.set_yticks(range(0, 101, 20))
+        ax.set_title(model, pad=14)
+        if ax is axes[0, 0]:
+            ax.set_ylabel("Wrong answers by source (%)")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles[::-1], labels[::-1], loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout()
+    return fig
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Figures 2, 3 and 5 from the stats CSVs.")
     ap.add_argument("--models", nargs="+", required=True)
@@ -115,15 +148,20 @@ def main(argv=None):
     ap.add_argument("--out", default="figures")
     a = ap.parse_args(argv)
 
-    out_dir, pre, written, all_contrasts = Path(a.out), _prefix(a.run), [], []
+    out_dir, pre, written, all_contrasts, err = Path(a.out), _prefix(a.run), [], [], {}
     for m in a.models:
         stats_dir = Path(a.results) / m / a.run / "stats"
         rates = pd.read_csv(stats_dir / "rates.csv")
         all_contrasts.append(pd.read_csv(stats_dir / "contrasts.csv"))
         written += _save(fig2_outcomes(rates, m), out_dir, f"{pre}fig2_outcomes_{m}")
-    print("Fig 5 skipped: it is drawn from stats/error_sources.csv, which src.error_analysis adds")
+        if (stats_dir / "error_sources.csv").exists():
+            err[m] = pd.read_csv(stats_dir / "error_sources.csv")
+        else:
+            print(f"{m}: no Fig 5 panel ({stats_dir / 'error_sources.csv'} missing; run src.error_analysis)")
     written += _save(fig3_decomposition(pd.concat(all_contrasts, ignore_index=True)),
                      out_dir, f"{pre}fig3_decomposition")
+    if err:
+        written += _save(fig5_error_sources(err), out_dir, f"{pre}fig5_error_sources")
     for p in written:
         print(f"wrote {p}")
     return written
