@@ -195,12 +195,12 @@ def main(argv=None):
     T, S = source_table(df, a.model, a.run), bridge_shift(df, a.model, a.run)
     stats_dir = run_dir / "stats"
     stats_dir.mkdir(parents=True, exist_ok=True)
-    T.to_csv(stats_dir / "error_sources.csv", index=False)
-    S.to_csv(stats_dir / "bridge_shift.csv", index=False)
+    T.to_csv(stats_dir / "error_sources.csv", index=False, lineterminator="\n")      # LF on every OS
+    S.to_csv(stats_dir / "bridge_shift.csv", index=False, lineterminator="\n")
     sample = check_sample(rows, recs, set(zip(df["qid"], df["cond"])), a.sample)
     with open(stats_dir / "error_check_sample.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["qid", "cond", "pred", "err_source", "flags", "bridge_entity",
-                                          "answer", "human_source", "classifier_correct"])
+                                          "answer", "human_source", "classifier_correct"], lineterminator="\n")
         w.writeheader()
         w.writerows(sample)
 

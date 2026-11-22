@@ -361,17 +361,17 @@ def write_reports(per_model, results, data_root, manual_path, run="main"):
         sm.append(f"- not available yet (`{manual_path}`)")
     sm.append("")
 
-    (results / "verdicts.md").write_text("\n".join(vd), encoding="utf-8")
-    (results / "summary.md").write_text("\n".join(sm), encoding="utf-8")
+    (results / "verdicts.md").write_text("\n".join(vd), encoding="utf-8", newline="\n")    # LF on every OS
+    (results / "summary.md").write_text("\n".join(sm), encoding="utf-8", newline="\n")
     return results / "verdicts.md", results / "summary.md"
 
 
 def save_tables(stats_dir, tables):
     stats_dir.mkdir(parents=True, exist_ok=True)
     for name, t in tables.items():
-        t.to_csv(stats_dir / f"{name}.csv", index=False)
+        t.to_csv(stats_dir / f"{name}.csv", index=False, lineterminator="\n")
         (stats_dir / f"{name}.tex").write_text(
-            t.to_latex(index=False, float_format="%.3f", escape=True, na_rep=""), encoding="utf-8")
+            t.to_latex(index=False, float_format="%.3f", escape=True, na_rep=""), encoding="utf-8", newline="\n")
 
 
 # --------------------------------------------------------------------------- CLI

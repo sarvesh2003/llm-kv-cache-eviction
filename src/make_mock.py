@@ -66,7 +66,7 @@ def main(argv=None):
     out_dir = os.path.join(a.results, a.model, a.run)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "graded.jsonl")
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.writelines(json.dumps(r) + "\n" for r in rows)
     print(f"wrote {len(rows)} rows ({a.n} questions x 14 conditions) to {path}")
     return path
