@@ -1,0 +1,13 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:50<02:30, 50.15s/it]Loading checkpoint shards:  50%|█████     | 2/4 [01:08<01:02, 31.39s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [01:28<00:26, 26.27s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:42<00:00, 21.33s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:42<00:00, 25.59s/it]
+`torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to eager attention. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+{
+ "V3": true,
+ "V1": true,
+ "V2": true,
+ "V4_V5": true,
+ "V6": true,
+ "V8": true,
+ "V9": false,
+ "ALL_PASS": false
+}
