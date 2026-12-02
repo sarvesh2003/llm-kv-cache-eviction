@@ -1,0 +1,47 @@
+commit 6769167 (Merge Prakash's frozen grader and final Llama filtered set (c4d230b))
+torch 2.8.0+cu129 | transformers 4.51.3
+data: 551 questions, sha256 529f96e4582a571d
+path: Qwen/Qwen2.5-7B-Instruct
+== bugcheck start 22:24:35
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:50<02:30, 50.15s/it]Loading checkpoint shards:  50%|█████     | 2/4 [01:08<01:02, 31.39s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [01:28<00:26, 26.27s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:42<00:00, 21.33s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:42<00:00, 25.59s/it]
+`torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to eager attention. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+{
+ "V3": true,
+ "V1": true,
+ "V2": true,
+ "V4_V5": true,
+ "V6": true,
+ "V8": true,
+ "V9": false,
+ "ALL_PASS": false
+}
+== pilot start 22:28:06
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:15<00:45, 15.10s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:29<00:28, 14.49s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:41<00:13, 13.58s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:54<00:00, 13.14s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:54<00:00, 13.53s/it]
+`torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to eager attention. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+[1/20] 2hop__128436_368521 5.9s peak 14916 MB
+[2/20] 2hop__130410_85298 5.1s peak 14895 MB
+[3/20] 2hop__776666_476099 5.4s peak 14878 MB
+[4/20] 2hop__46704_5225 7.4s peak 15139 MB
+[5/20] 2hop__11167_11226 5.7s peak 15007 MB
+[6/20] 2hop__34948_67150 7.5s peak 15308 MB
+[7/20] 2hop__123210_700310 5.9s peak 15043 MB
+[8/20] 2hop__677070_45731 5.5s peak 14927 MB
+[9/20] 2hop__215124_83837 5.8s peak 15097 MB
+[10/20] 2hop__129019_11427 6.4s peak 15012 MB
+[11/20] 2hop__684109_351187 8.1s peak 14866 MB
+[12/20] 2hop__466700_214359 6.9s peak 14863 MB
+[13/20] 2hop__318658_85098 9.3s peak 15183 MB
+[14/20] 2hop__591982_680902 7.4s peak 14931 MB
+[15/20] 2hop__434277_127375 6.4s peak 15091 MB
+[16/20] 2hop__3443_86598 6.4s peak 15097 MB
+[17/20] 2hop__529887_4018 5.8s peak 14915 MB
+[18/20] 2hop__459291_127375 6.2s peak 14931 MB
+[19/20] 2hop__846291_26382 6.0s peak 14902 MB
+[20/20] 2hop__52445_66376 6.9s peak 15271 MB
+PILOT_EXIT=0
+results/qwen25-7b/pilot: 20 questions, 280 rows, 0 failed questions in errors.jsonl
+PASS
+tar: results/qwen25-7b/pilot: file changed as we read it
+CHECKS_DONE 22:31:23
