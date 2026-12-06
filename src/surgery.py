@@ -2,7 +2,7 @@ import copy, hashlib, time
 from contextlib import contextmanager
 import torch
 from transformers import DynamicCache
-from src.stubs import assemble
+from src.prompts import assemble
 
 ORDERS, TARGETS, METHODS = ("aft", "bef"), ("E", "C"), ("DEL", "DKP", "EVI")
 CONDITIONS = [f"{o}-FULL" for o in ORDERS] + \

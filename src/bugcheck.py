@@ -1,7 +1,7 @@
 import argparse, copy, json, os, statistics
 import torch, yaml
 from transformers import AutoTokenizer, AutoModelForCausalLM
-from src.stubs import tokenize_record, assemble
+from src.prompts import tokenize_record, assemble
 from src.surgery import prefill, evict, forward, finish, run_question, kv_pairs
 from src import runlog
 

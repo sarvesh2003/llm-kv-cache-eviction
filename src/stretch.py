@@ -1,7 +1,7 @@
 import argparse, copy, json, os
 import torch, yaml, kvpress
 from transformers import AutoTokenizer, AutoModelForCausalLM
-from src.stubs import tokenize_record, assemble
+from src.prompts import tokenize_record, assemble
 from src.surgery import prefill, finish, kv_pairs, kv_bytes_per_token
 from src import runlog
 

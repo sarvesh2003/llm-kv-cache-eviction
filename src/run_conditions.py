@@ -2,7 +2,8 @@ import argparse, json, os, time, traceback
 from collections import Counter
 import torch, yaml
 from transformers import AutoTokenizer, AutoModelForCausalLM
-from src.stubs import tokenize_record, normalize
+from src.prompts import tokenize_record
+from src.grade import normalize
 from src.surgery import run_question
 from src import runlog
 

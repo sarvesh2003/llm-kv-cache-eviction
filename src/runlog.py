@@ -1,6 +1,6 @@
 import hashlib, json, os, platform, socket, subprocess, sys, time, uuid
 import torch, transformers
-from src import stubs as prompts
+from src import prompts
 
 
 def now():
