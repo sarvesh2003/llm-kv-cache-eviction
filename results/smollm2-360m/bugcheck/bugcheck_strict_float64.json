@@ -1,0 +1,193 @@
+{
+ "model": "smollm2-360m",
+ "strict": true,
+ "n": 30,
+ "verdict": {
+  "V3": true,
+  "ALL_PASS": true
+ },
+ "results": {
+  "V3": [
+   {
+    "qid": "2hop__128801_205185",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__143852_619679",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__424228_217649",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__711946_269414",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__650350_523858",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__378822_217649",
+    "max_kv_diff": 2.5259043834324757e-06,
+    "margin_diff": 1.5459954738616943e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__130701_66214",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__145110_861627",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__128806_205185",
+    "max_kv_diff": 8.881784197001252e-16,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__714379_160851",
+    "max_kv_diff": 2.671978466040059e-06,
+    "margin_diff": 7.152557373046875e-07,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__481784_523858",
+    "max_kv_diff": 3.2535646852238642e-06,
+    "margin_diff": 3.0994415283203125e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__840624_160851",
+    "max_kv_diff": 2.248616080890997e-06,
+    "margin_diff": 1.9073486328125e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__333736_160851",
+    "max_kv_diff": 2.5782980213051587e-06,
+    "margin_diff": 1.1920928955078125e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__144415_389390",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__575188_342798",
+    "max_kv_diff": 3.42541440545574e-06,
+    "margin_diff": 3.159046173095703e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__145028_126070",
+    "max_kv_diff": 2.572141233336822e-08,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__496817_701819",
+    "max_kv_diff": 2.6497966141292295e-06,
+    "margin_diff": 9.5367431640625e-07,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__130669_607800",
+    "max_kv_diff": 3.625545415442133e-06,
+    "margin_diff": 1.0728836059570312e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__518781_406192",
+    "max_kv_diff": 3.0650330922199487e-06,
+    "margin_diff": 3.874301910400391e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__623501_297043",
+    "max_kv_diff": 3.4044284795697877e-06,
+    "margin_diff": 1.430511474609375e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__631861_160851",
+    "max_kv_diff": 3.892565164420603e-06,
+    "margin_diff": 1.5497207641601562e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__341958_406192",
+    "max_kv_diff": 2.2541345945370495e-06,
+    "margin_diff": 4.3213367462158203e-07,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__340854_60047",
+    "max_kv_diff": 3.9226519543689164e-06,
+    "margin_diff": 2.5033950805664062e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__143763_619679",
+    "max_kv_diff": 2.3681170682188224e-06,
+    "margin_diff": 9.5367431640625e-07,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__224297_815069",
+    "max_kv_diff": 4.715834503343785e-06,
+    "margin_diff": 2.6226043701171875e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__130605_47465",
+    "max_kv_diff": 3.1042248149759644e-06,
+    "margin_diff": 9.55536961555481e-07,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__125874_516176",
+    "max_kv_diff": 2.4817835058144055e-06,
+    "margin_diff": 2.1457672119140625e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__409166_152023",
+    "max_kv_diff": 2.6667372310384962e-06,
+    "margin_diff": 1.1920928955078125e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__363216_787353",
+    "max_kv_diff": 2.9647786039532775e-06,
+    "margin_diff": 1.2293457984924316e-07,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__228219_62031",
+    "max_kv_diff": 2.8613191158655127e-06,
+    "margin_diff": 1.1920928955078125e-07,
+    "same_pred": true
+   }
+  ]
+ }
+}

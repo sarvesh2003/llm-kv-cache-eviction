@@ -1,0 +1,193 @@
+{
+ "model": "qwen25-05b",
+ "strict": true,
+ "n": 30,
+ "verdict": {
+  "V3": true,
+  "ALL_PASS": true
+ },
+ "results": {
+  "V3": [
+   {
+    "qid": "2hop__128801_205185",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__143852_619679",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__424228_217649",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__711946_269414",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__650350_523858",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__378822_217649",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__130701_66214",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__145110_861627",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__128806_205185",
+    "max_kv_diff": 3.8977537630824344e-07,
+    "margin_diff": 9.5367431640625e-07,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__714379_160851",
+    "max_kv_diff": 2.3041252021904768e-06,
+    "margin_diff": 1.430511474609375e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__481784_523858",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__840624_160851",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__333736_160851",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__144415_389390",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__575188_342798",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__145028_126070",
+    "max_kv_diff": 2.0349485669868272e-06,
+    "margin_diff": 5.841255187988281e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__496817_701819",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__130669_607800",
+    "max_kv_diff": 1.3408052446095553e-11,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__518781_406192",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__623501_297043",
+    "max_kv_diff": 2.8569115890775265e-06,
+    "margin_diff": 2.384185791015625e-07,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__631861_160851",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__341958_406192",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__340854_60047",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__143763_619679",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__224297_815069",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__130605_47465",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__125874_516176",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__409166_152023",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__363216_787353",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__228219_62031",
+    "max_kv_diff": 5.684341886080802e-14,
+    "margin_diff": 0.0,
+    "same_pred": true
+   }
+  ]
+ }
+}

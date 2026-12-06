@@ -1,0 +1,69 @@
+{
+  "run_id": "20261206-105320-cd91e5",
+  "started_utc": "2026-12-06T15:53:20Z",
+  "argv": [
+    "/mnt/d/GenAI - Final Project Submission/src/bugcheck.py",
+    "--model",
+    "smollm2-360m",
+    "--data",
+    "data/llama31-8b/candidates.jsonl",
+    "--n",
+    "30",
+    "--shortest",
+    "--strict",
+    "--dtype",
+    "float64"
+  ],
+  "args": {
+    "model": "smollm2-360m",
+    "data": "data/llama31-8b/candidates.jsonl",
+    "n": 30,
+    "shortest": true,
+    "strict": true,
+    "device": "cuda",
+    "dtype": "float64"
+  },
+  "config": {
+    "name": "smollm2-360m",
+    "path": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "dtype": "bfloat16",
+    "max_new_tokens": 32,
+    "seed": 1234
+  },
+  "run_cfg": {
+    "max_new_tokens": 32,
+    "attn_diag": true,
+    "alias_cap": 3,
+    "hidden_layers": [
+      8,
+      16,
+      24,
+      32
+    ]
+  },
+  "git_commit": "9e5841563dec89f6f9db959c1b22e95b8a69f86d",
+  "git_dirty": true,
+  "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "tokenizer_class": "GPT2TokenizerFast",
+  "dtype": "torch.float64",
+  "attn_impl": "eager",
+  "n_layers": 32,
+  "n_kv_heads": 5,
+  "torch": "2.15.0+cu132",
+  "transformers": "4.51.3",
+  "cuda": "13.2",
+  "python": "3.11.17",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_mem_gb": 8.0,
+  "host": "DESKTOP-LMKL2BU",
+  "runpod_pod_id": null,
+  "data_path": "data/llama31-8b/candidates.jsonl",
+  "data_sha256": "f7ea2cc49f88e0d39e1e6f0209887e8edae25716e5f90aad27edd9b10c8919e3",
+  "prompts": {
+    "INSTRUCTION": "Read the passages below and answer the question that follows. Use only information stated in the passages. If the passages do not contain the answer, reply exactly: I don't know",
+    "PARA_FMT": "Title: {title}\n{text}\n\n",
+    "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
+    "IDK_STRING": "I don't know"
+  }
+}

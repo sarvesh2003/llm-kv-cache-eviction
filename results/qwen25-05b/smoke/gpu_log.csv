@@ -1,4 +1,6 @@
 timestamp, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz]
-2026/12/05 22:19:00.278, NVIDIA GeForce RTX 4060 Laptop GPU, 1327 MiB, 8188 MiB, 0 %, 50, 12.15 W, 2010 MHz
-2026/12/05 22:19:30.189, NVIDIA GeForce RTX 4060 Laptop GPU, 1397 MiB, 8188 MiB, 42 %, 59, 33.26 W, 2520 MHz
-2026/12/05 22:20:00.333, NVIDIA GeForce RTX 4060 Laptop GPU, 1403 MiB, 8188 MiB, 43 %, 62, 32.65 W, 2520 MHz
+2026/12/06 10:43:30.906, NVIDIA GeForce RTX 4060 Laptop GPU, 1307 MiB, 8188 MiB, 0 %, 47, 11.02 W, 2010 MHz
+2026/12/06 10:44:00.923, NVIDIA GeForce RTX 4060 Laptop GPU, 1427 MiB, 8188 MiB, 26 %, 53, 25.61 W, 2535 MHz
+2026/12/06 10:44:30.934, NVIDIA GeForce RTX 4060 Laptop GPU, 1452 MiB, 8188 MiB, 22 %, 55, 29.33 W, 2535 MHz
+2026/12/06 10:45:00.944, NVIDIA GeForce RTX 4060 Laptop GPU, 1452 MiB, 8188 MiB, 30 %, 56, 25.95 W, 2535 MHz
+2026/12/06 10:45:30.955, NVIDIA GeForce RTX 4060 Laptop GPU, 1452 MiB, 8188 MiB, 28 %, 59, 30.97 W, 2535 MHz
