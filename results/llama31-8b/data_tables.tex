@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Stage & $N$ \\
+\midrule
+MuSiQue-Ans 2-hop items (dev + train sample) & 8,252 \\
+Candidates (leak-free, length-matched layouts built) & 6,173 \\
+Closed-book (whole question) not correct & 5,717 \\
+Closed-book (hop-2 question) not correct & 4,237 \\
+Full context correct (aft) & 952 \\
+Full context correct (bef) & 709 \\
+Final filtered set (shuffled, cap 600) & 600 \\
+\bottomrule
+\end{tabular}
+\caption{Filtering funnel for llama31-8b.}
+\label{tab:funnel}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Segment & Mean & SD \\
+\midrule
+E & 107.2 & 53.9 \\
+B & 95.7 & 46.4 \\
+DB & 95.7 & 46.4 \\
+C & 107.1 & 53.8 \\
+10 paragraphs & 1089.2 & 258.0 \\
+whole prompt & 1202.9 & 259.0 \\
+\bottomrule
+\end{tabular}
+\caption{Token lengths (llama31-8b tokenizer, $N=600$).}
+\label{tab:lengths}
+\end{table}

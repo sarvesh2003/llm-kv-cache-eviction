@@ -1,20 +1,20 @@
 {
   "tokenizer": "unsloth/Llama-3.1-8B-Instruct",
-  "n_train": 3000,
+  "n_train": 7000,
   "limit": null,
-  "pool": 5417,
-  "pool_2hop": 4252,
+  "pool": 9417,
+  "pool_2hop": 8252,
   "reasons": {
-    "ok": 3185,
-    "leak_bridge": 169,
-    "no_DB_match": 290,
-    "no_C_match": 571,
-    "answer_in_question": 34,
+    "ok": 6173,
+    "leak_bridge": 316,
+    "no_DB_match": 529,
+    "no_C_match": 1175,
+    "answer_in_question": 55,
     "not_2hop": 1165,
-    "too_few_distractors": 3
+    "too_few_distractors": 4
   },
   "kept_by_split": {
     "dev": 936,
-    "train": 2249
+    "train": 5237
   }
 }
