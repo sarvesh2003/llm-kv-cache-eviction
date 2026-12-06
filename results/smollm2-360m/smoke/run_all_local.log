@@ -1,0 +1,19 @@
+{
+ "V3": false,
+ "ALL_PASS": false
+}
+{
+ "V3": true,
+ "ALL_PASS": true
+}
+`torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to eager attention. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+{
+ "V3": false,
+ "V1": true,
+ "V2": true,
+ "V4_V5": true,
+ "V6": true,
+ "V8": true,
+ "V9": false,
+ "ALL_PASS": false
+}

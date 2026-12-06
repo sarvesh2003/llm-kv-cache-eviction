@@ -1,0 +1,9 @@
+model,outcome,target,did,ci_lo,ci_hi,n
+smollm2-360m,wrong,E,0.2,0.0,0.6,5
+smollm2-360m,wrong,C,0.2,0.0,0.6,5
+smollm2-360m,idk,E,-0.2,-0.6,0.0,5
+smollm2-360m,idk,C,-0.2,-0.6,0.0,5
+smollm2-360m,correct,E,0.0,0.0,0.0,5
+smollm2-360m,correct,C,0.0,0.0,0.0,5
+smollm2-360m,margin,E,-0.07146429828135296,-0.41303034662851135,0.28741247531143016,5
+smollm2-360m,margin,C,0.11039054327702616,-0.13554766555607783,0.3634440051027923,5

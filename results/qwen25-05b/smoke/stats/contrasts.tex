@@ -1,0 +1,54 @@
+\begin{tabular}{lllllllrrrrrrrrrr}
+\toprule
+model & outcome & order & target & effect & cond\_a & cond\_b & mean\_a & mean\_b & diff & ci\_lo & ci\_hi & n & n10 & n01 & p & p\_holm \\
+\midrule
+qwen25-05b & wrong & aft & E & total & aft-E-EVI & aft-E-DEL & 0.200 & 0.400 & -0.200 & -0.600 & 0.000 & 5 & 0.000 & 1.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & aft & E & residue & aft-E-EVI & aft-E-DKP & 0.200 & 0.200 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & aft & E & gap & aft-E-DKP & aft-E-DEL & 0.200 & 0.400 & -0.200 & -0.600 & 0.000 & 5 & 0.000 & 1.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & aft & C & total & aft-C-EVI & aft-C-DEL & 0.200 & 0.200 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & aft & C & residue & aft-C-EVI & aft-C-DKP & 0.200 & 0.200 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & aft & C & gap & aft-C-DKP & aft-C-DEL & 0.200 & 0.200 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & bef & E & total & bef-E-EVI & bef-E-DEL & 0.400 & 0.400 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & bef & E & residue & bef-E-EVI & bef-E-DKP & 0.400 & 0.400 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & bef & E & gap & bef-E-DKP & bef-E-DEL & 0.400 & 0.400 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & bef & C & total & bef-C-EVI & bef-C-DEL & 0.400 & 0.400 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & bef & C & residue & bef-C-EVI & bef-C-DKP & 0.400 & 0.200 & 0.200 & 0.000 & 0.600 & 5 & 1.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & wrong & bef & C & gap & bef-C-DKP & bef-C-DEL & 0.200 & 0.400 & -0.200 & -0.600 & 0.000 & 5 & 0.000 & 1.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & aft & E & total & aft-E-EVI & aft-E-DEL & 0.800 & 0.600 & 0.200 & 0.000 & 0.600 & 5 & 1.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & aft & E & residue & aft-E-EVI & aft-E-DKP & 0.800 & 0.800 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & aft & E & gap & aft-E-DKP & aft-E-DEL & 0.800 & 0.600 & 0.200 & 0.000 & 0.600 & 5 & 1.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & aft & C & total & aft-C-EVI & aft-C-DEL & 0.800 & 0.800 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & aft & C & residue & aft-C-EVI & aft-C-DKP & 0.800 & 0.800 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & aft & C & gap & aft-C-DKP & aft-C-DEL & 0.800 & 0.800 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & bef & E & total & bef-E-EVI & bef-E-DEL & 0.600 & 0.600 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & bef & E & residue & bef-E-EVI & bef-E-DKP & 0.600 & 0.600 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & bef & E & gap & bef-E-DKP & bef-E-DEL & 0.600 & 0.600 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & bef & C & total & bef-C-EVI & bef-C-DEL & 0.600 & 0.600 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & bef & C & residue & bef-C-EVI & bef-C-DKP & 0.600 & 0.600 & 0.000 & -0.600 & 0.600 & 5 & 1.000 & 1.000 & 1.000 & 1.000 \\
+qwen25-05b & idk & bef & C & gap & bef-C-DKP & bef-C-DEL & 0.600 & 0.600 & 0.000 & -0.600 & 0.600 & 5 & 1.000 & 1.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & aft & E & total & aft-E-EVI & aft-E-DEL & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & aft & E & residue & aft-E-EVI & aft-E-DKP & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & aft & E & gap & aft-E-DKP & aft-E-DEL & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & aft & C & total & aft-C-EVI & aft-C-DEL & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & aft & C & residue & aft-C-EVI & aft-C-DKP & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & aft & C & gap & aft-C-DKP & aft-C-DEL & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & bef & E & total & bef-E-EVI & bef-E-DEL & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & bef & E & residue & bef-E-EVI & bef-E-DKP & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & bef & E & gap & bef-E-DKP & bef-E-DEL & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & bef & C & total & bef-C-EVI & bef-C-DEL & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 5 & 0.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & bef & C & residue & bef-C-EVI & bef-C-DKP & 0.000 & 0.200 & -0.200 & -0.600 & 0.000 & 5 & 0.000 & 1.000 & 1.000 & 1.000 \\
+qwen25-05b & correct & bef & C & gap & bef-C-DKP & bef-C-DEL & 0.200 & 0.000 & 0.200 & 0.000 & 0.600 & 5 & 1.000 & 0.000 & 1.000 & 1.000 \\
+qwen25-05b & margin & aft & E & total & aft-E-EVI & aft-E-DEL & -25.402 & -25.465 & 0.063 & -0.595 & 0.940 & 5 &  &  &  &  \\
+qwen25-05b & margin & aft & E & residue & aft-E-EVI & aft-E-DKP & -25.402 & -25.379 & -0.023 & -0.800 & 1.017 & 5 &  &  &  &  \\
+qwen25-05b & margin & aft & E & gap & aft-E-DKP & aft-E-DEL & -25.379 & -25.465 & 0.086 & -0.153 & 0.324 & 5 &  &  &  &  \\
+qwen25-05b & margin & aft & C & total & aft-C-EVI & aft-C-DEL & -6.790 & -5.695 & -1.095 & -1.843 & -0.572 & 5 &  &  &  &  \\
+qwen25-05b & margin & aft & C & residue & aft-C-EVI & aft-C-DKP & -6.790 & -5.847 & -0.944 & -1.861 & -0.076 & 5 &  &  &  &  \\
+qwen25-05b & margin & aft & C & gap & aft-C-DKP & aft-C-DEL & -5.847 & -5.695 & -0.151 & -0.725 & 0.481 & 5 &  &  &  &  \\
+qwen25-05b & margin & bef & E & total & bef-E-EVI & bef-E-DEL & -24.543 & -25.396 & 0.853 & 0.232 & 1.530 & 5 &  &  &  &  \\
+qwen25-05b & margin & bef & E & residue & bef-E-EVI & bef-E-DKP & -24.543 & -24.645 & 0.102 & -0.957 & 1.273 & 5 &  &  &  &  \\
+qwen25-05b & margin & bef & E & gap & bef-E-DKP & bef-E-DEL & -24.645 & -25.396 & 0.751 & -0.142 & 1.644 & 5 &  &  &  &  \\
+qwen25-05b & margin & bef & C & total & bef-C-EVI & bef-C-DEL & -7.220 & -5.951 & -1.269 & -1.626 & -0.854 & 5 &  &  &  &  \\
+qwen25-05b & margin & bef & C & residue & bef-C-EVI & bef-C-DKP & -7.220 & -6.072 & -1.148 & -2.027 & -0.269 & 5 &  &  &  &  \\
+qwen25-05b & margin & bef & C & gap & bef-C-DKP & bef-C-DEL & -6.072 & -5.951 & -0.120 & -1.080 & 0.919 & 5 &  &  &  &  \\
+\bottomrule
+\end{tabular}

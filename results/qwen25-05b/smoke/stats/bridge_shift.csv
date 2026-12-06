@@ -1,0 +1,5 @@
+model,run,order,effect,cond_a,cond_b,n_questions,n_wrong_a,n_wrong_b,share_a,share_b,diff,ci_lo,ci_hi
+qwen25-05b,smoke,aft,total,aft-E-EVI,aft-E-DEL,5,1,2,0.0,0.0,0.0,0.0,0.0
+qwen25-05b,smoke,aft,residue,aft-E-EVI,aft-E-DKP,5,1,1,0.0,0.0,0.0,0.0,0.0
+qwen25-05b,smoke,bef,total,bef-E-EVI,bef-E-DEL,5,2,2,0.0,0.0,0.0,0.0,0.0
+qwen25-05b,smoke,bef,residue,bef-E-EVI,bef-E-DKP,5,2,2,0.0,0.0,0.0,0.0,0.0

@@ -1,6 +1,6 @@
 {
-  "run_id": "20261206-103327-b07d4f",
-  "started_utc": "2026-12-06T15:33:27Z",
+  "run_id": "20261206-121921-46631c",
+  "started_utc": "2026-12-06T17:19:21Z",
   "argv": [
     "/mnt/d/GenAI - Final Project Submission/src/run_conditions.py",
     "--model",
@@ -10,13 +10,13 @@
     "--run",
     "smoke",
     "--limit",
-    "20"
+    "5"
   ],
   "args": {
     "model": "smollm2-360m",
     "data": "data/llama31-8b/candidates.jsonl",
     "run": "smoke",
-    "limit": 20,
+    "limit": 5,
     "orders": "aft,bef",
     "device": "cuda",
     "dtype": null,
@@ -41,7 +41,7 @@
     "alias_cap": 3,
     "orders": "aft,bef"
   },
-  "git_commit": "9e5841563dec89f6f9db959c1b22e95b8a69f86d",
+  "git_commit": "04b0c3518cc10147ff96ef1bda8d6c6d05abd241",
   "git_dirty": true,
   "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
   "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
@@ -66,7 +66,7 @@
     "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
     "IDK_STRING": "I don't know"
   },
-  "finished_utc": "2026-12-06T15:37:05Z",
-  "raw_rows": 280,
-  "raw_sha256": "545f4b746c78403e0df9ccef56c1db243b743919c24d22ff0d72b154276aad5a"
+  "finished_utc": "2026-12-06T17:20:06Z",
+  "raw_rows": 70,
+  "raw_sha256": "bc99dbfcdd705426eba4e01ca942c9d74e4675c2b7f6e099ec584bb3d1965ecf"
 }

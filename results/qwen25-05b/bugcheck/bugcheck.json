@@ -1,7 +1,7 @@
 {
  "model": "qwen25-05b",
  "strict": false,
- "n": 10,
+ "n": 5,
  "verdict": {
   "V3": true,
   "V1": true,
@@ -17,43 +17,7 @@
    {
     "qid": "2hop__128801_205185",
     "max_kv_diff": 1.0,
-    "margin_diff": 0.3550982857886993,
-    "same_pred": true
-   },
-   {
-    "qid": "2hop__143852_619679",
-    "max_kv_diff": 1.0,
-    "margin_diff": 1.1333632945306817,
-    "same_pred": true
-   },
-   {
-    "qid": "2hop__424228_217649",
-    "max_kv_diff": 0.0,
-    "margin_diff": 0.0,
-    "same_pred": true
-   },
-   {
-    "qid": "2hop__711946_269414",
-    "max_kv_diff": 1.0,
-    "margin_diff": 0.05658632471158853,
-    "same_pred": true
-   },
-   {
-    "qid": "2hop__650350_523858",
-    "max_kv_diff": 0.0,
-    "margin_diff": 0.0,
-    "same_pred": true
-   },
-   {
-    "qid": "2hop__378822_217649",
-    "max_kv_diff": 0.0,
-    "margin_diff": 0.0,
-    "same_pred": true
-   },
-   {
-    "qid": "2hop__130701_66214",
-    "max_kv_diff": 0.0,
-    "margin_diff": 0.0,
+    "margin_diff": 0.29201998383678074,
     "same_pred": true
    },
    {
@@ -63,15 +27,21 @@
     "same_pred": true
    },
    {
-    "qid": "2hop__128806_205185",
+    "qid": "2hop__424228_217649",
+    "max_kv_diff": 1.0,
+    "margin_diff": 0.2320822307342496,
+    "same_pred": true
+   },
+   {
+    "qid": "2hop__130605_47465",
     "max_kv_diff": 0.0,
     "margin_diff": 0.0,
     "same_pred": true
    },
    {
-    "qid": "2hop__714379_160851",
+    "qid": "2hop__143852_619679",
     "max_kv_diff": 1.0,
-    "margin_diff": 0.06216942401078995,
+    "margin_diff": 0.24292446406025192,
     "same_pred": true
    }
   ],
@@ -94,54 +64,29 @@
   ],
   "V2": [
    {
-    "max_diff": 0.421875,
-    "same_top1": true,
-    "noise_floor": 0.53125
-   },
-   {
-    "max_diff": 0.40625,
-    "same_top1": true,
-    "noise_floor": 0.46875
-   },
-   {
-    "max_diff": 0.3203125,
-    "same_top1": true,
-    "noise_floor": 1.03125
-   },
-   {
     "max_diff": 0.5,
-    "same_top1": true,
-    "noise_floor": 0.46875
-   },
-   {
-    "max_diff": 0.65625,
-    "same_top1": true,
-    "noise_floor": 0.375
-   },
-   {
-    "max_diff": 0.328125,
     "same_top1": true,
     "noise_floor": 0.5625
    },
    {
     "max_diff": 0.375,
     "same_top1": true,
-    "noise_floor": 0.669921875
+    "noise_floor": 0.3125
    },
    {
-    "max_diff": 0.40625,
+    "max_diff": 0.4375,
     "same_top1": true,
-    "noise_floor": 0.6875
+    "noise_floor": 0.28125
    },
    {
-    "max_diff": 0.40625,
+    "max_diff": 0.4140625,
     "same_top1": true,
-    "noise_floor": 0.625
+    "noise_floor": 0.611328125
    },
    {
-    "max_diff": 0.328125,
+    "max_diff": 0.53125,
     "same_top1": true,
-    "noise_floor": 0.296875
+    "noise_floor": 0.703125
    }
   ],
   "V6": [
@@ -174,54 +119,29 @@
   ],
   "V9": [
    {
-    "k_next_mean": 0.14302766596665606,
-    "pre_rel_max": 0.015222735702991486,
-    "ratio": 9.395661118819074
+    "k_next_mean": 0.138750688948979,
+    "pre_rel_max": 0.015159945003688335,
+    "ratio": 9.152453317952121
    },
    {
-    "k_next_mean": 0.12547706890230378,
-    "pre_rel_max": 0.014886551536619663,
-    "ratio": 8.428887549520166
-   },
-   {
-    "k_next_mean": 0.14500906089475998,
+    "k_next_mean": 0.14114411148087433,
     "pre_rel_max": 0.0,
-    "ratio": 145009060894.75998
+    "ratio": 141144111480.87433
    },
    {
-    "k_next_mean": 0.17520758179792514,
-    "pre_rel_max": 0.014858917333185673,
-    "ratio": 11.79140968814863
+    "k_next_mean": 0.1337356522368888,
+    "pre_rel_max": 0.015036709606647491,
+    "ratio": 8.893943936894704
    },
    {
-    "k_next_mean": 0.13320953026413918,
+    "k_next_mean": 0.11217466712696478,
     "pre_rel_max": 0.0,
-    "ratio": 133209530264.13918
+    "ratio": 112174667126.96478
    },
    {
-    "k_next_mean": 0.16889583179727197,
-    "pre_rel_max": 0.0,
-    "ratio": 168895831797.27197
-   },
-   {
-    "k_next_mean": 0.11510333888387929,
-    "pre_rel_max": 0.0,
-    "ratio": 115103338883.87929
-   },
-   {
-    "k_next_mean": 0.13901548956831297,
-    "pre_rel_max": 0.0,
-    "ratio": 139015489568.313
-   },
-   {
-    "k_next_mean": 0.14679321650570878,
-    "pre_rel_max": 0.0,
-    "ratio": 146793216505.7088
-   },
-   {
-    "k_next_mean": 0.09894525381969288,
-    "pre_rel_max": 0.014250721782445908,
-    "ratio": 6.943174902310844
+    "k_next_mean": 0.11569770169444382,
+    "pre_rel_max": 0.015091837383806705,
+    "ratio": 7.666243595931239
    }
   ]
  }

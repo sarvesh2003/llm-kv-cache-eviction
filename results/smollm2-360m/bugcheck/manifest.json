@@ -1,6 +1,6 @@
 {
-  "run_id": "20261206-105814-5b907d",
-  "started_utc": "2026-12-06T15:58:14Z",
+  "run_id": "20261206-121035-336706",
+  "started_utc": "2026-12-06T17:10:35Z",
   "argv": [
     "/mnt/d/GenAI - Final Project Submission/src/bugcheck.py",
     "--model",
@@ -38,7 +38,7 @@
       32
     ]
   },
-  "git_commit": "9e5841563dec89f6f9db959c1b22e95b8a69f86d",
+  "git_commit": "04b0c3518cc10147ff96ef1bda8d6c6d05abd241",
   "git_dirty": true,
   "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
   "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
