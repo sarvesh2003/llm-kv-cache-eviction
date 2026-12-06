@@ -10,6 +10,7 @@
 | Closed-book (hop-2 question) not correct | 4,237 |
 | Full context correct (aft) | 952 |
 | Full context correct (bef) | 709 |
+| Still passing after the grader fix (pre-freeze regrade) | 688 |
 | Final filtered set (shuffled, cap 600) | 600 |
 
 Candidate drop reasons: answer_in_question 55, leak_bridge 316, no_C_match 1175, no_DB_match 529, too_few_distractors 4
@@ -18,12 +19,12 @@ Candidate drop reasons: answer_in_question 55, leak_bridge 316, no_C_match 1175,
 
 | Segment | Mean | SD |
 |---|---:|---:|
-| E | 107.2 | 53.9 |
-| B | 95.7 | 46.4 |
-| DB | 95.7 | 46.4 |
-| C | 107.1 | 53.8 |
-| 10 paragraphs | 1089.2 | 258.0 |
-| whole prompt | 1202.9 | 259.0 |
+| E | 105.3 | 51.8 |
+| B | 95.7 | 46.6 |
+| DB | 95.7 | 46.6 |
+| C | 105.2 | 51.7 |
+| 10 paragraphs | 1084.1 | 251.2 |
+| whole prompt | 1197.7 | 252.0 |
 
 len(B) - len(DB): {0: 600}
-len(E) - len(C): {0: 583, 1: 7, 2: 6, 3: 4}
+len(E) - len(C): {0: 585, 1: 6, 2: 5, 3: 4}

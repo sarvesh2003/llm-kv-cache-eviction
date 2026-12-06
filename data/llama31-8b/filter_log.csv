@@ -11,3 +11,7 @@ round,stage,n_in,n_kept,seconds
 2,full_aft_correct,2076,463,907.7
 2,full_bef_correct,463,350,213.4
 2,final_capped,709,600,0
+3,regrade_excluded,709,697,0
+3,final_capped,697,600,0
+4,regrade_excluded,709,688,0
+4,final_capped,688,600,0

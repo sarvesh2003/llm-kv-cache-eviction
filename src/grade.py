@@ -1,7 +1,11 @@
 """Answer normalization and 3-way labels (owner: Prakash). Frozen at H8.
 
 Label rules (Part A, A5):
-  1. normalize: NFKC, curly quotes -> straight, lower-case, strip punctuation and articles
+  1. normalize: NFKC, curly quotes -> straight, lower-case, strip punctuation and articles;
+     also (tuned on the Llama filter predictions before the H8 freeze) strip accents, map
+     number words zero-twenty to digits, expand month abbreviations, and write dates day-first
+     ("December 10, 1817" == "10 December 1817"; "September 20" == "20 September"), and drop a
+     leading preposition before a number ("In 1642" == "1642")
   2. correct if a normalized alias appears as whole words in the prediction, or the
      prediction appears as whole words inside an alias and covers >= 50% of its tokens
   3. otherwise idk if an abstention pattern matches or the output is empty
@@ -33,13 +37,30 @@ CONDS = ["aft-FULL", "aft-E-DEL", "aft-E-DKP", "aft-E-EVI", "aft-C-DEL", "aft-C-
 LABELS = ["correct", "idk", "wrong"]
 
 
+_NUMBERS = {w: str(i) for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+    "fifteen sixteen seventeen eighteen nineteen twenty".split())}
+_MONTHS = "january february march april may june july august september october november december".split()
+_MONTH_ABBR = {"jan": "january", "feb": "february", "mar": "march", "apr": "april", "jun": "june",
+               "jul": "july", "aug": "august", "sep": "september", "sept": "september",
+               "oct": "october", "nov": "november", "dec": "december"}
+_TOKEN_MAP = {**_NUMBERS, **_MONTH_ABBR}
+_MONTH_DAY = re.compile(r"\b(" + "|".join(_MONTHS) + r") (\d{1,2})\b")
+# leading preposition/hedge before a number: gold "In 1642" == "1642"; "about 5 to 6 million years ago"
+_LEAD_PREP = re.compile(r"^(in|on|at|by|since|from|around|about|circa|c|approximately|roughly) (?=\S*\d)")
+
+
 def normalize(s):
     s = unicodedata.normalize("NFKC", s or "")
     s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    # accents: "Zoltán" == "Zoltan" (MuSiQue mixes both spellings)
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
     # ASCII and Unicode punctuation (en/em dashes, guillemets, ...): MuSiQue writes "1939–1945"
     s = "".join(c for c in s.lower() if c not in _P and not unicodedata.category(c).startswith("P"))
     s = re.sub(r"\b(a|an|the)\b", " ", s)
-    return " ".join(s.split())
+    s = " ".join(_TOKEN_MAP.get(t, t) for t in s.split())        # "thirteen" -> "13", "dec" -> "december"
+    s = _LEAD_PREP.sub("", s)                                   # "in 1642" -> "1642"
+    return _MONTH_DAY.sub(r"\2 \1", s)                          # Llama writes US dates, MuSiQue day-first
 
 
 def grade(pred, aliases):
@@ -65,7 +86,7 @@ def read_jsonl(path):
 
 
 def write_jsonl(path, rows):
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 

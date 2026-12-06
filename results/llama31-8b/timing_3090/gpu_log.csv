@@ -1,0 +1,4 @@
+timestamp, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz]
+2026/12/06 06:02:20.792, NVIDIA GeForce RTX 3090, 15586 MiB, 24576 MiB, 0 %, 46, 108.82 W, 1695 MHz
+2026/12/06 06:02:50.798, NVIDIA GeForce RTX 3090, 16828 MiB, 24576 MiB, 91 %, 62, 341.13 W, 1935 MHz
+2026/12/06 06:03:20.799, NVIDIA GeForce RTX 3090, 16960 MiB, 24576 MiB, 83 %, 64, 336.89 W, 1935 MHz

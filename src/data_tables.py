@@ -24,6 +24,7 @@ FUNNEL_LABELS = [
     ("hop2_closed_book_fail", "Closed-book (hop-2 question) not correct"),
     ("full_aft_correct", "Full context correct (aft)"),
     ("full_bef_correct", "Full context correct (bef)"),
+    ("regrade_excluded", "Still passing after the grader fix (pre-freeze regrade)"),
     ("final_capped", "Final filtered set (shuffled, cap 600)"),
     ("analysis_set", "Analysis set (engine FULL correct in both orders)"),
 ]
@@ -45,11 +46,9 @@ def funnel(model, run):
     p = os.path.join(d, "filter_log.csv")
     if os.path.exists(p):                      # sum the stages over top-up rounds (B4.5)
         log = list(csv.DictReader(open(p, encoding="utf-8")))
-        last = max(int(r.get("round") or 1) for r in log)
         for r in log:
-            if r["stage"] == "final_capped":
-                if int(r.get("round") or 1) == last:
-                    rows["final_capped"] = int(r["n_kept"])
+            if r["stage"] in ("final_capped", "regrade_excluded"):    # whole-set stages: latest round
+                rows[r["stage"]] = int(r["n_kept"])
             elif r["stage"] != "candidates":
                 rows[r["stage"]] = rows.get(r["stage"], 0) + int(r["n_kept"])
     p = os.path.join("results", model, run, "graded.jsonl")
@@ -151,9 +150,9 @@ def main(argv=None):
 
     out_dir = os.path.join("results", a.model)
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "data_tables.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "data_tables.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(md) + "\n")
-    with open(os.path.join(out_dir, "data_tables.tex"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "data_tables.tex"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(tex) + "\n")
     print("\n".join(md))
 
