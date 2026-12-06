@@ -1,0 +1,232 @@
+{
+  "started_utc": "2026-12-06T05:35:46.159423+00:00",
+  "argv": [
+    "/workspace/kvx/src/filter.py",
+    "--model",
+    "llama31-8b",
+    "--model-path",
+    "unsloth/Llama-3.1-8B-Instruct",
+    "--cands",
+    "data/llama31-8b/candidates.jsonl",
+    "--out",
+    "data/llama31-8b/filtered.jsonl",
+    "--add-round"
+  ],
+  "args": {
+    "model": "llama31-8b",
+    "cands": "data/llama31-8b/candidates.jsonl",
+    "out": "data/llama31-8b/filtered.jsonl",
+    "limit": null,
+    "device": "cuda",
+    "dtype": null,
+    "model_path": "unsloth/Llama-3.1-8B-Instruct",
+    "bs_closed": 64,
+    "bs_full": 4,
+    "add_round": true
+  },
+  "settings": {
+    "batch_sizes": [
+      64,
+      64,
+      4,
+      4
+    ],
+    "cap": 600,
+    "seed": 1234,
+    "device": "cuda"
+  },
+  "config": {
+    "name": "llama31-8b",
+    "path": "unsloth/Llama-3.1-8B-Instruct",
+    "dtype": "bfloat16",
+    "max_new_tokens": 32,
+    "seed": 1234,
+    "config_path": "meta-llama/Llama-3.1-8B-Instruct"
+  },
+  "git_commit": "",
+  "git_dirty": false,
+  "model_path": "unsloth/Llama-3.1-8B-Instruct",
+  "model_revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+  "dtype": "torch.bfloat16",
+  "attn_impl": "sdpa",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu129",
+    "transformers": "4.51.3"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3090",
+    "mem_mb": 24126
+  },
+  "pod_id": null,
+  "data_file": "data/llama31-8b/candidates.jsonl",
+  "data_sha256": "8297b9b8efcfdb4b2a5d5501c4c3b5bf6c6ecf2ef34a08fc4bf1cd78e9199010",
+  "prompts": {
+    "INSTRUCTION": "Read the passages below and answer the question that follows. Use only information stated in the passages. If the passages do not contain the answer, reply exactly: I don't know",
+    "PARA_FMT": "Title: {title}\n{text}\n\n",
+    "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
+    "CLOSED_BOOK_FMT": "Answer the question with a short phrase. If you are not sure, give your best guess.\n\nQuestion: {question}",
+    "IDK_STRING": "I don't know"
+  },
+  "previous_rounds": [
+    {
+      "started_utc": "2026-12-06T05:00:42.151871+00:00",
+      "argv": [
+        "/workspace/kvx/src/filter.py",
+        "--model",
+        "llama31-8b",
+        "--model-path",
+        "unsloth/Llama-3.1-8B-Instruct",
+        "--cands",
+        "data/llama31-8b/candidates.jsonl",
+        "--out",
+        "data/llama31-8b/filtered.jsonl"
+      ],
+      "args": {
+        "model": "llama31-8b",
+        "cands": "data/llama31-8b/candidates.jsonl",
+        "out": "data/llama31-8b/filtered.jsonl",
+        "limit": null,
+        "device": "cuda",
+        "dtype": null,
+        "model_path": "unsloth/Llama-3.1-8B-Instruct",
+        "bs_closed": 64,
+        "bs_full": 4
+      },
+      "settings": {
+        "batch_sizes": [
+          64,
+          64,
+          4,
+          4
+        ],
+        "cap": 600,
+        "seed": 1234,
+        "device": "cuda"
+      },
+      "config": {
+        "name": "llama31-8b",
+        "path": "unsloth/Llama-3.1-8B-Instruct",
+        "dtype": "bfloat16",
+        "max_new_tokens": 32,
+        "seed": 1234,
+        "config_path": "meta-llama/Llama-3.1-8B-Instruct"
+      },
+      "git_commit": "",
+      "git_dirty": false,
+      "model_path": "unsloth/Llama-3.1-8B-Instruct",
+      "model_revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+      "dtype": "torch.bfloat16",
+      "attn_impl": "sdpa",
+      "versions": {
+        "python": "3.12.3",
+        "torch": "2.8.0+cu129",
+        "transformers": "4.51.3"
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3090",
+        "mem_mb": 24126
+      },
+      "pod_id": null,
+      "data_file": "data/llama31-8b/candidates.jsonl",
+      "data_sha256": "afc69ec61423caa3484b844f9b834ee88440554b3db0d71ae7f0b08d74dc9ac6",
+      "prompts": {
+        "INSTRUCTION": "Read the passages below and answer the question that follows. Use only information stated in the passages. If the passages do not contain the answer, reply exactly: I don't know",
+        "PARA_FMT": "Title: {title}\n{text}\n\n",
+        "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
+        "CLOSED_BOOK_FMT": "Answer the question with a short phrase. If you are not sure, give your best guess.\n\nQuestion: {question}",
+        "IDK_STRING": "I don't know"
+      },
+      "finished_utc": "2026-12-06T05:24:36.225821+00:00",
+      "funnel": [
+        {
+          "stage": "candidates",
+          "n_in": 3185,
+          "n_kept": 3185,
+          "seconds": 0
+        },
+        {
+          "stage": "closed_book_fail",
+          "n_in": 3185,
+          "n_kept": 2943,
+          "seconds": 142.9
+        },
+        {
+          "stage": "hop2_closed_book_fail",
+          "n_in": 2943,
+          "n_kept": 2161,
+          "seconds": 119.7
+        },
+        {
+          "stage": "full_aft_correct",
+          "n_in": 2161,
+          "n_kept": 489,
+          "seconds": 947.5
+        },
+        {
+          "stage": "full_bef_correct",
+          "n_in": 489,
+          "n_kept": 359,
+          "seconds": 219.1
+        },
+        {
+          "stage": "final_capped",
+          "n_in": 359,
+          "n_kept": 359,
+          "seconds": 0
+        }
+      ],
+      "n_filtered": 359,
+      "filtered_sha256": "b4e44b37f7ccad579ee888092f03f6357cf2f625877754737777117a84dae588"
+    }
+  ],
+  "round": 2,
+  "finished_utc": "2026-12-06T05:58:45.237225+00:00",
+  "funnel": [
+    {
+      "round": 2,
+      "stage": "candidates",
+      "n_in": 2988,
+      "n_kept": 2988,
+      "seconds": 0
+    },
+    {
+      "round": 2,
+      "stage": "closed_book_fail",
+      "n_in": 2988,
+      "n_kept": 2774,
+      "seconds": 134.9
+    },
+    {
+      "round": 2,
+      "stage": "hop2_closed_book_fail",
+      "n_in": 2774,
+      "n_kept": 2076,
+      "seconds": 115.6
+    },
+    {
+      "round": 2,
+      "stage": "full_aft_correct",
+      "n_in": 2076,
+      "n_kept": 463,
+      "seconds": 907.7
+    },
+    {
+      "round": 2,
+      "stage": "full_bef_correct",
+      "n_in": 463,
+      "n_kept": 350,
+      "seconds": 213.4
+    },
+    {
+      "round": 2,
+      "stage": "final_capped",
+      "n_in": 709,
+      "n_kept": 600,
+      "seconds": 0
+    }
+  ],
+  "n_survivors_all_rounds": 709,
+  "n_filtered": 600,
+  "filtered_sha256": "8acfcaae21642cb8b95d9134e277902b901052ce0bf3b0f65ea989122f49d429"
+}

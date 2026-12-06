@@ -8,10 +8,13 @@ import pytest
 from src.prompts import (IDK_STRING, assemble, closed_book_ids, full_text, template_parts,
                          tokenize_record)
 
-TOKENIZERS = ["meta-llama/Llama-3.1-8B-Instruct", "Qwen/Qwen2.5-7B-Instruct",
-              "HuggingFaceTB/SmolLM2-360M-Instruct", "Qwen/Qwen2.5-0.5B-Instruct"]
+# unsloth/... is an ungated copy of the Llama 3.1 tokenizer with Meta's chat template
+# (default system block). NousResearch's copy has a different template: don't use it for prompts.
+TOKENIZERS = ["meta-llama/Llama-3.1-8B-Instruct", "unsloth/Llama-3.1-8B-Instruct",
+              "Qwen/Qwen2.5-7B-Instruct", "HuggingFaceTB/SmolLM2-360M-Instruct",
+              "Qwen/Qwen2.5-0.5B-Instruct"]
 
-REC = {"qid": "2hop__toy", "question": "Who founded the company that makes the Model S?",
+REC = {"qid": "2hop__toy", "question": "Who founded the company that makes the Model S ( car ) ?",
        "answer": "Elon Musk",
        "paragraphs": {r: {"title": f"Title {r} é", "text": f"Text of paragraph {r}. It has two sentences — with unicode."}
                       for r in ["F1", "F2", "F3", "C", "DB", "E", "B", "F4", "F5", "F6"]},
@@ -33,7 +36,8 @@ def tok(request):
 def test_round_trip(tok, order):
     T = tokenize_record(REC, tok)
     ids, spans = assemble(T["prefix"], T["paras"], REC["layouts"][order])
-    assert tok.decode(ids + T["suffix"]) == full_text(REC, tok, order)
+    # Llama's decode() drops spaces before punctuation by default; compare raw text
+    assert tok.decode(ids + T["suffix"], clean_up_tokenization_spaces=False) == full_text(REC, tok, order)
     # spans are contiguous, in layout order, and cover exactly each paragraph's tokens
     pos = len(T["prefix"])
     for r in REC["layouts"][order]:
@@ -63,7 +67,7 @@ def test_special_tokens(tok):
 def test_closed_book(tok):
     ids = closed_book_ids(tok, REC["question"])
     assert isinstance(ids, list) and all(isinstance(i, int) for i in ids)
-    assert REC["question"] in tok.decode(ids)
+    assert REC["question"] in tok.decode(ids, clean_up_tokenization_spaces=False)
 
 
 def test_separate_vs_joint_tokenization(tok):
