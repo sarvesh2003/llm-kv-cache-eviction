@@ -4,6 +4,7 @@ if [ "${1:-}" = "--local" ]; then
   for pair in "smollm2-360m llama31-8b" "qwen25-05b qwen25-7b"; do
     set -- $pair; M=$1; D=data/$2/candidates.jsonl
     python -m src.bugcheck --model "$M" --data "$D" --n 30 --shortest --strict
+    python -m src.bugcheck --model "$M" --data "$D" --n 30 --shortest --strict --dtype float64
     python -m src.bugcheck --model "$M" --data "$D" --n 10 --shortest
     python -m src.run_conditions --model "$M" --data "$D" --run smoke --limit 20
     python -m src.grade --model "$M" --run smoke --data "$D"

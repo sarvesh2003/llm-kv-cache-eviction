@@ -25,9 +25,12 @@ def v2_del_plain(model, rec, T):
     s, e = sp["E"]
     kept = ids[:s] + ids[e:]
     a = suffix_logits(model, prefill(model, kept, list(range(len(kept)))), T, len(kept))
+    f = suffix_logits(model, prefill(model, ids, list(range(len(ids)))), T, len(ids))
     with torch.no_grad():
         b = model(input_ids=torch.tensor([kept + T["suffix"]], device=model.device)).logits[0, -1].float()
-    return {"max_diff": (a - b).abs().max().item(), "same_top1": int(a.argmax()) == int(b.argmax())}
+        g = model(input_ids=torch.tensor([ids + T["suffix"]], device=model.device)).logits[0, -1].float()
+    return {"max_diff": (a - b).abs().max().item(), "same_top1": int(a.argmax()) == int(b.argmax()),
+            "noise_floor": (f - g).abs().max().item()}
 
 
 def v3_evidence_last(model, tok, rec, T, cfg):
@@ -75,7 +78,8 @@ def judge(res, strict):
         out = {"V3": sum(x["same_pred"] for x in v3) >= len(v3) - 1,
                "V1": all(x["max_diff"] == 0.0 for x in res["V1"]),
                "V2": sum(x["same_top1"] for x in res["V2"]) >= len(res["V2"]) - 1
-                     and statistics.median(x["max_diff"] for x in res["V2"]) < 0.25,
+                     and statistics.median(x["max_diff"] for x in res["V2"])
+                     < max(0.25, 2 * statistics.median(x["noise_floor"] for x in res["V2"])),
                "V4_V5": True,              # asserts inside run_question; reaching here means PASS
                "V6": all(x["max_diff"] == 0.0 for x in res["V6"]),
                "V8": all(x["identical"] for x in res["V8"]),
@@ -104,13 +108,13 @@ def main():
     tok = AutoTokenizer.from_pretrained(cfg["path"])
     model = AutoModelForCausalLM.from_pretrained(
         cfg["path"], device_map=a.device,
-        torch_dtype=torch.float32 if a.strict else getattr(torch, a.dtype or cfg["dtype"]),
+        torch_dtype=getattr(torch, a.dtype or ("float32" if a.strict else cfg["dtype"])),
         attn_implementation="eager" if a.strict else "sdpa").eval()
     eos = model.generation_config.eos_token_id
     nl = model.config.num_hidden_layers
     rc = {"max_new_tokens": cfg["max_new_tokens"], "attn_diag": True, "alias_cap": 3,
           "hidden_layers": [nl // 4, nl // 2, 3 * nl // 4, nl]}
-    tag = "_strict" if a.strict else ""
+    tag = ("_strict" if a.strict else "") + (f"_{a.dtype}" if a.dtype else "")
     runlog.save(runlog.manifest(cfg, model, tok, a, rc, a.data), f"{out}/manifest{tag}.json")
 
     def prep(rec):
