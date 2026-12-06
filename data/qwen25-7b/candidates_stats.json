@@ -5,16 +5,16 @@
   "pool": 9417,
   "pool_2hop": 8252,
   "reasons": {
-    "ok": 6102,
-    "leak_bridge": 316,
+    "ok": 6099,
+    "leak_bridge": 318,
     "no_DB_match": 561,
     "no_C_match": 1214,
-    "answer_in_question": 55,
+    "answer_in_question": 56,
     "not_2hop": 1165,
     "too_few_distractors": 4
   },
   "kept_by_split": {
     "dev": 935,
-    "train": 5167
+    "train": 5164
   }
 }
