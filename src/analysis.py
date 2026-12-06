@@ -221,7 +221,7 @@ def bridge_pull(raw, qids):
 def bugcheck_table(models, run):
     out = []
     for model in models:
-        for tag, suite in (("_strict", "strict fp32+eager"), ("", "bf16")):
+        for tag, suite in (("_strict", "strict fp32+eager"), ("_strict_float64", "strict fp64+eager"), ("", "bf16")):
             path = f"results/{model}/bugcheck/bugcheck{tag}.json"
             if not os.path.exists(path):
                 continue
@@ -233,7 +233,8 @@ def bugcheck_table(models, run):
             if "V1" in res:
                 detail["V1"] = f"max_diff={max(x['max_diff'] for x in res['V1'])}"
                 detail["V2"] = (f"same_top1={sum(x['same_top1'] for x in res['V2'])}/{len(res['V2'])}, "
-                                f"median_max_diff={np.median([x['max_diff'] for x in res['V2']]):.3f}")
+                                f"median_max_diff={np.median([x['max_diff'] for x in res['V2']]):.3f}, "
+                                f"median_noise_floor={np.median([x['noise_floor'] for x in res['V2']]):.3f}")
                 detail["V6"] = f"max_diff={max(x['max_diff'] for x in res['V6'])}"
                 detail["V8"] = f"identical={sum(x['identical'] for x in res['V8'])}/{len(res['V8'])}"
                 detail["V9"] = f"min_ratio={min(x['ratio'] for x in res['V9']):.1f}"
