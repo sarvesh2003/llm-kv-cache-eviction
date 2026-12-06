@@ -1,6 +1,6 @@
 {
-  "run_id": "20261205-211020-45b0f0",
-  "started_utc": "2026-12-06T02:10:20Z",
+  "run_id": "20261205-221857-d65987",
+  "started_utc": "2026-12-06T03:18:57Z",
   "argv": [
     "/mnt/d/GenAI - Final Project Submission/src/run_conditions.py",
     "--model",
@@ -41,7 +41,7 @@
     "alias_cap": 3,
     "orders": "aft,bef"
   },
-  "git_commit": "d369c9ca8485bdf629038bf065a8ee77b2ad7a7a",
+  "git_commit": "00d291027e0e92086d6d07e4403e1481bb35a2f5",
   "git_dirty": true,
   "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
   "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
@@ -59,14 +59,14 @@
   "host": "DESKTOP-LMKL2BU",
   "runpod_pod_id": null,
   "data_path": "tests/toy_records.jsonl",
-  "data_sha256": "07942609e88b69e24a36d6c6f078ebfc60b32b2c87e545b6176a75c535cf1cbb",
+  "data_sha256": "40951602379a83bb0ea68879a9b99760f366c7ab7a5063ad69ee067e1e319b29",
   "prompts": {
     "INSTRUCTION": "Read the passages below and answer the question that follows. Use only information stated in the passages. If the passages do not contain the answer, reply exactly: I don't know",
     "PARA_FMT": "Title: {title}\n{text}\n\n",
     "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
     "IDK_STRING": "I don't know"
   },
-  "finished_utc": "2026-12-06T02:11:51Z",
+  "finished_utc": "2026-12-06T03:20:12Z",
   "raw_rows": 280,
-  "raw_sha256": "9b14dc0406f747b8e43288a4b0b2858308d1c1eea48495daea40518fe847a13a"
+  "raw_sha256": "b006e6a2dcafa6384dfa9f80612a2370ac8494640c407d0db8fc3f22d68f9aae"
 }
