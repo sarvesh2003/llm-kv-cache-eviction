@@ -228,5 +228,38 @@
   ],
   "n_survivors_all_rounds": 709,
   "n_filtered": 600,
-  "filtered_sha256": "8acfcaae21642cb8b95d9134e277902b901052ce0bf3b0f65ea989122f49d429"
+  "filtered_sha256": "7f55c330efc9101395d8b8a22ecd49f10b24f5fe5692973e7943312ef9c888f3",
+  "regrades": [
+    {
+      "utc": "2026-12-06T17:50:58.284089+00:00",
+      "git_commit": "b546adc64b42558627452fab3caecf0a225f0a74",
+      "rule": "drop survivors failing under the current grader; refill from the seeded survivor order",
+      "survivors_before": 709,
+      "survivors_after": 697,
+      "excluded": [
+        "2hop__175168_110222",
+        "2hop__22148_22183",
+        "2hop__62950_85807",
+        "2hop__34459_85807",
+        "2hop__2228_90677",
+        "2hop__107601_110222",
+        "2hop__680895_114112",
+        "2hop__503085_110222",
+        "2hop__538735_3299",
+        "2hop__173665_114112"
+      ],
+      "replacements": [
+        "2hop__131772_599261",
+        "2hop__91205_714072",
+        "2hop__136490_87372",
+        "2hop__496961_554601",
+        "2hop__784868_145386",
+        "2hop__167031_127375",
+        "2hop__13686_13703",
+        "2hop__26898_51957",
+        "2hop__301011_820181",
+        "2hop__498251_126089"
+      ]
+    }
+  ]
 }

@@ -24,6 +24,7 @@ FUNNEL_LABELS = [
     ("hop2_closed_book_fail", "Closed-book (hop-2 question) not correct"),
     ("full_aft_correct", "Full context correct (aft)"),
     ("full_bef_correct", "Full context correct (bef)"),
+    ("regrade_excluded", "Still passing after the grader fix (pre-freeze regrade)"),
     ("final_capped", "Final filtered set (shuffled, cap 600)"),
     ("analysis_set", "Analysis set (engine FULL correct in both orders)"),
 ]
