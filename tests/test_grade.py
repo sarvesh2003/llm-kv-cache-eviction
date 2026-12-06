@@ -43,6 +43,19 @@ CASES = [
     ("1939–1945", ["1939-1945"], "correct"),
     ("Le Monde", ["«Le Monde»"], "correct"),                        # guillemets
     ("Tatum O'Neal", ["Tatum O’Neal"], "correct"),
+    # tuned on the Llama filter predictions (all real cases)
+    ("Zoltán Korda", ["Zoltan Korda"], "correct"),                       # accents
+    ("13", ["thirteen"], "correct"),                                        # number words
+    ("Season 9, with Lady Gaga.", ["season nine"], "correct"),
+    ("10 years old.", ["ten"], "correct"),
+    ("December 10, 1817.", ["Dec. 10, 1817"], "correct"),                   # month abbreviation
+    ("June 10, 1819.", ["10 June 1819"], "correct"),                        # US vs day-first date
+    ("September 20, 2017.", ["September 20"], "correct"),                   # date without year
+    ("January 1, 2014.", ["January 2014"], "correct"),
+    ("1940", ["5 August 1940"], "wrong"),                                   # year alone: still < 50%
+    ("Betsy Clooney.", ["Betty Clooney"], "wrong"),
+    ("Alan Osmond", ["Marie Osmond"], "wrong"),
+    ("No one knows.", ["Barack Obama"], "wrong"),
 ]
 
 
