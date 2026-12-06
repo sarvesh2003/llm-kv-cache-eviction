@@ -152,9 +152,9 @@ def main(argv=None):
 
     out_dir = os.path.join("results", a.model)
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "data_tables.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "data_tables.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(md) + "\n")
-    with open(os.path.join(out_dir, "data_tables.tex"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "data_tables.tex"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(tex) + "\n")
     print("\n".join(md))
 

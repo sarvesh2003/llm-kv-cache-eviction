@@ -209,7 +209,7 @@ def main(argv=None):
 
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     stats, by_split = collections.Counter(), collections.Counter()
-    with open(a.out, "w", encoding="utf-8") as f:
+    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         for split, ex in pool[: a.limit]:
             rec, why = build(ex, seg_len)
             stats[why] += 1

@@ -173,7 +173,7 @@ def main(argv=None):
         print(f"round {rnd}: {n_all - len(recs)} candidates already filtered, {len(recs)} new; "
               f"{len(prev_surv)} earlier survivors", flush=True)
     man["round"] = rnd
-    with open(man_path, "w", encoding="utf-8") as f:       # written at start, completed at the end
+    with open(man_path, "w", encoding="utf-8", newline="\n") as f:       # written at start, completed at the end
         json.dump(man, f, indent=2, default=str)
     for r in recs:
         r["filter"] = {}
@@ -186,7 +186,7 @@ def main(argv=None):
 
     log = [{"round": rnd, "stage": "candidates", "n_in": len(recs), "n_kept": len(recs), "seconds": 0}]
     keep = recs
-    with open(preds_path, "a" if a.add_round else "w", encoding="utf-8") as fp:
+    with open(preds_path, "a" if a.add_round else "w", encoding="utf-8", newline="\n") as fp:
         for name, key, build, bs, must in stages:
             t0 = time.time()
             seqs = [build(r) for r in keep]
@@ -209,7 +209,7 @@ def main(argv=None):
 
     seen_q = {r["qid"] for r in prev_surv}
     survivors = prev_surv + [r for r in keep if r["qid"] not in seen_q]
-    with open(surv_path, "w", encoding="utf-8") as f:
+    with open(surv_path, "w", encoding="utf-8", newline="\n") as f:
         for r in survivors:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     keep = sorted(survivors, key=lambda r: r["qid"])       # order-independent before the seeded shuffle
@@ -217,18 +217,18 @@ def main(argv=None):
     n_pass = len(keep)
     keep = keep[:CAP]
     log.append({"round": rnd, "stage": "final_capped", "n_in": n_pass, "n_kept": len(keep), "seconds": 0})
-    with open(a.out, "w", encoding="utf-8") as f:
+    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         for r in keep:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     with open(log_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["round", "stage", "n_in", "n_kept", "seconds"])
+        w = csv.DictWriter(f, fieldnames=["round", "stage", "n_in", "n_kept", "seconds"], lineterminator="\n")
         w.writeheader()
         w.writerows(prev_log + log)
 
     man.update({"finished_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "funnel": log, "n_survivors_all_rounds": n_pass, "n_filtered": len(keep),
                 "filtered_sha256": sha256(a.out)})
-    with open(man_path, "w", encoding="utf-8") as f:
+    with open(man_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(man, f, indent=2, default=str)
     print(f"\nfiltered: {len(keep)} (passed all stages: {n_pass}, cap {CAP})  ->  {a.out}")
     if len(keep) < 400 and a.limit is None:

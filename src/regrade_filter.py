@@ -61,7 +61,7 @@ def main(argv=None):
           f"excluded from the 600: {len(excluded)}, replacements: {len(added)}")
     print(f"first 30 unchanged: {cur_q[:30] == new_q[:30]}")
 
-    with open(os.path.join(d, "filtered.jsonl"), "w", encoding="utf-8") as f:
+    with open(os.path.join(d, "filtered.jsonl"), "w", encoding="utf-8", newline="\n") as f:
         for r in new:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     log_path = os.path.join(d, "filter_log.csv")
@@ -71,7 +71,7 @@ def main(argv=None):
     log += [{"round": rnd, "stage": "regrade_excluded", "n_in": len(order), "n_kept": len(keep), "seconds": 0},
             {"round": rnd, "stage": "final_capped", "n_in": len(keep), "n_kept": len(new), "seconds": 0}]
     with open(log_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["round", "stage", "n_in", "n_kept", "seconds"])
+        w = csv.DictWriter(f, fieldnames=["round", "stage", "n_in", "n_kept", "seconds"], lineterminator="\n")
         w.writeheader()
         w.writerows(log)
     man_path = os.path.join(d, "filter_manifest.json")
@@ -85,7 +85,7 @@ def main(argv=None):
         "excluded": excluded, "replacements": added})
     man["n_filtered"] = len(new)
     man["filtered_sha256"] = sha256(os.path.join(d, "filtered.jsonl"))
-    with open(man_path, "w", encoding="utf-8") as f:
+    with open(man_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(man, f, indent=2, default=str)
     print(f"filtered.jsonl: {len(new)} questions, sha256 {man['filtered_sha256'][:16]}")
 

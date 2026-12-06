@@ -228,7 +228,7 @@
   ],
   "n_survivors_all_rounds": 709,
   "n_filtered": 600,
-  "filtered_sha256": "7f55c330efc9101395d8b8a22ecd49f10b24f5fe5692973e7943312ef9c888f3",
+  "filtered_sha256": "ef7d30722d6a87ae73686843f20b1901643027a50161523c5dd9ca321d3a591d",
   "regrades": [
     {
       "utc": "2026-12-06T17:50:58.284089+00:00",
@@ -259,7 +259,9 @@
         "2hop__26898_51957",
         "2hop__301011_820181",
         "2hop__498251_126089"
-      ]
+      ],
+      "filtered_sha256": "ef7d30722d6a87ae73686843f20b1901643027a50161523c5dd9ca321d3a591d"
     }
-  ]
+  ],
+  "line_endings_note": "Hashes are of LF files, as stored in git. data_sha256 (and the same field in previous_rounds) was computed on the pod over a CRLF copy of candidates.jsonl sent from Windows; the content is identical. LF sha256 of candidates.jsonl: f7ea2cc49f88e0d39e1e6f0209887e8edae25716e5f90aad27edd9b10c8919e3"
 }
