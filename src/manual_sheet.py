@@ -70,22 +70,28 @@ def stratified(rows, n, rng):
 def cmd_make(a):
     rng = random.Random(SEED)
     items = []
+    data_override = dict(s.split("=", 1) for s in (a.data or []))
     for spec in a.n:
         model, n = spec.split("=")
         path = os.path.join(a.results, model, a.run, "graded.jsonl")
         rows = dedupe(read_jsonl(path))
         if not a.all:
             rows = [r for r in rows if r.get("in_analysis_set")]
-        data = {r["qid"]: r for r in read_jsonl(os.path.join("data", model, "filtered.jsonl"))} \
-            if os.path.exists(os.path.join("data", model, "filtered.jsonl")) else {}
+        dpath = data_override.get(model, os.path.join("data", model, "filtered.jsonl"))
+        if not os.path.exists(dpath):
+            raise SystemExit(f"{model}: no data file {dpath} for questions and aliases; pass --data {model}=PATH")
+        data = {r["qid"]: r for r in read_jsonl(dpath)}
         got = stratified(rows, int(n), rng)
         if len(got) < int(n):
             print(f"WARNING: {model}: only {len(got)} rows available for {n}")
+        missing = sorted({r["qid"] for r in got if r["qid"] not in data})
+        if missing:
+            raise SystemExit(f"{model}: {len(missing)} sampled qids not in {dpath}, e.g. {missing[:3]}")
         for r in got:
-            d = data.get(r["qid"], {})
+            d = data[r["qid"]]
             items.append({"model": model, "qid": r["qid"], "cond": r["cond"], "auto_label": r["label"],
-                          "question": d.get("question", r.get("question", "")),
-                          "gold_aliases": " | ".join(d.get("aliases", r.get("aliases", []))),
+                          "question": d["question"],
+                          "gold_aliases": " | ".join(dict.fromkeys([d["answer"]] + list(d.get("aliases", [])))),
                           "prediction": r.get("pred", "")})
     rng.shuffle(items)
     for i, it in enumerate(items, 1):
@@ -192,6 +198,7 @@ def main(argv=None):
     m.add_argument("--n", nargs="+", default=["llama31-8b=100", "qwen25-7b=50"])
     m.add_argument("--all", action="store_true", help="sample outside the analysis set (tiny-model tests)")
     m.add_argument("--results", default="results")
+    m.add_argument("--data", nargs="+", help="MODEL=PATH data files (default data/MODEL/filtered.jsonl)")
     sub.add_parser("agree")
     a = ap.parse_args(argv)
     cmd_make(a) if a.cmd == "make" else cmd_agree(a)

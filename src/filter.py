@@ -127,12 +127,20 @@ def main(argv=None):
     ap.add_argument("--limit", type=int)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--dtype", help="override the config dtype, e.g. float32 on CPU")
+    ap.add_argument("--model-path", help="override the config's HF path, e.g. an ungated copy of "
+                                         "identical weights (B6); recorded in the manifest")
     ap.add_argument("--bs-closed", type=int, default=64)
     ap.add_argument("--bs-full", type=int, default=4)
+    ap.add_argument("--add-round", action="store_true",
+                    help="B4.5 top-up: filter only candidates whose qid is not yet in the output dir's "
+                         "filter_preds.jsonl, append to its logs, and merge the new survivors with the "
+                         "earlier ones before shuffling and capping")
     a = ap.parse_args(argv)
 
     from transformers import AutoModelForCausalLM, AutoTokenizer
     cfg = load_config(a.model)
+    if a.model_path:
+        cfg = {**cfg, "config_path": cfg["path"], "path": a.model_path}
     dtype = getattr(torch, a.dtype or cfg.get("dtype", "bfloat16"))
     max_new = cfg.get("max_new_tokens", 32)
     tok = AutoTokenizer.from_pretrained(cfg["path"])
@@ -144,10 +152,29 @@ def main(argv=None):
     man = manifest(cfg, model, tok, a, {"batch_sizes": [a.bs_closed, a.bs_closed, a.bs_full, a.bs_full],
                                         "cap": CAP, "seed": SEED, "device": a.device}, a.cands)
     man_path = os.path.join(out_dir, "filter_manifest.json")
-    with open(man_path, "w", encoding="utf-8") as f:       # written at start, completed at the end
-        json.dump(man, f, indent=2, default=str)
+    preds_path = os.path.join(out_dir, "filter_preds.jsonl")
+    log_path = os.path.join(out_dir, "filter_log.csv")
+    surv_path = os.path.join(out_dir, "filter_survivors.jsonl")     # every survivor, before the cap
 
     recs = read_jsonl(a.cands)[: a.limit]
+    prev_log, prev_surv, rnd = [], [], 1
+    if a.add_round:
+        seen = {p["qid"] for p in read_jsonl(preds_path)}
+        prev_surv = read_jsonl(surv_path if os.path.exists(surv_path) else a.out)
+        with open(log_path, encoding="utf-8") as f:
+            prev_log = [{"round": r.get("round") or 1, **{k: r[k] for k in ("stage", "n_in", "n_kept", "seconds")}}
+                        for r in csv.DictReader(f)]
+        rnd = max(int(r["round"]) for r in prev_log) + 1
+        with open(man_path, encoding="utf-8") as f:
+            old = json.load(f)
+        man["previous_rounds"] = old.pop("previous_rounds", []) + [old]
+        n_all = len(recs)
+        recs = [r for r in recs if r["qid"] not in seen]
+        print(f"round {rnd}: {n_all - len(recs)} candidates already filtered, {len(recs)} new; "
+              f"{len(prev_surv)} earlier survivors", flush=True)
+    man["round"] = rnd
+    with open(man_path, "w", encoding="utf-8") as f:       # written at start, completed at the end
+        json.dump(man, f, indent=2, default=str)
     for r in recs:
         r["filter"] = {}
     stages = [  # (name, key in rec["filter"], build_fn, batch size, must_be_correct)
@@ -157,9 +184,9 @@ def main(argv=None):
         ("full_bef_correct", "full_bef_pred", lambda r: full_ids(r, tok, "bef"), a.bs_full, True),
     ]
 
-    log = [{"stage": "candidates", "n_in": len(recs), "n_kept": len(recs), "seconds": 0}]
+    log = [{"round": rnd, "stage": "candidates", "n_in": len(recs), "n_kept": len(recs), "seconds": 0}]
     keep = recs
-    with open(os.path.join(out_dir, "filter_preds.jsonl"), "w", encoding="utf-8") as fp:
+    with open(preds_path, "a" if a.add_round else "w", encoding="utf-8") as fp:
         for name, key, build, bs, must in stages:
             t0 = time.time()
             seqs = [build(r) for r in keep]
@@ -175,25 +202,32 @@ def main(argv=None):
                 if (lab == "correct") == must:
                     nxt.append(r)
             fp.flush()
-            log.append({"stage": name, "n_in": len(keep), "n_kept": len(nxt),
+            log.append({"round": rnd, "stage": name, "n_in": len(keep), "n_kept": len(nxt),
                         "seconds": round(time.time() - t0, 1)})
             print(f"{name:<24} {len(keep):>5} -> {len(nxt):>5}", flush=True)
             keep = nxt
 
+    seen_q = {r["qid"] for r in prev_surv}
+    survivors = prev_surv + [r for r in keep if r["qid"] not in seen_q]
+    with open(surv_path, "w", encoding="utf-8") as f:
+        for r in survivors:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    keep = sorted(survivors, key=lambda r: r["qid"])       # order-independent before the seeded shuffle
     random.Random(SEED).shuffle(keep)
     n_pass = len(keep)
     keep = keep[:CAP]
-    log.append({"stage": "final_capped", "n_in": n_pass, "n_kept": len(keep), "seconds": 0})
+    log.append({"round": rnd, "stage": "final_capped", "n_in": n_pass, "n_kept": len(keep), "seconds": 0})
     with open(a.out, "w", encoding="utf-8") as f:
         for r in keep:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    with open(os.path.join(out_dir, "filter_log.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["stage", "n_in", "n_kept", "seconds"])
+    with open(log_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["round", "stage", "n_in", "n_kept", "seconds"])
         w.writeheader()
-        w.writerows(log)
+        w.writerows(prev_log + log)
 
     man.update({"finished_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                "funnel": log, "n_filtered": len(keep), "filtered_sha256": sha256(a.out)})
+                "funnel": log, "n_survivors_all_rounds": n_pass, "n_filtered": len(keep),
+                "filtered_sha256": sha256(a.out)})
     with open(man_path, "w", encoding="utf-8") as f:
         json.dump(man, f, indent=2, default=str)
     print(f"\nfiltered: {len(keep)} (passed all stages: {n_pass}, cap {CAP})  ->  {a.out}")
