@@ -1,0 +1,8 @@
+data/raw/
+results/*/*/tensors/
+*.tar.gz
+.venv/
+plan.md
+PROGRESS.md
+CLAUDE.md
+__pycache__/

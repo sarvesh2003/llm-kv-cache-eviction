@@ -1,0 +1,5 @@
+name: smollm2-360m
+path: HuggingFaceTB/SmolLM2-360M-Instruct
+dtype: bfloat16
+max_new_tokens: 32
+seed: 1234

@@ -1,0 +1,12 @@
+transformers==4.51.3
+torch>=2.3
+accelerate>=0.33
+pandas
+numpy
+scipy
+statsmodels
+matplotlib
+jinja2
+tqdm
+pyyaml
+huggingface_hub
