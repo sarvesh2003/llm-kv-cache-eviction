@@ -1,0 +1,72 @@
+{
+  "run_id": "20261206-175542-71d281",
+  "started_utc": "2026-12-06T17:55:42Z",
+  "argv": [
+    "/workspace/llm-kv-cache-eviction/src/run_conditions.py",
+    "--model",
+    "llama31-8b",
+    "--data",
+    "data/llama31-8b/filtered.jsonl",
+    "--run",
+    "pilot",
+    "--limit",
+    "30"
+  ],
+  "args": {
+    "model": "llama31-8b",
+    "data": "data/llama31-8b/filtered.jsonl",
+    "run": "pilot",
+    "limit": 30,
+    "orders": "aft,bef",
+    "device": "cuda",
+    "dtype": null,
+    "no_attn_diag": false
+  },
+  "config": {
+    "name": "llama31-8b",
+    "path": "unsloth/Llama-3.1-8B-Instruct",
+    "dtype": "bfloat16",
+    "max_new_tokens": 32,
+    "seed": 1234
+  },
+  "run_cfg": {
+    "max_new_tokens": 32,
+    "attn_diag": true,
+    "hidden_layers": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "alias_cap": 3,
+    "orders": "aft,bef"
+  },
+  "git_commit": "094a4a3ecdd6ef1d0a64dc8aaf450d0420d92045",
+  "git_dirty": true,
+  "model_id": "unsloth/Llama-3.1-8B-Instruct",
+  "model_revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+  "tokenizer_class": "PreTrainedTokenizerFast",
+  "dtype": "torch.bfloat16",
+  "attn_impl": "sdpa",
+  "n_layers": 32,
+  "n_kv_heads": 8,
+  "torch": "2.8.0+cu128",
+  "transformers": "4.51.3",
+  "cuda": "12.8",
+  "python": "3.12.3",
+  "gpu": "NVIDIA A40",
+  "gpu_mem_gb": 44.4,
+  "host": "3d3071b1071c",
+  "runpod_pod_id": "cjkqrffkqk6ec2",
+  "data_path": "data/llama31-8b/filtered.jsonl",
+  "data_sha256": "8acfcaae21642cb8b95d9134e277902b901052ce0bf3b0f65ea989122f49d429",
+  "prompts": {
+    "INSTRUCTION": "Read the passages below and answer the question that follows. Use only information stated in the passages. If the passages do not contain the answer, reply exactly: I don't know",
+    "PARA_FMT": "Title: {title}\n{text}\n\n",
+    "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
+    "IDK_STRING": "I don't know"
+  },
+  "finished_utc": "2026-12-06T17:59:39Z",
+  "raw_rows": 420,
+  "raw_sha256": "bb7e87d577df2d0b2a86d485eb84fcc6ca3baa5466aea187103cd6173c5f6e0d"
+}

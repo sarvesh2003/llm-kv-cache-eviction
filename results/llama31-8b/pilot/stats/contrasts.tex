@@ -1,0 +1,54 @@
+\begin{tabular}{lllllllrrrrrrrrrr}
+\toprule
+model & outcome & order & target & effect & cond\_a & cond\_b & mean\_a & mean\_b & diff & ci\_lo & ci\_hi & n & n10 & n01 & p & p\_holm \\
+\midrule
+llama31-8b & wrong & aft & E & total & aft-E-EVI & aft-E-DEL & 0.100 & 0.133 & -0.033 & -0.167 & 0.100 & 30 & 2.000 & 3.000 & 1.000 & 1.000 \\
+llama31-8b & wrong & aft & E & residue & aft-E-EVI & aft-E-DKP & 0.100 & 0.033 & 0.067 & -0.067 & 0.200 & 30 & 3.000 & 1.000 & 0.625 & 1.000 \\
+llama31-8b & wrong & aft & E & gap & aft-E-DKP & aft-E-DEL & 0.033 & 0.133 & -0.100 & -0.200 & 0.000 & 30 & 0.000 & 3.000 & 0.250 & 1.000 \\
+llama31-8b & wrong & aft & C & total & aft-C-EVI & aft-C-DEL & 0.033 & 0.067 & -0.033 & -0.100 & 0.000 & 30 & 0.000 & 1.000 & 1.000 & 1.000 \\
+llama31-8b & wrong & aft & C & residue & aft-C-EVI & aft-C-DKP & 0.033 & 0.033 & 0.000 & 0.000 & 0.000 & 30 & 0.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & wrong & aft & C & gap & aft-C-DKP & aft-C-DEL & 0.033 & 0.067 & -0.033 & -0.100 & 0.000 & 30 & 0.000 & 1.000 & 1.000 & 1.000 \\
+llama31-8b & wrong & bef & E & total & bef-E-EVI & bef-E-DEL & 0.067 & 0.167 & -0.100 & -0.233 & 0.000 & 30 & 0.000 & 3.000 & 0.250 & 1.000 \\
+llama31-8b & wrong & bef & E & residue & bef-E-EVI & bef-E-DKP & 0.067 & 0.067 & 0.000 & 0.000 & 0.000 & 30 & 0.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & wrong & bef & E & gap & bef-E-DKP & bef-E-DEL & 0.067 & 0.167 & -0.100 & -0.233 & 0.000 & 30 & 0.000 & 3.000 & 0.250 & 1.000 \\
+llama31-8b & wrong & bef & C & total & bef-C-EVI & bef-C-DEL & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 30 & 0.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & wrong & bef & C & residue & bef-C-EVI & bef-C-DKP & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 30 & 0.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & wrong & bef & C & gap & bef-C-DKP & bef-C-DEL & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 30 & 0.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & idk & aft & E & total & aft-E-EVI & aft-E-DEL & 0.733 & 0.767 & -0.033 & -0.200 & 0.133 & 30 & 3.000 & 4.000 & 1.000 & 1.000 \\
+llama31-8b & idk & aft & E & residue & aft-E-EVI & aft-E-DKP & 0.733 & 0.867 & -0.133 & -0.300 & 0.000 & 30 & 1.000 & 5.000 & 0.219 & 1.000 \\
+llama31-8b & idk & aft & E & gap & aft-E-DKP & aft-E-DEL & 0.867 & 0.767 & 0.100 & 0.000 & 0.233 & 30 & 3.000 & 0.000 & 0.250 & 1.000 \\
+llama31-8b & idk & aft & C & total & aft-C-EVI & aft-C-DEL & 0.000 & 0.033 & -0.033 & -0.100 & 0.000 & 30 & 0.000 & 1.000 & 1.000 & 1.000 \\
+llama31-8b & idk & aft & C & residue & aft-C-EVI & aft-C-DKP & 0.000 & 0.033 & -0.033 & -0.100 & 0.000 & 30 & 0.000 & 1.000 & 1.000 & 1.000 \\
+llama31-8b & idk & aft & C & gap & aft-C-DKP & aft-C-DEL & 0.033 & 0.033 & 0.000 & 0.000 & 0.000 & 30 & 0.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & idk & bef & E & total & bef-E-EVI & bef-E-DEL & 0.867 & 0.733 & 0.133 & 0.033 & 0.267 & 30 & 4.000 & 0.000 & 0.125 & 1.000 \\
+llama31-8b & idk & bef & E & residue & bef-E-EVI & bef-E-DKP & 0.867 & 0.833 & 0.033 & 0.000 & 0.100 & 30 & 1.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & idk & bef & E & gap & bef-E-DKP & bef-E-DEL & 0.833 & 0.733 & 0.100 & 0.000 & 0.200 & 30 & 3.000 & 0.000 & 0.250 & 1.000 \\
+llama31-8b & idk & bef & C & total & bef-C-EVI & bef-C-DEL & 0.000 & 0.067 & -0.067 & -0.167 & 0.000 & 30 & 0.000 & 2.000 & 0.500 & 1.000 \\
+llama31-8b & idk & bef & C & residue & bef-C-EVI & bef-C-DKP & 0.000 & 0.067 & -0.067 & -0.167 & 0.000 & 30 & 0.000 & 2.000 & 0.500 & 1.000 \\
+llama31-8b & idk & bef & C & gap & bef-C-DKP & bef-C-DEL & 0.067 & 0.067 & 0.000 & 0.000 & 0.000 & 30 & 0.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & correct & aft & E & total & aft-E-EVI & aft-E-DEL & 0.167 & 0.100 & 0.067 & 0.000 & 0.167 & 30 & 2.000 & 0.000 & 0.500 & 1.000 \\
+llama31-8b & correct & aft & E & residue & aft-E-EVI & aft-E-DKP & 0.167 & 0.100 & 0.067 & 0.000 & 0.167 & 30 & 2.000 & 0.000 & 0.500 & 1.000 \\
+llama31-8b & correct & aft & E & gap & aft-E-DKP & aft-E-DEL & 0.100 & 0.100 & 0.000 & 0.000 & 0.000 & 30 & 0.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & correct & aft & C & total & aft-C-EVI & aft-C-DEL & 0.967 & 0.900 & 0.067 & 0.000 & 0.167 & 30 & 2.000 & 0.000 & 0.500 & 1.000 \\
+llama31-8b & correct & aft & C & residue & aft-C-EVI & aft-C-DKP & 0.967 & 0.933 & 0.033 & 0.000 & 0.100 & 30 & 1.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & correct & aft & C & gap & aft-C-DKP & aft-C-DEL & 0.933 & 0.900 & 0.033 & 0.000 & 0.100 & 30 & 1.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & correct & bef & E & total & bef-E-EVI & bef-E-DEL & 0.067 & 0.100 & -0.033 & -0.100 & 0.000 & 30 & 0.000 & 1.000 & 1.000 & 1.000 \\
+llama31-8b & correct & bef & E & residue & bef-E-EVI & bef-E-DKP & 0.067 & 0.100 & -0.033 & -0.100 & 0.000 & 30 & 0.000 & 1.000 & 1.000 & 1.000 \\
+llama31-8b & correct & bef & E & gap & bef-E-DKP & bef-E-DEL & 0.100 & 0.100 & 0.000 & 0.000 & 0.000 & 30 & 0.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & correct & bef & C & total & bef-C-EVI & bef-C-DEL & 1.000 & 0.933 & 0.067 & 0.000 & 0.167 & 30 & 2.000 & 0.000 & 0.500 & 1.000 \\
+llama31-8b & correct & bef & C & residue & bef-C-EVI & bef-C-DKP & 1.000 & 0.933 & 0.067 & 0.000 & 0.167 & 30 & 2.000 & 0.000 & 0.500 & 1.000 \\
+llama31-8b & correct & bef & C & gap & bef-C-DKP & bef-C-DEL & 0.933 & 0.933 & 0.000 & 0.000 & 0.000 & 30 & 0.000 & 0.000 & 1.000 & 1.000 \\
+llama31-8b & margin & aft & E & total & aft-E-EVI & aft-E-DEL & -17.616 & -18.663 & 1.047 & 0.070 & 2.098 & 30 &  &  &  &  \\
+llama31-8b & margin & aft & E & residue & aft-E-EVI & aft-E-DKP & -17.616 & -19.056 & 1.440 & 0.487 & 2.512 & 30 &  &  &  &  \\
+llama31-8b & margin & aft & E & gap & aft-E-DKP & aft-E-DEL & -19.056 & -18.663 & -0.393 & -0.780 & 0.000 & 30 &  &  &  &  \\
+llama31-8b & margin & aft & C & total & aft-C-EVI & aft-C-DEL & 3.942 & 3.679 & 0.263 & -0.174 & 0.711 & 30 &  &  &  &  \\
+llama31-8b & margin & aft & C & residue & aft-C-EVI & aft-C-DKP & 3.942 & 3.630 & 0.312 & -0.008 & 0.629 & 30 &  &  &  &  \\
+llama31-8b & margin & aft & C & gap & aft-C-DKP & aft-C-DEL & 3.630 & 3.679 & -0.049 & -0.392 & 0.285 & 30 &  &  &  &  \\
+llama31-8b & margin & bef & E & total & bef-E-EVI & bef-E-DEL & -18.336 & -19.033 & 0.697 & 0.019 & 1.424 & 30 &  &  &  &  \\
+llama31-8b & margin & bef & E & residue & bef-E-EVI & bef-E-DKP & -18.336 & -19.150 & 0.814 & 0.406 & 1.285 & 30 &  &  &  &  \\
+llama31-8b & margin & bef & E & gap & bef-E-DKP & bef-E-DEL & -19.150 & -19.033 & -0.117 & -0.586 & 0.346 & 30 &  &  &  &  \\
+llama31-8b & margin & bef & C & total & bef-C-EVI & bef-C-DEL & 2.910 & 2.934 & -0.024 & -0.491 & 0.454 & 30 &  &  &  &  \\
+llama31-8b & margin & bef & C & residue & bef-C-EVI & bef-C-DKP & 2.910 & 2.660 & 0.250 & -0.207 & 0.699 & 30 &  &  &  &  \\
+llama31-8b & margin & bef & C & gap & bef-C-DKP & bef-C-DEL & 2.660 & 2.934 & -0.274 & -0.656 & 0.068 & 30 &  &  &  &  \\
+\bottomrule
+\end{tabular}

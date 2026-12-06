@@ -1,0 +1,7 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.30s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.15s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.03s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.41it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.16it/s]
+`torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to eager attention. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+[1/5] 2hop__460946_294723 7.2s peak 15958 MB
+[2/5] 2hop__252311_366220 7.5s peak 16085 MB
+[3/5] 2hop__701895_752697 7.4s peak 16279 MB
+[4/5] 2hop__259228_793698 6.8s peak 16040 MB
+[5/5] 2hop__697790_864352 6.6s peak 16179 MB

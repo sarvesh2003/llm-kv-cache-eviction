@@ -1,0 +1,32 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.18s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.09s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:00,  1.00it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.45it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.21it/s]
+`torch.nn.functional.scaled_dot_product_attention` does not support `output_attentions=True`. Falling back to eager attention. This warning can be removed using the argument `attn_implementation="eager"` when loading the model.
+[1/30] 2hop__242045_2684 8.8s peak 16217 MB
+[2/30] 2hop__102981_36414 6.9s peak 16361 MB
+[3/30] 2hop__400988_49441 9.4s peak 16381 MB
+[4/30] 2hop__671664_646310 7.4s peak 16011 MB
+[5/30] 2hop__488811_30110 11.9s peak 16033 MB
+[6/30] 2hop__424189_49441 9.4s peak 16428 MB
+[7/30] 2hop__552607_126089 12.9s peak 16182 MB
+[8/30] 2hop__95411_55138 7.5s peak 16126 MB
+[9/30] 2hop__636542_24846 9.3s peak 16516 MB
+[10/30] 2hop__103729_34205 7.0s peak 16075 MB
+[11/30] 2hop__28974_21326 8.4s peak 16428 MB
+[12/30] 2hop__603154_422982 7.2s peak 16030 MB
+[13/30] 2hop__129233_687286 8.0s peak 15892 MB
+[14/30] 2hop__434277_127375 6.9s peak 16257 MB
+[15/30] 2hop__197667_909 6.2s peak 16256 MB
+[16/30] 2hop__149881_511442 6.7s peak 16055 MB
+[17/30] 2hop__51081_36741 8.2s peak 16596 MB
+[18/30] 2hop__3880_909 6.9s peak 16436 MB
+[19/30] 2hop__206075_4037 9.3s peak 16195 MB
+[20/30] 2hop__143243_774871 6.7s peak 15894 MB
+[21/30] 2hop__121505_630117 6.2s peak 16117 MB
+[22/30] 2hop__570284_680902 6.8s peak 16074 MB
+[23/30] 2hop__405040_160798 7.5s peak 16037 MB
+[24/30] 2hop__140732_126525 7.2s peak 16214 MB
+[25/30] 2hop__161151_42429 7.4s peak 16251 MB
+[26/30] 2hop__249582_829081 6.5s peak 16059 MB
+[27/30] 2hop__136312_714072 6.8s peak 16024 MB
+[28/30] 2hop__596384_92853 7.7s peak 16305 MB
+[29/30] 2hop__147030_336847 7.1s peak 16066 MB
+[30/30] 2hop__81659_52835 7.9s peak 16161 MB

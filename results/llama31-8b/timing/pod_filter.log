@@ -1,0 +1,90 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:14<00:44, 14.68s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:32<00:33, 16.73s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:46<00:15, 15.44s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:47<00:00,  9.56s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:47<00:00, 11.82s/it]
+  [closed_book_fail] 64/3185  3s
+  [closed_book_fail] 704/3185  32s
+  [closed_book_fail] 1344/3185  60s
+  [closed_book_fail] 1984/3185  89s
+  [closed_book_fail] 2624/3185  117s
+  [closed_book_fail] 3185/3185  142s
+closed_book_fail          3185 ->  2943
+  [hop2_closed_book_fail] 64/2943  3s
+  [hop2_closed_book_fail] 704/2943  28s
+  [hop2_closed_book_fail] 1344/2943  53s
+  [hop2_closed_book_fail] 1984/2943  80s
+  [hop2_closed_book_fail] 2624/2943  106s
+  [hop2_closed_book_fail] 2943/2943  119s
+hop2_closed_book_fail     2943 ->  2161
+  [full_aft_correct] 4/2161  2s
+  [full_aft_correct] 44/2161  19s
+  [full_aft_correct] 84/2161  37s
+  [full_aft_correct] 124/2161  54s
+  [full_aft_correct] 164/2161  71s
+  [full_aft_correct] 204/2161  89s
+  [full_aft_correct] 244/2161  107s
+  [full_aft_correct] 284/2161  124s
+  [full_aft_correct] 324/2161  142s
+  [full_aft_correct] 364/2161  160s
+  [full_aft_correct] 404/2161  176s
+  [full_aft_correct] 444/2161  194s
+  [full_aft_correct] 484/2161  212s
+  [full_aft_correct] 524/2161  230s
+  [full_aft_correct] 564/2161  246s
+  [full_aft_correct] 604/2161  266s
+  [full_aft_correct] 644/2161  284s
+  [full_aft_correct] 684/2161  301s
+  [full_aft_correct] 724/2161  319s
+  [full_aft_correct] 764/2161  336s
+  [full_aft_correct] 804/2161  354s
+  [full_aft_correct] 844/2161  372s
+  [full_aft_correct] 884/2161  389s
+  [full_aft_correct] 924/2161  408s
+  [full_aft_correct] 964/2161  423s
+  [full_aft_correct] 1004/2161  442s
+  [full_aft_correct] 1044/2161  460s
+  [full_aft_correct] 1084/2161  476s
+  [full_aft_correct] 1124/2161  494s
+  [full_aft_correct] 1164/2161  511s
+  [full_aft_correct] 1204/2161  530s
+  [full_aft_correct] 1244/2161  547s
+  [full_aft_correct] 1284/2161  565s
+  [full_aft_correct] 1324/2161  584s
+  [full_aft_correct] 1364/2161  601s
+  [full_aft_correct] 1404/2161  619s
+  [full_aft_correct] 1444/2161  634s
+  [full_aft_correct] 1484/2161  650s
+  [full_aft_correct] 1524/2161  666s
+  [full_aft_correct] 1564/2161  684s
+  [full_aft_correct] 1604/2161  701s
+  [full_aft_correct] 1644/2161  719s
+  [full_aft_correct] 1684/2161  736s
+  [full_aft_correct] 1724/2161  753s
+  [full_aft_correct] 1764/2161  772s
+  [full_aft_correct] 1804/2161  789s
+  [full_aft_correct] 1844/2161  807s
+  [full_aft_correct] 1884/2161  823s
+  [full_aft_correct] 1924/2161  841s
+  [full_aft_correct] 1964/2161  858s
+  [full_aft_correct] 2004/2161  876s
+  [full_aft_correct] 2044/2161  891s
+  [full_aft_correct] 2084/2161  908s
+  [full_aft_correct] 2124/2161  925s
+  [full_aft_correct] 2161/2161  942s
+full_aft_correct          2161 ->   489
+  [full_bef_correct] 4/489  2s
+  [full_bef_correct] 44/489  21s
+  [full_bef_correct] 84/489  38s
+  [full_bef_correct] 124/489  56s
+  [full_bef_correct] 164/489  73s
+  [full_bef_correct] 204/489  90s
+  [full_bef_correct] 244/489  110s
+  [full_bef_correct] 284/489  129s
+  [full_bef_correct] 324/489  146s
+  [full_bef_correct] 364/489  164s
+  [full_bef_correct] 404/489  181s
+  [full_bef_correct] 444/489  200s
+  [full_bef_correct] 484/489  216s
+  [full_bef_correct] 489/489  218s
+full_bef_correct           489 ->   359
+
+filtered: 359 (passed all stages: 359, cap 600)  ->  data/llama31-8b/filtered.jsonl
+WARNING: fewer than 400 questions; see B4.5 (rerun data_build with a larger --n_train)
+FILTER_EXIT=0

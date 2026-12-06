@@ -1,0 +1,3 @@
+timestamp, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz]
+2026/12/06 17:54:57.635, NVIDIA A40, 15591 MiB, 46068 MiB, 0 %, 49, 112.81 W, 1740 MHz
+2026/12/06 17:55:27.641, NVIDIA A40, 16765 MiB, 46068 MiB, 99 %, 59, 272.28 W, 1725 MHz

@@ -1,0 +1,6 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:30<01:30, 30.09s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:51<00:49, 24.76s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [01:13<00:23, 23.74s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:22<00:00, 17.67s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:22<00:00, 20.50s/it]
+[1/5] 2hop__242045_2684 8.1s peak 16203 MB
+[2/5] 2hop__102981_36414 6.2s peak 16307 MB
+[3/5] 2hop__400988_49441 8.2s peak 16330 MB
+[4/5] 2hop__671664_646310 6.3s peak 15991 MB
+[5/5] 2hop__488811_30110 9.9s peak 15997 MB
