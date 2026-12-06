@@ -63,5 +63,8 @@
     "PARA_FMT": "Title: {title}\n{text}\n\n",
     "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
     "IDK_STRING": "I don't know"
-  }
+  },
+  "finished_utc": "2026-12-06T22:51:07Z",
+  "raw_rows": 8400,
+  "raw_sha256": "206deb7e90907d9c61cd23b3b2bbb109d350a166593832bd626a90fe0f0ae26b"
 }
