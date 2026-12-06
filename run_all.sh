@@ -8,7 +8,7 @@ if [ "${1:-}" = "--local" ]; then
     python -m src.bugcheck --model "$M" --data "$D" --n 10 --shortest
     python -m src.run_conditions --model "$M" --data "$D" --run smoke --limit 20
     python -m src.grade --model "$M" --run smoke --data "$D"
-    python -m src.error_analysis --model "$M" --run smoke --data "$D"
+    python -m src.error_analysis --model "$M" --run smoke --data "$D" --all
     python -m src.stats --models "$M" --run smoke --all
     python -m src.figures --models "$M" --run smoke
     NO_PUSH=1 BUNDLE_DIR=. scripts/collect.sh "$M" smoke
