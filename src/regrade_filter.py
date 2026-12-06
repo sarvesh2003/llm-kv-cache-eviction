@@ -5,8 +5,10 @@ python -m src.regrade_filter --model llama31-8b
 No model is run. Every filter stage's prediction is in filter_preds.jsonl, so a grader fix made
 before the H8 freeze can be applied offline:
   1. rebuild the original order of all survivors (sorted by qid, shuffled with seed 1234), and
-     check that its first 600 reproduce the current filtered.jsonl exactly;
-  2. drop any survivor that fails a stage under the current grader;
+     check that the current filtered.jsonl follows that order (it is its first 600 after any
+     earlier regrades);
+  2. drop any survivor that fails a stage under the current grader, or whose answer now matches
+     a non-evidence paragraph or the question under the current normalization (leak re-check);
   3. refill to 600 from the remaining survivors in that same order.
 Questions that only start passing under the new grader are not added: they would need
 generation for stages they never reached, and adding them would reorder the shuffle.
@@ -21,6 +23,7 @@ import os
 import random
 import subprocess
 
+from src.data_build import has_any
 from src.filter import CAP, SEED, sha256
 from src.grade import gold_strings, grade, read_jsonl
 
@@ -40,25 +43,35 @@ def main(argv=None):
 
     order = sorted(surv, key=lambda r: r["qid"])
     random.Random(SEED).shuffle(order)
-    assert [r["qid"] for r in order[:CAP]] == [r["qid"] for r in current], \
-        "cannot reproduce the current filtered.jsonl order; stop"
+    pos = {r["qid"]: i for i, r in enumerate(order)}
+    cur_pos = [pos.get(r["qid"], -1) for r in current]
+    assert -1 not in cur_pos and cur_pos == sorted(cur_pos), \
+        "current filtered.jsonl does not follow the seeded survivor order; stop"
 
     by_q = {}
     for p in preds:
         by_q.setdefault(p["qid"], {})[p["stage"]] = p["pred"]
 
-    def passes(q):
-        st = by_q[q]
-        return all(s in st and (grade(st[s], gold_strings(cands[q])) == "correct") == must
-                   for s, must in STAGES.items())
+    def reasons(q):
+        st, r = by_q[q], cands[q]
+        why = [s for s, must in STAGES.items()
+               if s not in st or (grade(st[s], gold_strings(r)) == "correct") != must]
+        why += [f"leak_{role}" for role, p in r["paragraphs"].items()
+                if role != "E" and has_any(p["title"] + " " + p["text"], gold_strings(r))]
+        if has_any(r["question"], gold_strings(r)):
+            why.append("answer_in_question")
+        return why
 
-    keep = [r for r in order if passes(r["qid"])]
+    why = {r["qid"]: reasons(r["qid"]) for r in order}
+    keep = [r for r in order if not why[r["qid"]]]
     new = keep[:CAP]
     cur_q, new_q = [r["qid"] for r in current], [r["qid"] for r in new]
     excluded = [q for q in cur_q if q not in set(new_q)]
     added = [q for q in new_q if q not in set(cur_q)]
-    print(f"survivors {len(order)} -> {len(keep)} under the current grader; "
-          f"excluded from the 600: {len(excluded)}, replacements: {len(added)}")
+    print(f"survivors {len(order)} -> {len(keep)} under the current grader and leak check; "
+          f"excluded from the current {len(cur_q)}: {len(excluded)}, replacements: {len(added)}")
+    for q in excluded:
+        print(f"  excluded {q} (position {cur_q.index(q)}): {why[q]}")
     print(f"first 30 unchanged: {cur_q[:30] == new_q[:30]}")
 
     with open(os.path.join(d, "filtered.jsonl"), "w", encoding="utf-8", newline="\n") as f:
@@ -80,9 +93,9 @@ def main(argv=None):
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     man.setdefault("regrades", []).append({
         "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "git_commit": commit,
-        "rule": "drop survivors failing under the current grader; refill from the seeded survivor order",
+        "rule": "drop survivors failing a stage under the current grader or the leak re-check; refill from the seeded survivor order",
         "survivors_before": len(order), "survivors_after": len(keep),
-        "excluded": excluded, "replacements": added})
+        "excluded": {q: why[q] for q in excluded}, "replacements": added})
     man["n_filtered"] = len(new)
     man["filtered_sha256"] = sha256(os.path.join(d, "filtered.jsonl"))
     with open(man_path, "w", encoding="utf-8", newline="\n") as f:

@@ -52,10 +52,13 @@ know". Filter (iii) ensures every analysed question was answerable from the cont
 with. Stage counts are in Table D1: 6,173 candidates → 5,717 fail closed-book → 4,237 fail the
 hop-2 closed-book question → 952 correct in full context (`aft`) → 709 also correct in `bef`. We
 shuffle the survivors (seed 1234) and keep the first 600. Before freezing the grader we audited
-all 17,079 filter predictions and fixed three normalization gaps: accents, number words, and
-US-style versus day-first dates. Re-grading the stored predictions removed 12 survivors whose
-closed-book answer was in fact correct (10 of them among the 600). We replaced those with the next
-survivors in the same seeded order, leaving 697 survivors and 600 questions. Filtering uses batched greedy decoding. The
+all 17,079 filter predictions and the 30-question pilot, and fixed four normalization gaps:
+accents, number words, US-style versus day-first dates, and a leading preposition before a number
+("In 1642"). We re-applied the fixed grader to the stored predictions and re-ran the answer-leak
+check with the new normalization. This removed 21 survivors: a closed-book answer that was in fact
+correct, or an answer that appears in a non-evidence paragraph. 18 of them were among the 600, and
+we replaced them with the next survivors in the same seeded order, leaving 688 survivors and 600
+questions. Filtering uses batched greedy decoding. The
 full-context stage is the binding one: with all evidence present, Llama abstained on 66% of the
 questions that reached it and answered wrongly on 12%. Our filter therefore selects questions
 Llama can answer from context, so results are conditional on that set (§7). The analysis set re-applies the full-context condition inside the experiment engine
@@ -79,9 +82,9 @@ In `aft` the bridge paragraph follows the evidence, so it is encoded while E is 
 boundary to **exactly** the token length of B, measured with each model's own tokenizer. As a
 result E occupies the same token positions in both orders, and the same number of tokens follows
 it. Only *which* paragraph follows E changes. C is trimmed to between len(E) − 3 and len(E)
-tokens (an exact match for 584 of the 600 filtered Llama questions), so removing C leaves a gap of
+tokens (an exact match for 585 of the 600 filtered Llama questions), so removing C leaves a gap of
 almost the same size as removing E. C mentions neither the answer nor the bridge entity. Only E
-may contain the answer. Filtered Llama prompts average 1,203 ± 255 tokens (Table D2).
+may contain the answer. Filtered Llama prompts average 1,198 ± 252 tokens (Table D2).
 
 ## §3.4 Outcomes: labels (Prakash's part)
 

@@ -46,11 +46,9 @@ def funnel(model, run):
     p = os.path.join(d, "filter_log.csv")
     if os.path.exists(p):                      # sum the stages over top-up rounds (B4.5)
         log = list(csv.DictReader(open(p, encoding="utf-8")))
-        last = max(int(r.get("round") or 1) for r in log)
         for r in log:
-            if r["stage"] == "final_capped":
-                if int(r.get("round") or 1) == last:
-                    rows["final_capped"] = int(r["n_kept"])
+            if r["stage"] in ("final_capped", "regrade_excluded"):    # whole-set stages: latest round
+                rows[r["stage"]] = int(r["n_kept"])
             elif r["stage"] != "candidates":
                 rows[r["stage"]] = rows.get(r["stage"], 0) + int(r["n_kept"])
     p = os.path.join("results", model, run, "graded.jsonl")

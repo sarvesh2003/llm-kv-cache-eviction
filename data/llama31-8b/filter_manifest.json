@@ -228,7 +228,7 @@
   ],
   "n_survivors_all_rounds": 709,
   "n_filtered": 600,
-  "filtered_sha256": "ef7d30722d6a87ae73686843f20b1901643027a50161523c5dd9ca321d3a591d",
+  "filtered_sha256": "66cea693866b9187394898781a3daaf6f3c173f2ae8e3a7abbf097264b9bb57b",
   "regrades": [
     {
       "utc": "2026-12-06T17:50:58.284089+00:00",
@@ -261,6 +261,50 @@
         "2hop__498251_126089"
       ],
       "filtered_sha256": "ef7d30722d6a87ae73686843f20b1901643027a50161523c5dd9ca321d3a591d"
+    },
+    {
+      "utc": "2026-12-06T18:42:32.045739+00:00",
+      "git_commit": "457a060ce36ecec4391fedf97f2c6eb969e19a54",
+      "rule": "drop survivors failing a stage under the current grader or the leak re-check; refill from the seeded survivor order",
+      "survivors_before": 709,
+      "survivors_after": 688,
+      "excluded": {
+        "2hop__197667_909": [
+          "closed_book_fail",
+          "leak_DB"
+        ],
+        "2hop__3880_909": [
+          "leak_F5"
+        ],
+        "2hop__91620_77860": [
+          "hop2_closed_book_fail"
+        ],
+        "2hop__40235_77860": [
+          "hop2_closed_book_fail"
+        ],
+        "2hop__21104_16254": [
+          "hop2_closed_book_fail"
+        ],
+        "2hop__21103_16254": [
+          "hop2_closed_book_fail"
+        ],
+        "2hop__805672_7666": [
+          "leak_C"
+        ],
+        "2hop__559574_57673": [
+          "leak_C"
+        ]
+      },
+      "replacements": [
+        "2hop__622308_61845",
+        "2hop__501254_21587",
+        "2hop__155528_4681",
+        "2hop__751390_541630",
+        "2hop__538735_3296",
+        "2hop__128818_680902",
+        "2hop__545711_52835",
+        "2hop__5371_5418"
+      ]
     }
   ],
   "line_endings_note": "Hashes are of LF files, as stored in git. data_sha256 (and the same field in previous_rounds) was computed on the pod over a CRLF copy of candidates.jsonl sent from Windows; the content is identical. LF sha256 of candidates.jsonl: f7ea2cc49f88e0d39e1e6f0209887e8edae25716e5f90aad27edd9b10c8919e3"

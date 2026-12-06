@@ -56,6 +56,10 @@ CASES = [
     ("Betsy Clooney.", ["Betty Clooney"], "wrong"),
     ("Alan Osmond", ["Marie Osmond"], "wrong"),
     ("No one knows.", ["Barack Obama"], "wrong"),
+    ("I'm not sure, but I'll give it a guess: 1642.", ["In 1642"], "correct"),   # leading preposition
+    ("In 1642", ["1642"], "correct"),
+    ("On the Road", ["Road"], "correct"),                                       # no digit: unchanged
+    ("Around 43-45 inches.", ["40 inches"], "wrong"),
 ]
 
 
