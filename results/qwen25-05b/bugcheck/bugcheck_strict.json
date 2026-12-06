@@ -1,0 +1,193 @@
+{
+ "model": "qwen25-05b",
+ "strict": true,
+ "n": 30,
+ "verdict": {
+  "V3": true,
+  "ALL_PASS": true
+ },
+ "results": {
+  "V3": [
+   {
+    "qid": "toy__003",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 2.574920654296875e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__006",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 1.2755393981933594e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__012",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 2.8908252716064453e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__015",
+    "max_kv_diff": 9.274482727050781e-05,
+    "margin_diff": 3.129243850708008e-07,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__017",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 1.3232231140136719e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__018",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 1.3083219528198242e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__021",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 1.1324882507324219e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__023",
+    "max_kv_diff": 4.7206878662109375e-05,
+    "margin_diff": 1.8238089978694916e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__024",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 7.68899917602539e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__027",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 8.702278137207031e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__029",
+    "max_kv_diff": 9.274482727050781e-05,
+    "margin_diff": 1.7525628209114075e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__030",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 2.1785497665405273e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__005",
+    "max_kv_diff": 7.836520671844482e-05,
+    "margin_diff": 3.83816659450531e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__008",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 5.7220458984375e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__011",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__014",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 5.673803389072418e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__026",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__002",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 2.252962440252304e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__004",
+    "max_kv_diff": 0.0,
+    "margin_diff": 0.0,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__007",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 9.39890742301941e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__010",
+    "max_kv_diff": 9.274482727050781e-05,
+    "margin_diff": 3.814697265625e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__013",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 6.910413503646851e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__016",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 4.76837158203125e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__019",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 2.25752592086792e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__025",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 9.863637387752533e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__028",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 4.889443516731262e-06,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__001",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 1.284480094909668e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__009",
+    "max_kv_diff": 9.274482727050781e-05,
+    "margin_diff": 4.589557647705078e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__020",
+    "max_kv_diff": 4.673004150390625e-05,
+    "margin_diff": 3.0154362320899963e-05,
+    "same_pred": true
+   },
+   {
+    "qid": "toy__022",
+    "max_kv_diff": 9.274482727050781e-05,
+    "margin_diff": 3.896624548360705e-06,
+    "same_pred": true
+   }
+  ]
+ }
+}

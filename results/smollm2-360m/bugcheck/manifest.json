@@ -1,0 +1,66 @@
+{
+  "run_id": "20261205-212926-1c49b0",
+  "started_utc": "2026-12-06T02:29:26Z",
+  "argv": [
+    "/mnt/d/GenAI - Final Project Submission/src/bugcheck.py",
+    "--model",
+    "smollm2-360m",
+    "--data",
+    "tests/toy_records.jsonl",
+    "--n",
+    "10",
+    "--shortest"
+  ],
+  "args": {
+    "model": "smollm2-360m",
+    "data": "tests/toy_records.jsonl",
+    "n": 10,
+    "shortest": true,
+    "strict": false,
+    "device": "cuda",
+    "dtype": null
+  },
+  "config": {
+    "name": "smollm2-360m",
+    "path": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "dtype": "bfloat16",
+    "max_new_tokens": 32,
+    "seed": 1234
+  },
+  "run_cfg": {
+    "max_new_tokens": 32,
+    "attn_diag": true,
+    "alias_cap": 3,
+    "hidden_layers": [
+      8,
+      16,
+      24,
+      32
+    ]
+  },
+  "git_commit": "d369c9ca8485bdf629038bf065a8ee77b2ad7a7a",
+  "git_dirty": true,
+  "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "tokenizer_class": "GPT2TokenizerFast",
+  "dtype": "torch.bfloat16",
+  "attn_impl": "sdpa",
+  "n_layers": 32,
+  "n_kv_heads": 5,
+  "torch": "2.15.0+cu132",
+  "transformers": "4.51.3",
+  "cuda": "13.2",
+  "python": "3.11.17",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_mem_gb": 8.0,
+  "host": "DESKTOP-LMKL2BU",
+  "runpod_pod_id": null,
+  "data_path": "tests/toy_records.jsonl",
+  "data_sha256": "07942609e88b69e24a36d6c6f078ebfc60b32b2c87e545b6176a75c535cf1cbb",
+  "prompts": {
+    "INSTRUCTION": "Read the passages below and answer the question that follows. Use only information stated in the passages. If the passages do not contain the answer, reply exactly: I don't know",
+    "PARA_FMT": "Title: {title}\n{text}\n\n",
+    "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
+    "IDK_STRING": "I don't know"
+  }
+}
