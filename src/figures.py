@@ -24,6 +24,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
+WIDTH = 5.5                                    # NeurIPS text width (in): figures print at 100%, so 8 pt stays 8 pt
 COLORS = {"correct": "#009E73", "idk": "#999999", "wrong": "#D55E00"}      # Okabe-Ito
 EFFECT_STYLE = {"residue": ("#0072B2", "o"), "gap": ("#E69F00", "s")}
 STACK = ("wrong", "idk", "correct")                                          # bottom to top
@@ -55,7 +56,7 @@ def _save(fig, out_dir, name):
 
 
 def fig2_outcomes(rates, model):
-    fig, axes = plt.subplots(2, 2, figsize=(7.0, 4.8), sharey=True)
+    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 4.6), sharey=True)
     by_cond = rates.set_index("cond")
     for i, t in enumerate(TARGETS):
         for j, o in enumerate(ORDERS):
@@ -88,7 +89,7 @@ def fig2_outcomes(rates, model):
 def fig3_decomposition(contrasts):
     C = contrasts[contrasts["effect"].isin(EFFECT_STYLE) & contrasts["outcome"].isin(("wrong", "idk"))]
     keys = [(m, o, t) for m in dict.fromkeys(C["model"]) for o in ORDERS for t in TARGETS]
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 0.32 * len(keys) + 1.1), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 0.3 * len(keys) + 1.3), sharey=True)
     for ax, out in zip(axes, ("wrong", "idk")):
         for k, (m, o, t) in enumerate(keys):
             for eff, dy in (("residue", -0.15), ("gap", 0.15)):
@@ -116,7 +117,7 @@ def fig3_decomposition(contrasts):
 def fig5_error_sources(tables):
     """tables: {model: error_sources DataFrame}. Stacked share of wrong answers by source."""
     conds = [f"{o}-E-{m}" for o in ORDERS for m in ("DEL", "DKP", "EVI")]
-    fig, axes = plt.subplots(1, len(tables), figsize=(3.6 * len(tables), 3.4), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(tables), figsize=(WIDTH, 3.6), sharey=True, squeeze=False)
     for ax, (model, T) in zip(axes[0], tables.items()):
         x, bottom = np.arange(len(conds)), np.zeros(len(conds))
         for src, (color, label) in SOURCE_STYLE.items():
@@ -128,7 +129,7 @@ def fig5_error_sources(tables):
             n = T.loc[T["cond"] == c, "n_wrong"]
             ax.text(xi, 101.5, f"n={int(n.iloc[0]) if len(n) else 0}", ha="center", va="bottom", fontsize=8)
         ax.axvline(2.5, color="black", lw=0.6, ls=":")
-        ax.set_xticks(x, conds, rotation=25, ha="right")
+        ax.set_xticks(x, conds, rotation=45, ha="right")
         ax.set_ylim(0, 110)
         ax.set_yticks(range(0, 101, 20))
         ax.set_title(model, pad=14)

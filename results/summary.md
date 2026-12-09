@@ -190,6 +190,7 @@ Bridge share of wrong answers (bridge entity + bridge paragraph):
 | Run | GPU | Questions | s / question | GPU hours |
 |---|---|---|---|---|
 | main | NVIDIA GeForce RTX 3090 | 551 | 7.32 | 1.12 |
+| pilot | NVIDIA GeForce RTX 4090 | 20 | 6.50 | 0.04 |
 
 ## Manual check
 
