@@ -1,0 +1,70 @@
+{
+  "run_id": "20261212-040800-7b1c30",
+  "started_utc": "2026-12-12T04:08:00Z",
+  "argv": [
+    "/root/kvx-engine/src/run_conditions.py",
+    "--model",
+    "qwen25-7b",
+    "--data",
+    "data/qwen25-7b/filtered.jsonl",
+    "--run",
+    "main"
+  ],
+  "args": {
+    "model": "qwen25-7b",
+    "data": "data/qwen25-7b/filtered.jsonl",
+    "run": "main",
+    "limit": null,
+    "orders": "aft,bef",
+    "device": "cuda",
+    "dtype": null,
+    "no_attn_diag": false
+  },
+  "config": {
+    "name": "qwen25-7b",
+    "path": "Qwen/Qwen2.5-7B-Instruct",
+    "dtype": "bfloat16",
+    "max_new_tokens": 32,
+    "seed": 1234
+  },
+  "run_cfg": {
+    "max_new_tokens": 32,
+    "attn_diag": true,
+    "hidden_layers": [
+      7,
+      14,
+      21,
+      28
+    ],
+    "alias_cap": 3,
+    "orders": "aft,bef"
+  },
+  "git_commit": "676916731071d4350ef6c9ed5ade47ec61232217",
+  "git_dirty": true,
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "tokenizer_class": "Qwen2TokenizerFast",
+  "dtype": "torch.bfloat16",
+  "attn_impl": "sdpa",
+  "n_layers": 28,
+  "n_kv_heads": 4,
+  "torch": "2.8.0+cu129",
+  "transformers": "4.51.3",
+  "cuda": "12.9",
+  "python": "3.12.3",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "gpu_mem_gb": 23.6,
+  "host": "78559fa48a8c",
+  "runpod_pod_id": null,
+  "data_path": "data/qwen25-7b/filtered.jsonl",
+  "data_sha256": "529f96e4582a571d67f07d7a8704c765019667c49624372fb932d601e0a7e025",
+  "prompts": {
+    "INSTRUCTION": "Read the passages below and answer the question that follows. Use only information stated in the passages. If the passages do not contain the answer, reply exactly: I don't know",
+    "PARA_FMT": "Title: {title}\n{text}\n\n",
+    "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
+    "IDK_STRING": "I don't know"
+  },
+  "finished_utc": "2026-12-12T05:15:13Z",
+  "raw_rows": 7714,
+  "raw_sha256": "b6029df1793565627fc36c13dd65ea3b51d8ed1d664ced38608f5a10ca7a0a4e"
+}

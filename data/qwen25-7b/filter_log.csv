@@ -1,0 +1,13 @@
+round,stage,n_in,n_kept,seconds
+1,candidates,6099,6099,0
+1,closed_book_fail,6099,5694,152.4
+1,hop2_closed_book_fail,5694,4837,134.0
+1,full_aft_correct,4837,527,1049.0
+1,full_bef_correct,527,290,114.7
+1,final_capped,290,290,0
+2,candidates,5438,5438,0
+2,closed_book_fail,5438,5057,134.9
+2,hop2_closed_book_fail,5057,4206,125.1
+2,full_aft_correct,4206,447,918.7
+2,full_bef_correct,447,261,101.9
+2,final_capped,551,551,0

@@ -1,0 +1,186 @@
+versions 2.8.0+cu129 4.51.3
+code: c4d230bde2c9f9a04f8d4366fdbadc45529168aa
+candidates: 6099 lines, sha256 8fcaf56f4ff3fd55
+download start 20:53:35
+/workspace/kavinn/hf/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+download end 20:54:45
+filter start 20:54:45
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:05<00:17,  6.00s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:13<00:13,  6.80s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:20<00:06,  6.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:20<00:00,  5.03s/it]
+  [closed_book_fail] 64/6099  3s
+  [closed_book_fail] 704/6099  18s
+  [closed_book_fail] 1344/6099  34s
+  [closed_book_fail] 1984/6099  49s
+  [closed_book_fail] 2624/6099  65s
+  [closed_book_fail] 3264/6099  80s
+  [closed_book_fail] 3904/6099  96s
+  [closed_book_fail] 4544/6099  111s
+  [closed_book_fail] 5184/6099  127s
+  [closed_book_fail] 5824/6099  143s
+  [closed_book_fail] 6099/6099  150s
+closed_book_fail          6099 ->  5694
+  [hop2_closed_book_fail] 64/5694  1s
+  [hop2_closed_book_fail] 704/5694  16s
+  [hop2_closed_book_fail] 1344/5694  31s
+  [hop2_closed_book_fail] 1984/5694  46s
+  [hop2_closed_book_fail] 2624/5694  61s
+  [hop2_closed_book_fail] 3264/5694  76s
+  [hop2_closed_book_fail] 3904/5694  90s
+  [hop2_closed_book_fail] 4544/5694  105s
+  [hop2_closed_book_fail] 5184/5694  120s
+  [hop2_closed_book_fail] 5694/5694  132s
+hop2_closed_book_fail     5694 ->  4837
+  [full_aft_correct] 4/4837  1s
+  [full_aft_correct] 44/4837  8s
+  [full_aft_correct] 84/4837  16s
+  [full_aft_correct] 124/4837  27s
+  [full_aft_correct] 164/4837  35s
+  [full_aft_correct] 204/4837  44s
+  [full_aft_correct] 244/4837  52s
+  [full_aft_correct] 284/4837  61s
+  [full_aft_correct] 324/4837  70s
+  [full_aft_correct] 364/4837  78s
+  [full_aft_correct] 404/4837  87s
+  [full_aft_correct] 444/4837  95s
+  [full_aft_correct] 484/4837  105s
+  [full_aft_correct] 524/4837  114s
+  [full_aft_correct] 564/4837  122s
+  [full_aft_correct] 604/4837  132s
+  [full_aft_correct] 644/4837  140s
+  [full_aft_correct] 684/4837  148s
+  [full_aft_correct] 724/4837  157s
+  [full_aft_correct] 764/4837  166s
+  [full_aft_correct] 804/4837  174s
+  [full_aft_correct] 844/4837  182s
+  [full_aft_correct] 884/4837  191s
+  [full_aft_correct] 924/4837  200s
+  [full_aft_correct] 964/4837  208s
+  [full_aft_correct] 1004/4837  217s
+  [full_aft_correct] 1044/4837  225s
+  [full_aft_correct] 1084/4837  235s
+  [full_aft_correct] 1124/4837  243s
+  [full_aft_correct] 1164/4837  251s
+  [full_aft_correct] 1204/4837  259s
+  [full_aft_correct] 1244/4837  267s
+  [full_aft_correct] 1284/4837  275s
+  [full_aft_correct] 1324/4837  283s
+  [full_aft_correct] 1364/4837  292s
+  [full_aft_correct] 1404/4837  302s
+  [full_aft_correct] 1444/4837  310s
+  [full_aft_correct] 1484/4837  318s
+  [full_aft_correct] 1524/4837  327s
+  [full_aft_correct] 1564/4837  336s
+  [full_aft_correct] 1604/4837  344s
+  [full_aft_correct] 1644/4837  353s
+  [full_aft_correct] 1684/4837  361s
+  [full_aft_correct] 1724/4837  369s
+  [full_aft_correct] 1764/4837  377s
+  [full_aft_correct] 1804/4837  385s
+  [full_aft_correct] 1844/4837  393s
+  [full_aft_correct] 1884/4837  402s
+  [full_aft_correct] 1924/4837  411s
+  [full_aft_correct] 1964/4837  420s
+  [full_aft_correct] 2004/4837  427s
+  [full_aft_correct] 2044/4837  435s
+  [full_aft_correct] 2084/4837  445s
+  [full_aft_correct] 2124/4837  453s
+  [full_aft_correct] 2164/4837  462s
+  [full_aft_correct] 2204/4837  470s
+  [full_aft_correct] 2244/4837  478s
+  [full_aft_correct] 2284/4837  486s
+  [full_aft_correct] 2324/4837  495s
+  [full_aft_correct] 2364/4837  503s
+  [full_aft_correct] 2404/4837  511s
+  [full_aft_correct] 2444/4837  519s
+  [full_aft_correct] 2484/4837  527s
+  [full_aft_correct] 2524/4837  535s
+  [full_aft_correct] 2564/4837  544s
+  [full_aft_correct] 2604/4837  553s
+  [full_aft_correct] 2644/4837  561s
+  [full_aft_correct] 2684/4837  570s
+  [full_aft_correct] 2724/4837  578s
+  [full_aft_correct] 2764/4837  587s
+  [full_aft_correct] 2804/4837  595s
+  [full_aft_correct] 2844/4837  603s
+  [full_aft_correct] 2884/4837  611s
+  [full_aft_correct] 2924/4837  621s
+  [full_aft_correct] 2964/4837  630s
+  [full_aft_correct] 3004/4837  638s
+  [full_aft_correct] 3044/4837  647s
+  [full_aft_correct] 3084/4837  656s
+  [full_aft_correct] 3124/4837  665s
+  [full_aft_correct] 3164/4837  674s
+  [full_aft_correct] 3204/4837  683s
+  [full_aft_correct] 3244/4837  692s
+  [full_aft_correct] 3284/4837  700s
+  [full_aft_correct] 3324/4837  708s
+  [full_aft_correct] 3364/4837  717s
+  [full_aft_correct] 3404/4837  727s
+  [full_aft_correct] 3444/4837  736s
+  [full_aft_correct] 3484/4837  745s
+  [full_aft_correct] 3524/4837  755s
+  [full_aft_correct] 3564/4837  763s
+  [full_aft_correct] 3604/4837  771s
+  [full_aft_correct] 3644/4837  780s
+  [full_aft_correct] 3684/4837  788s
+  [full_aft_correct] 3724/4837  796s
+  [full_aft_correct] 3764/4837  805s
+  [full_aft_correct] 3804/4837  812s
+  [full_aft_correct] 3844/4837  821s
+  [full_aft_correct] 3884/4837  829s
+  [full_aft_correct] 3924/4837  838s
+  [full_aft_correct] 3964/4837  847s
+  [full_aft_correct] 4004/4837  855s
+  [full_aft_correct] 4044/4837  864s
+  [full_aft_correct] 4084/4837  873s
+  [full_aft_correct] 4124/4837  880s
+  [full_aft_correct] 4164/4837  888s
+  [full_aft_correct] 4204/4837  896s
+  [full_aft_correct] 4244/4837  904s
+  [full_aft_correct] 4284/4837  913s
+  [full_aft_correct] 4324/4837  920s
+  [full_aft_correct] 4364/4837  929s
+  [full_aft_correct] 4404/4837  937s
+  [full_aft_correct] 4444/4837  946s
+  [full_aft_correct] 4484/4837  954s
+  [full_aft_correct] 4524/4837  962s
+  [full_aft_correct] 4564/4837  970s
+  [full_aft_correct] 4604/4837  979s
+  [full_aft_correct] 4644/4837  987s
+  [full_aft_correct] 4684/4837  997s
+  [full_aft_correct] 4724/4837  1005s
+  [full_aft_correct] 4764/4837  1013s
+  [full_aft_correct] 4804/4837  1020s
+  [full_aft_correct] 4837/4837  1028s
+full_aft_correct          4837 ->   527
+  [full_bef_correct] 4/527  1s
+  [full_bef_correct] 44/527  8s
+  [full_bef_correct] 84/527  18s
+  [full_bef_correct] 124/527  26s
+  [full_bef_correct] 164/527  36s
+  [full_bef_correct] 204/527  45s
+  [full_bef_correct] 244/527  55s
+  [full_bef_correct] 284/527  62s
+  [full_bef_correct] 324/527  70s
+  [full_bef_correct] 364/527  79s
+  [full_bef_correct] 404/527  87s
+  [full_bef_correct] 444/527  95s
+  [full_bef_correct] 484/527  104s
+  [full_bef_correct] 524/527  112s
+  [full_bef_correct] 527/527  112s
+full_bef_correct           527 ->   290
+
+filtered: 290 (passed all stages: 290, cap 600)  ->  data/qwen25-7b/filtered.jsonl
+WARNING: fewer than 400 questions; see B4.5 (rerun data_build with a larger --n_train)
+total 39721
+drwxrwxrwx 2 nobody nogroup     4096 Dec  6 21:21 .
+drwxrwxrwx 2 nobody nogroup     4096 Dec  6 21:21 ..
+-rw-rw-rw- 1 nobody nogroup 35264321 Dec  6 21:21 candidates.jsonl
+-rw-rw-rw- 1 nobody nogroup      367 Dec  6 21:21 candidates_stats.json
+-rw-rw-rw- 1 nobody nogroup      225 Dec  6 21:21 filter_log.csv
+-rw-rw-rw- 1 nobody nogroup     2956 Dec  6 21:21 filter_manifest.json
+-rw-rw-rw- 1 nobody nogroup  2132309 Dec  6 21:21 filter_preds.jsonl
+-rw-rw-rw- 1 nobody nogroup  1628881 Dec  6 21:21 filter_survivors.jsonl
+-rw-rw-rw- 1 nobody nogroup  1628881 Dec  6 21:21 filtered.jsonl
+-rw-rw-rw- 1 nobody nogroup     6635 Dec  6 21:21 qwen_filter.log
+FILTER EXIT: 0 at 21:21:49

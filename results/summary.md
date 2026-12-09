@@ -98,6 +98,99 @@ Bridge share of wrong answers (bridge entity + bridge paragraph):
 | timing | NVIDIA A40 | 5 | 7.09 | 0.01 |
 | timing_3090 | NVIDIA GeForce RTX 3090 | 10 | 8.79 | 0.02 |
 
+## qwen25-7b
+
+- N filtered: 551 · N graded: 551 · N analysed: 466
+
+### Outcome rates by condition (%, 95% bootstrap CI; margin in nats)
+
+| Condition | n | Correct | IDK | Wrong | Margin |
+|---|---|---|---|---|---|
+| aft-FULL | 466 | 100.0 [100.0, 100.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | +4.52 [+3.94, +5.07] |
+| aft-E-DEL | 466 | 4.9 [3.0, 6.9] | 86.5 [83.3, 89.5] | 8.6 [6.2, 11.4] | -29.04 [-30.34, -27.75] |
+| aft-E-DKP | 466 | 5.2 [3.2, 7.3] | 86.9 [83.9, 89.9] | 7.9 [5.6, 10.5] | -29.33 [-30.65, -28.03] |
+| aft-E-EVI | 466 | 5.8 [3.6, 7.9] | 80.5 [76.8, 84.1] | 13.7 [10.5, 17.0] | -28.11 [-29.43, -26.81] |
+| aft-C-DEL | 466 | 90.3 [87.6, 92.9] | 7.5 [5.2, 9.9] | 2.1 [0.9, 3.6] | +3.96 [+3.39, +4.54] |
+| aft-C-DKP | 466 | 92.5 [89.9, 94.8] | 6.2 [4.1, 8.4] | 1.3 [0.4, 2.4] | +3.80 [+3.22, +4.36] |
+| aft-C-EVI | 466 | 97.4 [95.9, 98.7] | 1.9 [0.9, 3.2] | 0.6 [0.0, 1.5] | +4.53 [+3.98, +5.09] |
+| bef-FULL | 466 | 100.0 [100.0, 100.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | +3.24 [+2.71, +3.77] |
+| bef-E-DEL | 466 | 4.1 [2.4, 6.0] | 89.5 [86.7, 92.3] | 6.4 [4.3, 8.8] | -29.24 [-30.47, -27.97] |
+| bef-E-DKP | 466 | 4.3 [2.6, 6.2] | 88.0 [85.0, 90.8] | 7.7 [5.4, 10.3] | -29.22 [-30.49, -27.92] |
+| bef-E-EVI | 466 | 5.2 [3.2, 7.3] | 86.9 [83.9, 89.9] | 7.9 [5.6, 10.3] | -28.79 [-30.08, -27.51] |
+| bef-C-DEL | 466 | 82.6 [79.2, 86.1] | 15.2 [12.0, 18.7] | 2.1 [0.9, 3.6] | +2.35 [+1.79, +2.89] |
+| bef-C-DKP | 466 | 82.0 [78.5, 85.4] | 16.1 [12.9, 19.5] | 1.9 [0.9, 3.2] | +2.34 [+1.77, +2.92] |
+| bef-C-EVI | 466 | 95.9 [94.0, 97.6] | 3.9 [2.1, 5.6] | 0.2 [0.0, 0.6] | +3.46 [+2.90, +3.99] |
+
+### Contrasts (Δ = A − B; Holm within each outcome's 12 contrasts)
+
+| Order-target | Effect | Wrong | IDK | Correct | Margin |
+|---|---|---|---|---|---|
+| aft-E | total (EVI − DEL) | Δ = +5.2 pts [+2.4, +7.9], McNemar 34/10, p_holm = 0.004 | Δ = -6.0 pts [-9.0, -3.2], McNemar 11/39, p_holm < .001 | Δ = +0.9 pts [-0.4, +2.4], McNemar 8/4, p_holm = 1.000 | Δ = +0.93 nats [+0.53, +1.33] |
+| aft-E | residue (EVI − DKP) | Δ = +5.8 pts [+3.0, +8.6], McNemar 36/9, p_holm < .001 | Δ = -6.4 pts [-9.4, -3.6], McNemar 10/40, p_holm < .001 | Δ = +0.6 pts [-0.6, +2.1], McNemar 7/4, p_holm = 1.000 | Δ = +1.22 nats [+0.83, +1.61] |
+| aft-E | gap (DKP − DEL) | Δ = -0.6 pts [-2.4, +1.1], McNemar 7/10, p_holm = 1.000 | Δ = +0.4 pts [-1.3, +2.1], McNemar 9/7, p_holm = 1.000 | Δ = +0.2 pts [-0.6, +1.3], McNemar 3/2, p_holm = 1.000 | Δ = -0.29 nats [-0.49, -0.10] |
+| aft-C | total (EVI − DEL) | Δ = -1.5 pts [-2.8, -0.4], McNemar 1/8, p_holm = 0.312 | Δ = -5.6 pts [-8.2, -3.2], McNemar 5/31, p_holm < .001 | Δ = +7.1 pts [+4.3, +9.9], McNemar 39/6, p_holm < .001 | Δ = +0.57 nats [+0.37, +0.77] |
+| aft-C | residue (EVI − DKP) | Δ = -0.6 pts [-1.7, +0.2], McNemar 1/4, p_holm = 1.000 | Δ = -4.3 pts [-6.4, -2.1], McNemar 3/23, p_holm < .001 | Δ = +4.9 pts [+2.8, +7.3], McNemar 27/4, p_holm < .001 | Δ = +0.73 nats [+0.56, +0.90] |
+| aft-C | gap (DKP − DEL) | Δ = -0.9 pts [-2.1, +0.4], McNemar 3/7, p_holm = 1.000 | Δ = -1.3 pts [-3.2, +0.6], McNemar 8/14, p_holm = 1.000 | Δ = +2.1 pts [-0.2, +4.5], McNemar 21/11, p_holm = 0.881 | Δ = -0.16 nats [-0.31, -0.02] |
+| bef-E | total (EVI − DEL) | Δ = +1.5 pts [-0.2, +3.4], McNemar 13/6, p_holm = 1.000 | Δ = -2.6 pts [-4.5, -0.6], McNemar 5/17, p_holm = 0.101 | Δ = +1.1 pts [+0.0, +2.1], McNemar 6/1, p_holm = 0.881 | Δ = +0.45 nats [+0.21, +0.69] |
+| bef-E | residue (EVI − DKP) | Δ = +0.2 pts [-1.3, +1.7], McNemar 7/6, p_holm = 1.000 | Δ = -1.1 pts [-2.8, +0.4], McNemar 5/10, p_holm = 1.000 | Δ = +0.9 pts [+0.0, +1.9], McNemar 5/1, p_holm = 1.000 | Δ = +0.43 nats [+0.27, +0.60] |
+| bef-E | gap (DKP − DEL) | Δ = +1.3 pts [-0.2, +2.8], McNemar 10/4, p_holm = 1.000 | Δ = -1.5 pts [-3.2, +0.0], McNemar 4/11, p_holm = 0.592 | Δ = +0.2 pts [-0.6, +1.1], McNemar 3/2, p_holm = 1.000 | Δ = +0.02 nats [-0.16, +0.19] |
+| bef-C | total (EVI − DEL) | Δ = -1.9 pts [-3.4, -0.6], McNemar 1/10, p_holm = 0.117 | Δ = -11.4 pts [-14.8, -8.2], McNemar 7/60, p_holm < .001 | Δ = +13.3 pts [+9.9, +17.0], McNemar 70/8, p_holm < .001 | Δ = +1.11 nats [+0.87, +1.36] |
+| bef-C | residue (EVI − DKP) | Δ = -1.7 pts [-3.0, -0.4], McNemar 1/9, p_holm = 0.193 | Δ = -12.2 pts [-15.7, -8.8], McNemar 8/65, p_holm < .001 | Δ = +13.9 pts [+10.5, +17.6], McNemar 74/9, p_holm < .001 | Δ = +1.11 nats [+0.87, +1.37] |
+| bef-C | gap (DKP − DEL) | Δ = -0.2 pts [-1.3, +0.9], McNemar 3/4, p_holm = 1.000 | Δ = +0.9 pts [-1.7, +3.6], McNemar 23/19, p_holm = 1.000 | Δ = -0.6 pts [-3.6, +2.4], McNemar 23/26, p_holm = 1.000 | Δ = -0.00 nats [-0.19, +0.18] |
+
+### Order interaction: (EVI − DKP)aft − (EVI − DKP)bef
+
+| Target | Outcome | Estimate |
+|---|---|---|
+| E | wrong | DiD = +5.6 pts [+2.6, +8.6] |
+| C | wrong | DiD = +1.1 pts [-0.2, +2.6] |
+| E | idk | DiD = -5.4 pts [-8.4, -2.4] |
+| C | idk | DiD = +7.9 pts [+4.1, +12.0] |
+| E | correct | DiD = -0.2 pts [-1.9, +1.3] |
+| C | correct | DiD = -9.0 pts [-13.3, -4.7] |
+| E | margin | DiD = +0.80 nats [+0.41, +1.18] |
+| C | margin | DiD = -0.39 nats [-0.65, -0.13] |
+
+### Verdicts
+
+| Prediction | Verdict | Numbers |
+|---|---|---|
+| P1 | supported | wrong Δ = +5.2 pts [+2.4, +7.9], McNemar 34/10, p_holm = 0.004; IDK Δ = -6.0 pts [-9.0, -3.2], McNemar 11/39, p_holm < .001 |
+| P2 | supported | residue Δ = +5.8 pts [+3.0, +8.6], McNemar 36/9, p_holm < .001; gap Δ = -0.6 pts [-2.4, +1.1], McNemar 7/10, p_holm = 1.000 |
+| P3 | supported | wrong, target E: DiD = +5.6 pts [+2.6, +8.6] |
+| P4 | not supported | 7/18 control contrasts have a CI containing 0 and p_holm >= .05; exceptions: aft total wrong Δ = -1.5 pts [-2.8, -0.4], McNemar 1/8, p_holm = 0.312; bef total wrong Δ = -1.9 pts [-3.4, -0.6], McNemar 1/10, p_holm = 0.117; bef residue wrong Δ = -1.7 pts [-3.0, -0.4], McNemar 1/9, p_holm = 0.193; aft total idk Δ = -5.6 pts [-8.2, -3.2], McNemar 5/31, p_holm < .001; aft residue idk Δ = -4.3 pts [-6.4, -2.1], McNemar 3/23, p_holm < .001; bef total idk Δ = -11.4 pts [-14.8, -8.2], McNemar 7/60, p_holm < .001; bef residue idk Δ = -12.2 pts [-15.7, -8.8], McNemar 8/65, p_holm < .001; aft total correct Δ = +7.1 pts [+4.3, +9.9], McNemar 39/6, p_holm < .001; aft residue correct Δ = +4.9 pts [+2.8, +7.3], McNemar 27/4, p_holm < .001; bef total correct Δ = +13.3 pts [+9.9, +17.0], McNemar 70/8, p_holm < .001; bef residue correct Δ = +13.9 pts [+10.5, +17.6], McNemar 74/9, p_holm < .001 |
+| Alt | not supported | aft: correct Δ = +0.9 pts [-0.4, +2.4], McNemar 8/4, p_holm = 1.000; bef: correct Δ = +1.1 pts [+0.0, +2.1], McNemar 6/1, p_holm = 0.881 |
+
+### Error sources (exploratory)
+
+Share of wrong answers by source, % [95% CI] (count); `evidence_text` is exploratory.
+
+| Condition | n wrong | Bridge entity | Bridge para | Evidence text | Distractor | Nowhere |
+|---|---|---|---|---|---|---|
+| aft-E-DEL | 40 | 37.5 [22.4, 52.9] (15) | 10.0 [2.2, 20.4] (4) | 0.0 [0.0, 0.0] (0) | 42.5 [26.9, 58.7] (17) | 10.0 [2.3, 20.5] (4) |
+| aft-E-DKP | 37 | 37.8 [22.2, 54.1] (14) | 10.8 [2.4, 21.6] (4) | 0.0 [0.0, 0.0] (0) | 32.4 [17.9, 48.5] (12) | 18.9 [6.9, 32.3] (7) |
+| aft-E-EVI | 64 | 20.3 [10.8, 30.7] (13) | 4.7 [0.0, 10.5] (3) | 0.0 [0.0, 0.0] (0) | 60.9 [48.6, 72.9] (39) | 14.1 [6.2, 23.4] (9) |
+| bef-E-DEL | 30 | 36.7 [20.0, 55.2] (11) | 10.0 [0.0, 22.2] (3) | 0.0 [0.0, 0.0] (0) | 30.0 [14.3, 47.2] (9) | 23.3 [8.7, 39.4] (7) |
+| bef-E-DKP | 36 | 47.2 [30.8, 63.6] (17) | 8.3 [0.0, 18.4] (3) | 0.0 [0.0, 0.0] (0) | 27.8 [13.5, 43.5] (10) | 16.7 [5.4, 30.0] (6) |
+| bef-E-EVI | 37 | 32.4 [17.9, 48.3] (12) | 8.1 [0.0, 17.9] (3) | 0.0 [0.0, 0.0] (0) | 37.8 [22.5, 53.8] (14) | 21.6 [9.3, 35.7] (8) |
+
+Bridge share of wrong answers (bridge entity + bridge paragraph):
+
+- aft total (aft-E-EVI vs aft-E-DEL): 25.0% vs 47.5%, Δ = -22.5 pts [-37.6, -8.2] (wrong answers: 64 vs 40)
+- aft residue (aft-E-EVI vs aft-E-DKP): 25.0% vs 48.6%, Δ = -23.6 pts [-39.6, -8.2] (wrong answers: 64 vs 37)
+- bef total (bef-E-EVI vs bef-E-DEL): 40.5% vs 46.7%, Δ = -6.1 pts [-19.8, +7.5] (wrong answers: 37 vs 30)
+- bef residue (bef-E-EVI vs bef-E-DKP): 40.5% vs 55.6%, Δ = -15.0 pts [-25.7, -6.0] (wrong answers: 37 vs 36)
+
+### Bug checks
+
+- `bugcheck.json`: V3 PASS, V1 PASS, V2 PASS, V4_V5 PASS, V6 PASS, V8 PASS, V9 FAIL, ALL_PASS FAIL
+
+### Compute (from each run's manifest.json and progress.csv)
+
+| Run | GPU | Questions | s / question | GPU hours |
+|---|---|---|---|---|
+| main | NVIDIA GeForce RTX 3090 | 551 | 7.32 | 1.12 |
+
 ## Manual check
 
 - not available yet (`manual_check/agreement.json`)

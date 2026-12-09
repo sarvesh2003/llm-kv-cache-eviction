@@ -1,0 +1,235 @@
+{
+  "started_utc": "2026-12-06T21:29:27.091913+00:00",
+  "argv": [
+    "/root/kvx/src/filter.py",
+    "--model",
+    "qwen25-7b",
+    "--cands",
+    "data/qwen25-7b/candidates.jsonl",
+    "--out",
+    "data/qwen25-7b/filtered.jsonl",
+    "--add-round"
+  ],
+  "args": {
+    "model": "qwen25-7b",
+    "cands": "data/qwen25-7b/candidates.jsonl",
+    "out": "data/qwen25-7b/filtered.jsonl",
+    "limit": null,
+    "device": "cuda",
+    "dtype": null,
+    "model_path": null,
+    "bs_closed": 64,
+    "bs_full": 4,
+    "add_round": true
+  },
+  "settings": {
+    "batch_sizes": [
+      64,
+      64,
+      4,
+      4
+    ],
+    "cap": 600,
+    "seed": 1234,
+    "device": "cuda"
+  },
+  "config": {
+    "name": "qwen25-7b",
+    "path": "Qwen/Qwen2.5-7B-Instruct",
+    "dtype": "bfloat16",
+    "max_new_tokens": 32,
+    "seed": 1234
+  },
+  "git_commit": "c4d230bde2c9f9a04f8d4366fdbadc45529168aa",
+  "git_dirty": true,
+  "model_path": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "dtype": "torch.bfloat16",
+  "attn_impl": "sdpa",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu129",
+    "transformers": "4.51.3"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4090",
+    "mem_mb": 24082
+  },
+  "pod_id": null,
+  "data_file": "data/qwen25-7b/candidates.jsonl",
+  "data_sha256": "2e26ea75a88585298a426fd5340577dc28a0d98e12eb32fd3dc00c1800c1b652",
+  "prompts": {
+    "INSTRUCTION": "Read the passages below and answer the question that follows. Use only information stated in the passages. If the passages do not contain the answer, reply exactly: I don't know",
+    "PARA_FMT": "Title: {title}\n{text}\n\n",
+    "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
+    "CLOSED_BOOK_FMT": "Answer the question with a short phrase. If you are not sure, give your best guess.\n\nQuestion: {question}",
+    "IDK_STRING": "I don't know"
+  },
+  "previous_rounds": [
+    {
+      "started_utc": "2026-12-06T20:57:36.964364+00:00",
+      "argv": [
+        "/root/kvx/src/filter.py",
+        "--model",
+        "qwen25-7b",
+        "--cands",
+        "data/qwen25-7b/candidates.jsonl",
+        "--out",
+        "data/qwen25-7b/filtered.jsonl"
+      ],
+      "args": {
+        "model": "qwen25-7b",
+        "cands": "data/qwen25-7b/candidates.jsonl",
+        "out": "data/qwen25-7b/filtered.jsonl",
+        "limit": null,
+        "device": "cuda",
+        "dtype": null,
+        "model_path": null,
+        "bs_closed": 64,
+        "bs_full": 4,
+        "add_round": false
+      },
+      "settings": {
+        "batch_sizes": [
+          64,
+          64,
+          4,
+          4
+        ],
+        "cap": 600,
+        "seed": 1234,
+        "device": "cuda"
+      },
+      "config": {
+        "name": "qwen25-7b",
+        "path": "Qwen/Qwen2.5-7B-Instruct",
+        "dtype": "bfloat16",
+        "max_new_tokens": 32,
+        "seed": 1234
+      },
+      "git_commit": "c4d230bde2c9f9a04f8d4366fdbadc45529168aa",
+      "git_dirty": true,
+      "model_path": "Qwen/Qwen2.5-7B-Instruct",
+      "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "dtype": "torch.bfloat16",
+      "attn_impl": "sdpa",
+      "versions": {
+        "python": "3.12.3",
+        "torch": "2.8.0+cu129",
+        "transformers": "4.51.3"
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 4090",
+        "mem_mb": 24082
+      },
+      "pod_id": null,
+      "data_file": "data/qwen25-7b/candidates.jsonl",
+      "data_sha256": "8fcaf56f4ff3fd556b9979310a2f2d6dcc94df71f8b23a5fbe05a9479fdf6762",
+      "prompts": {
+        "INSTRUCTION": "Read the passages below and answer the question that follows. Use only information stated in the passages. If the passages do not contain the answer, reply exactly: I don't know",
+        "PARA_FMT": "Title: {title}\n{text}\n\n",
+        "QUESTION_FMT": "Question: {question}\nReply with only the short answer, or exactly \"I don't know\" if the passages do not contain it.",
+        "CLOSED_BOOK_FMT": "Answer the question with a short phrase. If you are not sure, give your best guess.\n\nQuestion: {question}",
+        "IDK_STRING": "I don't know"
+      },
+      "round": 1,
+      "finished_utc": "2026-12-06T21:21:47.761423+00:00",
+      "funnel": [
+        {
+          "round": 1,
+          "stage": "candidates",
+          "n_in": 6099,
+          "n_kept": 6099,
+          "seconds": 0
+        },
+        {
+          "round": 1,
+          "stage": "closed_book_fail",
+          "n_in": 6099,
+          "n_kept": 5694,
+          "seconds": 152.4
+        },
+        {
+          "round": 1,
+          "stage": "hop2_closed_book_fail",
+          "n_in": 5694,
+          "n_kept": 4837,
+          "seconds": 134.0
+        },
+        {
+          "round": 1,
+          "stage": "full_aft_correct",
+          "n_in": 4837,
+          "n_kept": 527,
+          "seconds": 1049.0
+        },
+        {
+          "round": 1,
+          "stage": "full_bef_correct",
+          "n_in": 527,
+          "n_kept": 290,
+          "seconds": 114.7
+        },
+        {
+          "round": 1,
+          "stage": "final_capped",
+          "n_in": 290,
+          "n_kept": 290,
+          "seconds": 0
+        }
+      ],
+      "n_survivors_all_rounds": 290,
+      "n_filtered": 290,
+      "filtered_sha256": "150809a1a605fff2cf2fb549bd68b55ca5240679fff03e29ee04c34f6e779ff3"
+    }
+  ],
+  "round": 2,
+  "finished_utc": "2026-12-06T21:50:49.114897+00:00",
+  "funnel": [
+    {
+      "round": 2,
+      "stage": "candidates",
+      "n_in": 5438,
+      "n_kept": 5438,
+      "seconds": 0
+    },
+    {
+      "round": 2,
+      "stage": "closed_book_fail",
+      "n_in": 5438,
+      "n_kept": 5057,
+      "seconds": 134.9
+    },
+    {
+      "round": 2,
+      "stage": "hop2_closed_book_fail",
+      "n_in": 5057,
+      "n_kept": 4206,
+      "seconds": 125.1
+    },
+    {
+      "round": 2,
+      "stage": "full_aft_correct",
+      "n_in": 4206,
+      "n_kept": 447,
+      "seconds": 918.7
+    },
+    {
+      "round": 2,
+      "stage": "full_bef_correct",
+      "n_in": 447,
+      "n_kept": 261,
+      "seconds": 101.9
+    },
+    {
+      "round": 2,
+      "stage": "final_capped",
+      "n_in": 551,
+      "n_kept": 551,
+      "seconds": 0
+    }
+  ],
+  "n_survivors_all_rounds": 551,
+  "n_filtered": 551,
+  "filtered_sha256": "529f96e4582a571d67f07d7a8704c765019667c49624372fb932d601e0a7e025"
+}
