@@ -266,13 +266,14 @@ def main():
     a = ap.parse_args()
     fig_dir = "figures" if a.run == "main" else f"figures/{a.run}"
     fig1(fig_dir)
-    margin_tabs, residue_longs = {}, {}
+    margin_tabs, residue_longs, model_qids = {}, {}, {}
     for model in a.models:
         run_dir = f"results/{model}/{a.run}"
         out = f"{run_dir}/analysis"
         os.makedirs(out, exist_ok=True)
         raw, diag = last_rows(f"{run_dir}/raw.jsonl"), last_rows(f"{run_dir}/diag.jsonl")
         qids = analysis_qids(run_dir, raw, a.all)
+        model_qids[model] = qids
         margin_tabs[model] = margins(raw, qids)
         margin_tabs[model].to_csv(f"{out}/margins.csv", index=False)
         long, per_row = residue_frames(diag, qids)
@@ -282,13 +283,17 @@ def main():
         att, att_diff = attention_tables(diag, qids)
         att.to_csv(f"{out}/attention.csv", index=False)
         att_diff.to_csv(f"{out}/attention_evi_del_B.csv", index=False)
-        representation_table(run_dir, qids).to_csv(f"{out}/representation.csv", index=False)
         bridge_pull(raw, qids).to_csv(f"{out}/bridge_pull.csv", index=False)
         print(f"{model}: {len(qids)} questions -> {out}/")
     fig4(margin_tabs, fig_dir)
     fig6(residue_longs, fig_dir)
     bugcheck_table(a.models, a.run).to_csv(f"results/bugcheck_table_{a.run}.csv", index=False)
     print(f"figures -> {fig_dir}/, bug-check table -> results/bugcheck_table_{a.run}.csv")
+    # last: it needs tensors/, which stay on the pod
+    for model in a.models:
+        out = f"results/{model}/{a.run}/analysis"
+        representation_table(f"results/{model}/{a.run}", model_qids[model]).to_csv(
+            f"{out}/representation.csv", index=False)
 
 
 if __name__ == "__main__":
