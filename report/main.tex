@@ -1,7 +1,11 @@
 \documentclass{article}
 
-% Preprint option: shows author names, no line numbers, footer "Preprint."
+% Preprint option: shows author names, no line numbers; its first-page footer note ("Preprint.") is removed
+% below, keeping the extra room the style gives the first page.
 \usepackage[preprint]{neurips_2026}
+\makeatletter
+\renewcommand{\@notice}{\enlargethispage{2\baselineskip}}
+\makeatother
 
 \usepackage[utf8]{inputenc} % allow utf-8 input
 \usepackage[T1]{fontenc}    % use 8-bit T1 fonts
