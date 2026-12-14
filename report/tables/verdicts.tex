@@ -1,0 +1,37 @@
+% Verdicts on the pre-registered predictions (plan A6). Numbers copied from
+% results/verdicts.md / results/summary.md (same rounding). Needs \usepackage{array}.
+\begin{table}[t]
+  \caption{Pre-registered predictions with their decision rules (fixed before the main runs) and verdicts.
+  Effects in percentage points with bootstrap 95\% CIs; $p_{\mathrm{H}}$: Holm-adjusted exact McNemar $p$.}
+  \label{tab:verdicts}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.25in}>{\raggedright\arraybackslash}p{1.38in}>{\raggedright\arraybackslash}p{1.38in}@{}}
+    \toprule
+    & Prediction (decision rule) & Llama 3.1 8B ($N=587$) & Qwen2.5-7B ($N=466$) \\
+    \midrule
+    P1 & In \texttt{aft}, evicting E raises wrong answers and lowers IDK compared with deleting it
+         (\texttt{aft-E} total: wrong $\Delta>0$ and IDK $\Delta<0$, both $p_{\mathrm{H}}<.05$)
+       & \textbf{Supported}: wrong $+3.9$ ($p_{\mathrm{H}}=0.015$); IDK $-4.4$ ($p_{\mathrm{H}}=0.006$)
+       & \textbf{Supported}: wrong $+5.2$ ($p_{\mathrm{H}}=0.004$); IDK $-6.0$ ($p_{\mathrm{H}}<.001$) \\
+    P2 & Residue, not the gap, drives the effect
+         (\texttt{aft-E} residue CI on wrong above 0; gap CI contains 0)
+       & \textbf{Supported}: residue $+4.1$ $[+1.7, +6.5]$; gap $-0.2$ $[-1.7, +1.4]$
+       & \textbf{Supported}: residue $+5.8$ $[+3.0, +8.6]$; gap $-0.6$ $[-2.4, +1.1]$ \\
+    P3 & Residue matters more when the bridge follows the evidence
+         (interaction CI, wrong, target E, above 0)
+       & \textbf{Supported}: $+3.9$ $[+1.4, +6.6]$
+       & \textbf{Supported}: $+5.6$ $[+2.6, +8.6]$ \\
+    P4 & Removal mechanics alone change nothing
+         (all 18 control contrasts on wrong, IDK and correct: CI contains 0 and $p_{\mathrm{H}}\geq.05$)
+       & \textbf{Not supported}: 4 of 18 contrasts meet the rule (\S\ref{sec:control})
+       & \textbf{Not supported}: 7 of 18 contrasts meet the rule (\S\ref{sec:control}) \\
+    Alt & Residue lets the model recover the answer
+         (E total: correct $\Delta>0$ with $p_{\mathrm{H}}<.05$, either order)
+       & \textbf{Not supported}: \texttt{aft} $+0.5$, \texttt{bef} $+0.3$ (both $p_{\mathrm{H}}=1.000$)
+       & \textbf{Not supported}: \texttt{aft} $+0.9$ ($p_{\mathrm{H}}=1.000$), \texttt{bef} $+1.1$ ($p_{\mathrm{H}}=0.881$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
