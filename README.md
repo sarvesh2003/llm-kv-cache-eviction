@@ -48,7 +48,9 @@ src/
   make_mock.py      synthetic graded data with planted effects (tests the statistics)
   stretch.py        kvpress / KV-quantization runner (stretch goal, not run; needs kvpress)
 results/{model}/{run}/  raw.jsonl, graded.jsonl, diag.jsonl, manifest.json, progress.csv, stats/, analysis/
+manual_check/       blinded grading sheets (3 raters), tiebreaks and agreement.json
 report/             final report (NeurIPS 2026 LaTeX source, tables, figures, Report.pdf)
+logs/               filtering and timing logs from the pods
 pod/                scripts used on the RunPod GPU pods (setup, filtering, checks, main runs)
 scripts/            collect.sh (validate + checksum + bundle a run), autosave.sh
 tests/              unit tests (prompts, grader, data build, statistics, error analysis, Qwen template checks)
@@ -99,6 +101,9 @@ questions. Then, on any machine:
 This rebuilds `results/*/main/graded.jsonl`, `results/*/main/stats/`, `results/summary.md`,
 `results/verdicts.md` and `figures/` from the committed raw outputs; the labels and statistics
 tables reproduce byte for byte.
+`python -m src.analysis --models llama31-8b qwen25-7b --run main` draws Figs 1, 4 and 6 and writes the
+exploratory tables in `results/*/main/analysis/`; its last step, `representation.csv`, needs the
+hidden-state tensors from the run bundles.
 `./run_all.sh --local` runs the whole pipeline on the two tiny models (no large GPU needed).
 `python -m pytest tests` runs the unit tests. Model weights, hidden-state tensors and run bundles
 are not committed.

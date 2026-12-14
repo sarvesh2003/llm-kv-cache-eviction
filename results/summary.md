@@ -194,4 +194,8 @@ Bridge share of wrong answers (bridge entity + bridge paragraph):
 
 ## Manual check
 
-- not available yet (`manual_check/agreement.json`)
+- n_items: 150
+- kappa_human_human: 0.8776675275248063
+- raw_agreement_human_human: 0.92
+- n_adjudicated: 12
+- agreement_consensus_vs_grader: 0.9066666666666666
