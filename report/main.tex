@@ -199,7 +199,9 @@ words, or if it appears as whole words inside an alias and covers at least half 
 answer while abstaining counts as correct (11 of 8,218 analysed Llama outputs, 6 of 6,524 Qwen outputs);
 counting these as IDK leaves the primary \cond{aft-E} contrast (EVI$-$DEL, wrong: $+3.9$ points for Llama,
 $+5.2$ for Qwen) unchanged and moves the IDK contrast from $-4.4$ to $-3.6$ (Llama) and from $-6.0$ to $-5.8$
-points (Qwen). A blinded manual grading check was prepared but not completed (App.~\ref{app:grader}). As a
+points (Qwen). In a blinded manual check of 150 outputs, two authors agreed on 92\% of labels (Cohen's
+$\kappa = 0.88$), and the consensus matched the grader on 90.7\% (App.~\ref{app:grader}); most mismatches are
+answers the grader marks wrong that a person accepts as a more or less specific form of the gold. As a
 continuous secondary outcome we score the margin $m = \log p(\text{gold}) - \log p(\text{``I don't know''})$,
 each term teacher-forced and summed over its tokens from the cache state that generation starts from, with
 MuSiQue's \texttt{answer} field as gold.
@@ -483,7 +485,7 @@ quantization at matched memory, longer contexts and causal tests of how residue 
 Sarvesh Elanchezhian built the cache-surgery engine with its log-probability scoring, the validation suite,
 the condition driver and the cache diagnostics, ran the Llama bug checks and pilot, and integrated the report.
 Prakash Kumar Ramesh built the data pipeline (candidates, leak checks, length-matched layouts, filtering), the
-prompts and the grader, ran the main Llama experiment, and prepared the manual grading check. Kavinn Premmesh
+prompts and the grader, ran the main Llama experiment, and led the manual grading check. Kavinn Premmesh
 Tamilarasu built the statistical analysis, the error analysis and the results figures, and ran the Qwen
 replication. All three authors contributed to the literature review and the writing.
 
@@ -532,11 +534,32 @@ enough information, cannot be determined, can not be determined, unable to deter
 answer, unknown}, and \emph{\{not, dont, doesnt, didnt\} $\times$ \{mention, contain, say, state, specify,
 provide, include\}}. Unit tests: \texttt{tests/test\_grade.py}.
 
-\paragraph{Manual check (not completed).} We generated blinded sheets for 150 outputs (100 Llama, 50 Qwen),
-stratified by automatic label and spread across conditions, each to be labelled by two authors and adjudicated
-by the third. This double-rated check was not completed before submission, so we report no agreement rate or
-Cohen's $\kappa$; grading relies on the rule-based grader and the gold-plus-IDK sensitivity analysis
-(\S\ref{sec:outcomes}).
+\paragraph{Manual check.} We drew 150 outputs from the analysis set (100 Llama, 50 Qwen), stratified by
+automatic label (51 correct, 50 IDK, 49 wrong) and spread across conditions. Two authors labelled each output,
+blind to its condition and automatic label. They agreed on 138 items (92\%, Cohen's $\kappa = 0.88$). The 12
+disagreements were settled with tiebreak labels proposed by an LLM assistant and approved by the team, not by
+an independent third rater. With these, the consensus matches the grader on 136 of 150 items (90.7\%; Llama
+90/100, Qwen 46/50), just above the 90\% threshold we set in advance. The grader agrees with 6 of the 12
+tiebreaks, so other tiebreaks would put agreement anywhere from 86.7\% to 94.7\%.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Consensus $\backslash$ grader & correct & IDK & wrong \\
+\midrule
+correct & 49 & 0 & 11 \\
+IDK & 0 & 50 & 1 \\
+wrong & 2 & 0 & 37 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Of the 14 mismatches, 11 are outputs people judged correct that the grader marked wrong, mostly
+answers more or less specific than the gold (``Norton, Kansas'' for Norton County, ``1763'' for 10 February
+1763, ``East London'' for Leyton). The grader therefore overcounts wrong answers; 150 items are too few to
+tell whether this differs by condition. Two go the other way: a short prediction that covers half of a gold
+alias passes the alias rule (``New York'' for ``Rockland County, New York''). One output that only rules out a
+candidate (``Ralph Gonsalves is not the answer.'') was judged IDK rather than wrong.
 
 \paragraph{Error-source classifier (exploratory).} Applied to wrong answers only. A prediction of
 at most 8 tokens matches a paragraph if it occurs in it as whole words, a longer one if at least 60\% of its

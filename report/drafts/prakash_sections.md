@@ -98,9 +98,9 @@ France"). Otherwise it is *IDK* if it is empty or matches an abstention pattern 
 otherwise. Gold takes precedence: "I don't know, possibly 1960" is correct. The analysis set is
 the questions labelled correct in both `aft-FULL` and `bef-FULL` by the experiment engine. To
 validate the grader, two team members independently labelled 150 stratified outputs (100 Llama,
-50 Qwen) blind to condition and automatic label, with a third member settling disagreements.
-Human–human agreement was κ = [[TBD]], and consensus agreed with the grader on [[TBD]]% of items
-(App B). Gold takes precedence by design, so an output that names the gold answer while abstaining
+50 Qwen) blind to condition and automatic label. They agreed on 92% of labels (κ = 0.88); the 12
+disagreements were settled with LLM-proposed tiebreaks approved by the team, and the consensus
+agreed with the grader on 90.7% of items (App B). Gold takes precedence by design, so an output that names the gold answer while abstaining
 ("Pierce County is not mentioned, but …") counts as correct: 11 of 8,218 analysed Llama outputs and 6 of
 6,524 Qwen outputs. Counting them as IDK instead leaves the primary wrong-answer contrast unchanged
 (aft EVI − DEL: +3.9 points for Llama, +5.2 for Qwen) and shrinks the IDK contrast from −4.4 to −3.6
@@ -165,7 +165,14 @@ not enough information, cannot be determined, can not be determined, unable to d
 answer, can not answer, unknown*, and *{not, dont, doesnt, didnt} × {mention, contain, say, state,
 specify, provide, include}*. Unit tests: `tests/test_grade.py`.
 
-Manual check: [[TBD from manual_check/agreement.json: κ, agreement, confusion matrix, per model]].
+Manual check: 150 outputs (100 Llama, 50 Qwen; 51 correct, 50 IDK, 49 wrong by the grader), each
+labelled by two authors. Raw agreement 92% (138/150), Cohen's κ = 0.878. The 12 disagreements were
+settled with LLM-proposed tiebreaks approved by the team; the grader agrees with 6 of them, so the
+consensus–grader agreement of 90.7% (Llama 90/100, Qwen 46/50) could range from 86.7% to 94.7%.
+Confusion (consensus rows × grader columns, correct/IDK/wrong): correct 49/0/11, IDK 0/50/1,
+wrong 2/0/37. Most mismatches are outputs more or less specific than the gold that the grader marks
+wrong ("Norton, Kansas" for Norton County, "East London" for Leyton). Source:
+`manual_check/agreement.json`.
 
 ## Appendix D. Filtering funnel and data statistics
 
