@@ -56,7 +56,7 @@ def _save(fig, out_dir, name):
 
 
 def fig2_outcomes(rates, model):
-    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 4.6), sharey=True)
+    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 3.7), sharey=True)
     by_cond = rates.set_index("cond")
     for i, t in enumerate(TARGETS):
         for j, o in enumerate(ORDERS):
@@ -89,7 +89,7 @@ def fig2_outcomes(rates, model):
 def fig3_decomposition(contrasts):
     C = contrasts[contrasts["effect"].isin(EFFECT_STYLE) & contrasts["outcome"].isin(("wrong", "idk"))]
     keys = [(m, o, t) for m in dict.fromkeys(C["model"]) for o in ORDERS for t in TARGETS]
-    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 0.3 * len(keys) + 1.3), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 0.25 * len(keys) + 1.0), sharey=True)
     for ax, out in zip(axes, ("wrong", "idk")):
         for k, (m, o, t) in enumerate(keys):
             for eff, dy in (("residue", -0.15), ("gap", 0.15)):
@@ -105,7 +105,7 @@ def fig3_decomposition(contrasts):
                             label=f"{eff} ({'EVI − DKP' if eff == 'residue' else 'DKP − DEL'})" if k == 0 else None)
         ax.axvline(0, color="black", lw=0.8)
         ax.set_title({"wrong": "Effect on wrong-answer rate", "idk": "Effect on IDK rate"}[out])
-        ax.set_xlabel("Difference (percentage points, 95% CI)")
+        ax.set_xlabel("Difference (points, 95% CI)")
         ax.set_yticks(range(len(keys)), [f"{m} · {o} · {t}" for m, o, t in keys])
         ax.set_ylim(len(keys) - 0.5, -0.5)
     handles, labels = axes[0].get_legend_handles_labels()
@@ -117,7 +117,7 @@ def fig3_decomposition(contrasts):
 def fig5_error_sources(tables):
     """tables: {model: error_sources DataFrame}. Stacked share of wrong answers by source."""
     conds = [f"{o}-E-{m}" for o in ORDERS for m in ("DEL", "DKP", "EVI")]
-    fig, axes = plt.subplots(1, len(tables), figsize=(WIDTH, 3.6), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(tables), figsize=(WIDTH, 3.1), sharey=True, squeeze=False)
     for ax, (model, T) in zip(axes[0], tables.items()):
         x, bottom = np.arange(len(conds)), np.zeros(len(conds))
         for src, (color, label) in SOURCE_STYLE.items():

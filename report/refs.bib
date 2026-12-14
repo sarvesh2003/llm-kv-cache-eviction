@@ -1,0 +1,153 @@
+% refs.bib -- Deleted or Evicted? (CS6180 Team 12)
+% Verification (2026-12-13): authors/title/venue/year checked online against arXiv abstract
+% pages, the NeurIPS / PMLR proceedings pages, the ACL Anthology, Springer/JSTOR records and
+% the GitHub API. Notes above an entry say what could not be confirmed.
+
+% Verified: arXiv:2608.29934 abstract page (authors, title, "Accepted to the GroundLM workshop at EMNLP 2026").
+% Claims checked against the abstract and HTML (2026-12-13): LoRA adapter; prompt-only abstention
+% over-abstains; controlled deletion on the input; Sec. 5.5: compressed-cache decoding under KVzipPress
+% "13pp below its prompt-style counterpart"; "4/97" correct on Confident-gold (evidence-surviving) examples.
+@inproceedings{khodabandehlou2026abstention,
+  author    = {Khodabandehlou, Mohammadali and Krishnamachari, Bhaskar},
+  title     = {Compression-Aware Abstention: Teaching {LLMs} to Refuse When {KV}-Compression Masks Remove Answer Evidence},
+  booktitle = {Proceedings of the GroundLM Workshop at EMNLP 2026},
+  year      = {2026},
+  note      = {arXiv:2608.29934}
+}
+
+% Verified: ACL Anthology 2022.tacl-1.31.
+@article{trivedi2022musique,
+  author  = {Trivedi, Harsh and Balasubramanian, Niranjan and Khot, Tushar and Sabharwal, Ashish},
+  title   = {{MuSiQue}: Multihop Questions via Single-hop Question Composition},
+  journal = {Transactions of the Association for Computational Linguistics},
+  volume  = {10},
+  pages   = {539--554},
+  year    = {2022}
+}
+
+% Verified: arXiv:2306.14048 (authors) and NeurIPS 2023 proceedings page (venue, pages).
+@inproceedings{zhang2023h2o,
+  author    = {Zhang, Zhenyu and Sheng, Ying and Zhou, Tianyi and Chen, Tianlong and Zheng, Lianmin and Cai, Ruisi and Song, Zhao and Tian, Yuandong and R{\'e}, Christopher and Barrett, Clark and Wang, Zhangyang and Chen, Beidi},
+  title     = {{H$_2$O}: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  pages     = {34661--34710},
+  year      = {2023}
+}
+
+% Verified: arXiv:2404.14469 (authors) and NeurIPS 2024 proceedings page (venue).
+@inproceedings{li2024snapkv,
+  author    = {Li, Yuhong and Huang, Yingbing and Yang, Bowen and Venkitesh, Bharat and Locatelli, Acyr and Ye, Hanchen and Cai, Tianle and Lewis, Patrick and Chen, Deming},
+  title     = {{SnapKV}: {LLM} Knows What You are Looking for Before Generation},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  year      = {2024}
+}
+
+% Verified: arXiv:2505.23416 (authors; "NeurIPS 2025 Oral") and NeurIPS 2025 proceedings page.
+@inproceedings{kim2025kvzip,
+  author    = {Kim, Jang-Hyun and Kim, Jinuk and Kwon, Sangwoo and Lee, Jae W. and Yun, Sangdoo and Song, Hyun Oh},
+  title     = {{KVzip}: Query-Agnostic {KV} Cache Compression with Context Reconstruction},
+  booktitle = {Advances in Neural Information Processing Systems 38 (NeurIPS 2025)},
+  year      = {2025}
+}
+
+% Verified: arXiv:2402.02750 (authors, "ICML2024") and PMLR v235 page (pages 32332-32344).
+@inproceedings{liu2024kivi,
+  author    = {Liu, Zirui and Yuan, Jiayi and Jin, Hongye and Zhong, Shaochen and Xu, Zhaozhuo and Braverman, Vladimir and Chen, Beidi and Hu, Xia},
+  title     = {{KIVI}: A Tuning-Free Asymmetric 2bit Quantization for {KV} Cache},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML 2024)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {32332--32344},
+  year      = {2024}
+}
+
+% Verified: arXiv:2402.18096 (authors, title). No venue listed on arXiv, so cited as a preprint.
+@misc{yang2024notoken,
+  author       = {Yang, June Yong and Kim, Byeongwook and Bae, Jeongin and Kwon, Beomseok and Park, Gunho and Yang, Eunho and Kwon, Se Jung and Lee, Dongsoo},
+  title        = {No Token Left Behind: Reliable {KV} Cache Compression via Importance-Aware Mixed Precision Quantization},
+  howpublished = {arXiv preprint arXiv:2402.18096},
+  year         = {2024}
+}
+
+% Verified: arXiv:2104.09864 (authors, title); DOI 10.1016/j.neucom.2023.127063 resolves to an
+% Elsevier Neurocomputing article (article number 127063 is part of the DOI).
+% UNVERIFIED: volume 568 (could not load the Elsevier page to confirm the volume).
+@article{su2024roformer,
+  author  = {Su, Jianlin and Lu, Yu and Pan, Shengfeng and Murtadha, Ahmed and Wen, Bo and Liu, Yunfeng},
+  title   = {{RoFormer}: Enhanced Transformer with Rotary Position Embedding},
+  journal = {Neurocomputing},
+  volume  = {568},
+  pages   = {127063},
+  year    = {2024},
+  doi     = {10.1016/j.neucom.2023.127063}
+}
+
+% Verified: GitHub API (repository NVIDIA/kvpress, created 2024-11-06, Apache-2.0,
+% description "LLM KV cache compression made easy").
+@misc{nvidia2024kvpress,
+  author       = {{NVIDIA}},
+  title        = {kvpress: {LLM} {KV} cache compression made easy},
+  howpublished = {\url{https://github.com/NVIDIA/kvpress}},
+  year         = {2024},
+  note         = {Software library, Apache-2.0 license}
+}
+
+% Verified: arXiv:2407.21783 (title, first authors, v1 31 Jul 2024).
+@misc{grattafiori2024llama3,
+  author       = {Grattafiori, Aaron and Dubey, Abhimanyu and Jauhri, Abhinav and Pandey, Abhinav and Kadian, Abhishek and others},
+  title        = {The {Llama} 3 Herd of Models},
+  howpublished = {arXiv preprint arXiv:2407.21783},
+  year         = {2024}
+}
+
+% Verified: arXiv:2412.15115 (title; team "Qwen" credited first; v1 19 Dec 2024).
+@misc{qwen2024qwen25,
+  author       = {{Qwen} and Yang, An and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and Zheng, Bo and others},
+  title        = {{Qwen2.5} Technical Report},
+  howpublished = {arXiv preprint arXiv:2412.15115},
+  year         = {2024}
+}
+
+% Verified: Springer record, DOI 10.1007/BF02295996.
+@article{mcnemar1947note,
+  author  = {McNemar, Quinn},
+  title   = {Note on the Sampling Error of the Difference between Correlated Proportions or Percentages},
+  journal = {Psychometrika},
+  volume  = {12},
+  number  = {2},
+  pages   = {153--157},
+  year    = {1947},
+  doi     = {10.1007/BF02295996}
+}
+
+% Verified: JSTOR 4615733 metadata (via search results).
+@article{holm1979simple,
+  author  = {Holm, Sture},
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979}
+}
+
+% Verified: library catalogue records (Chapman & Hall, 1993; series vol. 57).
+@book{efron1993bootstrap,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  title     = {An Introduction to the Bootstrap},
+  series    = {Monographs on Statistics and Applied Probability},
+  volume    = {57},
+  publisher = {Chapman \& Hall},
+  address   = {New York},
+  year      = {1993}
+}
+
+% Verified: arXiv:2611.12903 (authors, title, submitted 14 Oct 2026; no venue listed).
+% Abstract read (2026-12-13): answer-level checks miss cases where context compression removes key
+% evidence while the answer stays the same. This is all that Section 2 cites it for.
+@misc{lei2026seld,
+  author       = {Lei, Wentao and Liu, Li},
+  title        = {{SELD}: Detecting Silent Evidence Loss in Context Compression beyond the Answer},
+  howpublished = {arXiv preprint arXiv:2611.12903},
+  year         = {2026}
+}

@@ -1,0 +1,30 @@
+% Filtering funnel (Table D1), candidate drop reasons and token lengths (Table D2), merged from
+% results/llama31-8b/data_tables.md and results/qwen25-7b/data_tables.md;
+% analysis-set sizes from results/summary.md.
+\begin{table}[ht]
+  \caption{Data per model: funnel and drop reasons. DB matches B exactly; C matches E for 585 of
+  600 (Llama) and 524 of 551 (Qwen) questions, else is up to 3 tokens shorter.}
+  \label{tab:funnel}
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    & Llama 3.1 8B & Qwen2.5-7B \\
+    \midrule
+    Two-hop items (dev $+$ train; Llama: train sample) & 8,252 & 15,628 \\
+    Candidates (leak-free, length-matched layouts built) & 6,173 & 11,537 \\
+    Closed-book (whole question) not correct & 5,717 & 10,751 \\
+    Closed-book (hop-2 question) not correct & 4,237 & 9,043 \\
+    Full context correct (\texttt{aft}) & 952 & 974 \\
+    Full context correct (\texttt{bef}) & 709 & 551 \\
+    Still passing after the pre-freeze grader fix & 688 & --\textsuperscript{a} \\
+    Final filtered set (shuffled, cap 600) & 600 & 551 \\
+    Analysis set (engine FULL correct in both orders) & 587 & 466 \\
+    \midrule
+    Dropped: answer in question / in bridge paragraph & 55 / 316 & 93 / 583 \\
+    Dropped: no distractor fits C / DB & 1,175 / 529 & 2,329 / 1,079 \\
+    Dropped: too few distractors & 4 & 7 \\
+    \bottomrule
+    \multicolumn{3}{l}{\footnotesize \textsuperscript{a}\,Qwen candidates were built and filtered with the already-fixed (frozen) grader.}
+  \end{tabular}
+\end{table}

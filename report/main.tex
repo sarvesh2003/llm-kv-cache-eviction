@@ -1,0 +1,603 @@
+\documentclass{article}
+
+% Preprint option: shows author names, no line numbers, footer "Preprint."
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{amsmath}        % equations
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{graphicx}       % figures
+\usepackage{array}          % p-columns with \raggedright in tables
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{url}            % simple URL typesetting
+\usepackage{hyperref}       % hyperlinks (loaded last)
+
+% ---------------------------------------------------------------------------
+% Project macros
+\newcommand{\cond}[1]{\texttt{#1}}                          % condition IDs, e.g. \cond{aft-E-EVI}
+\newcommand{\pH}{p_{\mathrm{H}}}                            % Holm-adjusted p-value
+% ---------------------------------------------------------------------------
+% Every number in this file comes from results/summary.md, results/verdicts.md, the stats CSVs
+% (results/{model}/main/stats/), results/{model}/data_tables.md, the bug-check JSONs
+% (results/{model}/bugcheck/bugcheck*.json), Sarvesh's analysis tables
+% (results/{model}/main/analysis/*.csv, written by src/analysis.py) or Prakash's section text
+% (report/drafts/prakash_sections.md), with the same rounding. Numbers computed from other
+% files carry a "% SOURCE" comment next to them.
+
+\title{Deleted or Evicted? Does It Matter How Evidence Goes Missing from an LLM's KV Cache?}
+
+\author{%
+  Sarvesh Elanchezhian \qquad Prakash Kumar Ramesh \qquad Kavinn Premmesh Tamilarasu \\
+  Khoury College of Computer Sciences, Northeastern University\thanks{CS6180 Generative AI final project, Team 12.}
+}
+
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{4}
+
+\begin{document}
+
+\maketitle
+
+% ===========================================================================
+% OWNER: Sarvesh Elanchezhian
+\begin{abstract}
+KV-cache compression is usually evaluated as if an evicted span had never been in the prompt. We test this
+assumption on two-hop MuSiQue questions that a model answers correctly with full context, removing the same
+evidence paragraph in three ways: deletion from the prompt with positions re-indexed (DEL), deletion with the
+original positions kept (DKP), or eviction of its keys and values from every layer after prefill (EVI).
+EVI$-$DEL then splits exactly into a residue effect (EVI$-$DKP) and a position-gap effect (DKP$-$DEL). For
+Llama~3.1~8B Instruct (587 questions), evicting the evidence when the bridge paragraph follows it raises the
+wrong-answer rate by 3.9 points (95\% CI 1.7 to 6.3) and lowers ``I don't know'' by 4.4 points relative to
+deletion, with no detectable change in accuracy. The residue carries the effect ($+4.1$ points), the gap does
+not ($-0.2$, CI $-1.7$ to 1.4), and no effect is detectable when the bridge precedes the evidence.
+Qwen2.5-7B-Instruct (466 questions) replicates these three pre-registered predictions ($+5.2$ points). A
+fourth fails for both models: removing an unrelated paragraph is not neutral either, because eviction then
+lowers abstention.
+\end{abstract}
+
+% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+% OWNER: Sarvesh Elanchezhian
+
+The key--value (KV) cache grows linearly with context length and often dominates memory in long-context
+serving. Systems shrink it by evicting entries judged unimportant \citep{zhang2023h2o,li2024snapkv,kim2025kvzip}
+or by storing them at lower precision \citep{liu2024kivi,yang2024notoken}, and judge eviction by accuracy at a
+cache budget, implicitly treating an evicted span as text that was never in the prompt.
+
+That equivalence is not obvious. Under causal attention every token after a span is encoded while the span is
+visible, so the surviving keys and values may carry traces of it (\emph{residue}); with rotary position
+embeddings \citep{su2024roformer}, eviction also leaves a hole in the positions of the remaining keys
+(\emph{position gap}). \citet{khodabandehlou2026abstention} find that an unaided model decoding from a
+KVzip-compressed cache reaches an honest accuracy 13 points below its prompt-style counterpart and answers only
+4 of 97 examples correctly whose evidence survived compression, but they do not isolate the cause.
+
+We ask whether it matters if the same evidence was deleted from the prompt or evicted from the cache after
+being read, and why. We remove the hop-2 evidence paragraph of two-hop MuSiQue questions
+\citep{trivedi2022musique} by deletion with re-indexed positions (DEL), deletion with the original positions
+kept (DKP) and oracle eviction after prefill (EVI); since DKP shares EVI's positions but not its residue,
+EVI$-$DEL splits exactly into a residue and a gap effect.
+
+We contribute (i) a design that separates residue from the position gap exactly, validated by an
+evidence-last check; (ii) evidence from two model families that evicting evidence the bridge paragraph has read
+turns abstentions into wrong answers ($+3.9$ points for Llama~3.1~8B, $+5.2$ for Qwen2.5-7B) through residue
+alone; and (iii) two qualifications: removing an unrelated paragraph is not neutral either, and the extra wrong
+answers come mostly from distractors (exploratory).
+
+% ===========================================================================
+\section{Related work}
+\label{sec:related}
+
+% OWNER: Sarvesh Elanchezhian (KV eviction: H2O, SnapKV, KVzip; RoPE)
+% SELD clause checked against the arXiv:2611.12903 abstract (2026-12-13): answer-level checks miss
+% evidence that context compression removes while the answer stays the same.
+\paragraph{KV-cache eviction and positions.} H$_2$O keeps recent tokens plus ``heavy hitters'' with large
+accumulated attention \citep{zhang2023h2o}; SnapKV keeps, per head, the prompt positions that the end of the
+prompt attends to \citep{li2024snapkv}; KVzip keeps the entries needed to reconstruct the context, independent
+of the query \citep{kim2025kvzip}. They are judged by accuracy at a retention ratio, not by whether the
+remaining cache behaves like a shorter prompt, and answer-level checks can miss evidence that compression
+silently removed \citep{lei2026seld}. Because keys are cached after their RoPE rotation \citep{su2024roformer},
+eviction leaves the survivors at their original positions with a gap, which our DKP condition isolates.
+
+% OWNER: Prakash Kumar Ramesh (MuSiQue; Compression-Aware Abstention). Text from
+% prakash_sections_updated.md, shortened. Paraphrase checked against the arXiv:2608.29934 abstract and
+% HTML (2026-12-13): LoRA adapter, over-abstaining prompt-only baselines, controlled deletion on the input.
+\paragraph{MuSiQue and compression-aware abstention.} MuSiQue-Ans \citep{trivedi2022musique} composes
+single-hop questions so that each hop depends on the previous one and names each hop's supporting paragraph,
+which tells us which paragraph holds the final answer (the evidence, E) and which the bridge entity (B).
+\citet{khodabandehlou2026abstention} train a LoRA adapter to answer when the compressed cache still holds
+the evidence and to abstain otherwise, and report that prompt-only abstention over-abstains on answerable
+examples. Their controlled-deletion experiments remove evidence from the \emph{input}; we test whether
+evidence \emph{evicted from the cache} after being read behaves the same way.
+
+% ===========================================================================
+\section{Method}
+\label{sec:method}
+
+\subsection{Task, data and filtering}
+\label{sec:data}
+% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md, shortened; pools, stage counts
+% and the grader-fix audit are in Appendix D)
+
+We use two-hop dev and train questions of MuSiQue-Ans v1.0 (test labels are hidden). From the
+decomposition we take E (the hop-2 supporting paragraph) and B (the hop-1 supporting paragraph), and drop
+questions whose text or bridge paragraph contains the gold answer or an alias;
+distractors containing the answer are never used. A question enters the experiment only if the model (i) does
+\emph{not} answer it correctly closed-book, (ii) does \emph{not} answer the hop-2 question correctly
+closed-book when given the bridge entity, and (iii) answers it correctly with the full context in both orders.
+Filters (i) and (ii) rule out answering from memory (the closed-book prompt asks for a best guess, so a model
+that knows the answer cannot hide behind ``I don't know''); filter (iii), the binding stage, ensures that
+every question was answerable from the context. Candidates and filters are built per model with its own
+tokenizer. We keep 600 of 688 Llama survivors (shuffled, seed 1234) and all 551 Qwen survivors
+(App.~\ref{app:data}); re-applying the full-context condition inside the experiment engine leaves analysis sets
+of 587 and 466 questions.
+
+\subsection{Context layouts}
+\label{sec:layouts}
+% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md, lightly edited)
+
+Every prompt holds ten unnumbered \texttt{Title: \ldots} paragraphs (numbering would itself reveal a deletion):
+F1 F2 F3 C DB E B F4 F5 F6 in \cond{aft} and F1 F2 F3 C B E DB F4 F5 F6 in \cond{bef}; the bug-check layout
+\cond{last} ends with E. C is a control and F1--F6 are other MuSiQue distractors of the question. In \cond{aft}
+the bridge paragraph B follows E and is encoded while E is visible; in \cond{bef} it precedes E and DB, a
+distractor trimmed at a word boundary to \emph{exactly} B's token length, takes its place, so E has the same
+positions and the same number of following tokens in both orders and only \emph{which} paragraph follows it
+changes. C is trimmed to between $\mathrm{len}(E)-3$ and $\mathrm{len}(E)$ tokens (Table~\ref{tab:funnel}) and
+mentions neither the answer nor the bridge entity. Prompts average 1,197.7 tokens (Llama) and 1,215.7 (Qwen).
+
+\subsection{Removal methods}
+\label{sec:removal}
+% OWNER: Sarvesh Elanchezhian
+% Checked against src/surgery.py (run_question, evict): DEL prefills the kept tokens at positions
+% 0..len(kept)-1 and appends the question at len(kept); DKP prefills the kept tokens with positions
+% range(s) + range(e, L) and appends the question at L, the same start as EVI; EVI slices [s, e) out of
+% every layer's keys and values after the full prefill.
+
+Segments are tokenized separately (App.~\ref{app:prompts}), so a retained paragraph has identical tokens in
+every condition. For a target paragraph T (E or C) at positions $[s, e)$ of a context of length $L$,
+\textbf{DEL} prefills the context without T at contiguous positions (no gap, no residue); \textbf{DKP}
+prefills the same tokens with their original position ids, which jump from $s-1$ to $e$ (gap, no residue);
+\textbf{EVI} prefills the full context and then slices $[s, e)$ out of the keys and values of every layer and
+KV head, so every surviving entry after T was computed with T visible (gap and residue). The question block is
+appended only after removal, at position $L$ for DKP and EVI and right after the context for DEL, so it never
+attends to T (Figure~\ref{fig:methods}); generation and scoring start from this cache state. Eviction is an
+oracle: deleted and evicted conditions miss identical text. For any outcome $y$ averaged over questions,
+\begin{equation}
+  \label{eq:decomp}
+  \underbrace{\bar y_{\mathrm{EVI}}-\bar y_{\mathrm{DEL}}}_{\text{total}}
+  \;=\; \underbrace{\bar y_{\mathrm{EVI}}-\bar y_{\mathrm{DKP}}}_{\text{residue}}
+  \;+\; \underbrace{\bar y_{\mathrm{DKP}}-\bar y_{\mathrm{DEL}}}_{\text{gap}},
+\end{equation}
+exactly. Order (\cond{aft}, \cond{bef}) $\times$ target (E, C) $\times$ method, plus a FULL baseline per order,
+gives 14 conditions, all run on every question.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_methods.pdf}
+  \caption{The three removal methods, shown for E followed by B (\cond{aft}). Numbers are position ids,
+  dotted boxes the removed evidence, Q@$p$ the start of the question block. Only under EVI were B's cached
+  entries (shaded) computed with E visible.}
+  \label{fig:methods}
+\end{figure}
+
+\subsection{Outcomes}
+\label{sec:outcomes}
+% OWNER: Prakash Kumar Ramesh (labels; text from prakash_sections_updated.md, shortened: abstention list
+% in App. B) + Sarvesh Elanchezhian (margin)
+
+The first line of each generation is labelled after normalization (NFKC, straight
+quotes, lower case, punctuation and articles removed): \emph{correct} if a gold alias appears in it as whole
+words, or if it appears as whole words inside an alias and covers at least half of the alias's tokens
+(``Paris'' matches ``Paris, France''); otherwise \emph{IDK} if it is empty or matches an abstention pattern
+(App.~\ref{app:grader}); otherwise \emph{wrong}. The analysis set is the questions labelled correct in both
+\cond{aft-FULL} and \cond{bef-FULL} by the engine. Gold takes precedence, so an output that names the gold
+answer while abstaining counts as correct (11 of 8,218 analysed Llama outputs, 6 of 6,524 Qwen outputs);
+counting these as IDK leaves the primary \cond{aft-E} contrast (EVI$-$DEL, wrong: $+3.9$ points for Llama,
+$+5.2$ for Qwen) unchanged and moves the IDK contrast from $-4.4$ to $-3.6$ (Llama) and from $-6.0$ to $-5.8$
+points (Qwen). A blinded manual grading check was prepared but not completed (App.~\ref{app:grader}). As a
+continuous secondary outcome we score the margin $m = \log p(\text{gold}) - \log p(\text{``I don't know''})$,
+each term teacher-forced and summed over its tokens from the cache state that generation starts from, with
+MuSiQue's \texttt{answer} field as gold.
+
+\subsection{Statistical analysis}
+\label{sec:stats}
+% OWNER: Kavinn Premmesh Tamilarasu
+
+Every question is run under all 14 conditions, so all comparisons are paired. The primary outcome is the
+wrong-answer rate; secondary outcomes are the IDK rate, the correct rate and the mean margin. For each model,
+order and target we estimate the three contrasts of Eq.~\eqref{eq:decomp}, 12 per outcome and model, with
+exact McNemar tests \citep{mcnemar1947note} (discordant counts $n_{10}/n_{01}$; $n_{10}$: outcome under the
+first condition only), Holm-adjusted within each outcome's 12 contrasts per model \citep{holm1979simple}, and
+paired percentile bootstrap 95\% CIs from 10,000 resamples of questions (seed 1234;
+\citealp{efron1993bootstrap}). The order interaction for target $t$,
+\begin{equation}
+  \label{eq:did}
+  \mathrm{DiD}_t \;=\; \bigl(\bar y_{\mathrm{EVI}}-\bar y_{\mathrm{DKP}}\bigr)_{\texttt{aft}}
+  \;-\; \bigl(\bar y_{\mathrm{EVI}}-\bar y_{\mathrm{DKP}}\bigr)_{\texttt{bef}},
+\end{equation}
+is computed per question and bootstrapped the same way. Before the main runs we fixed, in our shared project
+plan, four predictions (P1--P4) and an alternative (Alt) with mechanical decision rules
+(Table~\ref{tab:verdicts}); this is an internal, not a public, pre-registration. P4 is strict by design: all
+18 control contrasts (three effects, two orders, three outcomes) must have a CI containing 0 and
+$\pH \geq .05$. Everything else is exploratory and labelled so.
+
+% ===========================================================================
+\section{Experimental setup}
+\label{sec:setup}
+
+\subsection{Models, decoding, versions and compute}
+\label{sec:models}
+% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md; per-stage GPUs in Appendix C)
+
+We study Llama~3.1~8B Instruct \citep{grattafiori2024llama3} (primary) and Qwen2.5-7B-Instruct
+\citep{qwen2024qwen25} (replication) in bf16, their native precision, without weight quantization, using
+PyTorch and Hugging Face Transformers 4.51.3 with SDPA attention. Decoding is greedy (at most 32 new tokens,
+stopping at end-of-sequence or the first newline) with each model's default chat template and system block.
+Llama weights come from an ungated copy of Meta's release.\footnote{\texttt{unsloth/Llama-3.1-8B-Instruct}:
+shard sizes match Meta's and SHA-256 hashes match an independent copy
+(\texttt{NousResearch/Meta-Llama-3.1-8B-Instruct}); identical token ids on all 31,850 candidate paragraphs;
+chat template identical to Meta's 3.1 default.} Instead of the A100/H100 planned in the proposal we used
+on-demand RunPod pods: both main runs ran on a 24\,GB RTX 3090 (8.38\,s per question and 1.40 GPU hours for
+Llama, 7.32\,s and 1.12 GPU hours for Qwen; other stages: App.~\ref{app:bugchecks}). All code was first
+validated end to end on two small local models of the same architectures (SmolLM2-360M-Instruct,
+Qwen2.5-0.5B-Instruct).
+
+\subsection{Implementation and validation}
+\label{sec:impl}
+% OWNER: Sarvesh Elanchezhian
+% Checked against src/surgery.py, src/bugcheck.py and results/{model}/bugcheck/bugcheck*.json.
+
+The engine edits the Transformers cache directly and is checked by a validation suite, V1--V9
+(Table~\ref{tab:bugchecks}, App.~\ref{app:bugchecks}). The central check, V3, uses the
+evidence-last layout (\cond{last}), where no token follows E, so EVI and DKP must agree up to floating-point
+error: in bf16 the greedy answer was identical in 30 of 30 questions for Llama and 29 of 30 for Qwen, and in
+fp32 V3 passes its strict rule on Qwen2.5-0.5B-Instruct and, on SmolLM2-360M-Instruct, only in float64. All
+other correctness checks passed. V9, which asks the residue after the removed span to exceed the numerical
+drift before it tenfold, held in 8 of 10 Llama cases and none of 10 Qwen cases; we report it as is.
+
+% ===========================================================================
+\section{Results}
+\label{sec:results}
+% OWNER: Kavinn Premmesh Tamilarasu (5.1-5.4, 5.6, 5.7); Sarvesh Elanchezhian (5.5)
+
+Table~\ref{tab:verdicts} gives the verdicts and Table~\ref{tab:rates} (App.~\ref{app:rates}) all 14 condition
+rates. We describe Llama first and Qwen in \S\ref{sec:qwen}.
+
+\input{tables/verdicts.tex}
+
+\subsection{Main outcomes}
+\label{sec:main}
+% OWNER: Kavinn Premmesh Tamilarasu
+
+With the full context every analysed question is answered correctly, by construction. Removing E collapses
+accuracy under every method (Llama: 3.4--4.1\% correct, 83.1--87.7\% IDK; Figure~\ref{fig:outcomes}). The
+methods differ in one cell: in \cond{aft}, evicting E raised the wrong-answer rate from 9.0\% (DEL) to
+12.9\% (EVI), $+3.9$ points $[+1.7, +6.3]$ (McNemar 36/13, $\pH = 0.015$), and lowered IDK from 87.6\% to
+83.1\%, $-4.4$ points $[-7.0, -2.0]$ (15/41, $\pH = 0.006$): P1 is supported. The correct rate did not move
+($+0.5$ points $[-0.7, +1.7]$, $\pH = 1.000$), so Alt is not: eviction turns abstentions into wrong answers,
+not into correct ones.
+
+\input{tables/main_results.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig2_outcomes_llama31-8b.pdf}
+  \caption{Outcomes by condition for Llama~3.1~8B Instruct ($N=587$; CIs for the wrong-answer rate). Only
+  \cond{aft-E-EVI} adds wrong answers; removing C leaves fewer abstentions under EVI. Qwen:
+  Table~\ref{tab:rates}.}
+  \label{fig:outcomes}
+\end{figure}
+
+\subsection{Residue versus gap}
+\label{sec:decomp}
+% OWNER: Kavinn Premmesh Tamilarasu
+
+In \cond{aft-E} the residue accounts for the whole effect (Table~\ref{tab:main}, Figure~\ref{fig:decomp}):
+$+4.1$ points $[+1.7, +6.5]$ on wrong answers and $-4.4$ $[-7.0, -1.9]$ on IDK, against $-0.2$ $[-1.7, +1.4]$
+and $+0.0$ $[-1.7, +1.5]$ for the gap. P2 is supported. DKP and DEL give nearly identical rates in every E
+cell (8.9\% vs.\ 9.0\% wrong in \cond{aft}), although DKP leaves a hole as long as E, 105.3 tokens on average;
+the gap CI rules out increases in the wrong-answer rate above 1.4 points.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/fig3_decomposition.pdf}
+  \caption{Residue (EVI$-$DKP) and gap (DKP$-$DEL) effects on the wrong-answer and IDK rates (points, 95\%
+  CIs). Only the residue for E in \cond{aft} raises wrong answers; for C, eviction lowers IDK.}
+  \label{fig:decomp}
+\end{figure}
+
+\subsection{Order of bridge and evidence}
+\label{sec:order}
+% OWNER: Kavinn Premmesh Tamilarasu
+
+With the stand-in DB after E instead of the bridge (\cond{bef}), eviction has no detectable effect for Llama:
+the wrong-answer rate is 8.5\%, 8.3\% and 8.5\% under DEL, DKP and EVI, and the residue effect is $+0.2$ points
+$[-1.2, +1.5]$. The interaction, Eq.~\eqref{eq:did}, is $+3.9$ points $[+1.4, +6.6]$ on wrong answers and
+$-4.1$ $[-6.8, -1.5]$ on IDK, so P3 is supported. Since E's positions and the length of what follows it are
+the same in both orders, what matters is which paragraph carries the residue: the bridge, which the model
+needs for the first hop, not a distractor.
+
+\subsection{Control paragraph}
+\label{sec:control}
+% OWNER: Kavinn Premmesh Tamilarasu
+
+Removing the control C leaves most answers correct (Llama: 89.9--98.1\% correct, at most 1.4\% wrong), but
+P4 is not supported: only 4 of Llama's 18 control contrasts meet its rule. Eviction makes the model abstain
+less and answer correctly more than deletion does: in \cond{bef}, IDK falls from 8.9\% (DEL) to 1.5\% (EVI),
+$-7.3$ points $[-9.7, -4.9]$ (5/48, $\pH < .001$), and the correct rate rises by $+8.2$ $[+5.8, +10.6]$; in
+\cond{aft} the same contrasts are $-3.6$ and $+4.4$ points (both $\pH \leq 0.002$). Wrong-answer effects are
+small (all control CIs within $[-1.9, +0.9]$ points for Llama, $[-3.4, +0.9]$ for Qwen), but two Llama CIs
+exclude 0 although Holm does not reject (\cond{aft} gap and \cond{bef} total, both $-0.9$ $[-1.7, -0.2]$,
+$\pH = 0.625$), and they count against P4. \emph{Exploratory:} eviction keeps later paragraphs' entries as
+computed in the full-context prefill, where the model answered correctly, whereas deletion re-encodes them.
+
+\subsection{Log-probability margins}
+\label{sec:margins}
+% OWNER: Sarvesh Elanchezhian
+% Numbers: rates and contrasts (margin column) and the order interaction in results/summary.md; Fig 4
+% plots results/{model}/main/analysis/margins.csv (identical means and CIs).
+
+The pre-registered margins agree with the labels (Figure~\ref{fig:margins}). Llama's mean margin falls
+from $+3.60$ nats in \cond{aft-FULL} to $-18.42$ (DEL), $-18.29$ (DKP) and $-17.16$ (EVI) when E is removed.
+The residue moves it toward the gold answer by $+1.13$ nats $[+0.92, +1.34]$ in \cond{aft} and $+0.51$
+$[+0.41, +0.62]$ in \cond{bef}; for Qwen by $+1.22$ $[+0.83, +1.61]$ and $+0.43$ $[+0.27, +0.60]$. The order
+interaction is positive for both models ($+0.61$ $[+0.41, +0.83]$ and $+0.80$ $[+0.41, +1.18]$ nats),
+mirroring P3; unlike the labels, the margin also registers a smaller residue effect in \cond{bef}. The
+\cond{aft} gap effects are small and of opposite sign ($+0.13$ $[+0.02, +0.24]$ Llama, $-0.29$
+$[-0.49, -0.10]$ Qwen). After eviction the gold answer remains some 17 (Llama) and 28 (Qwen) nats less likely
+than abstaining, consistent with eviction not restoring correct answers.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig4_margins.pdf}
+  \caption{Mean margin $\log p(\text{gold})-\log p(\text{IDK})$ per condition (nats, 95\% bootstrap CIs) for
+  Llama (left) and Qwen (right). With E removed it is strongly negative under every method; eviction moves it
+  toward the gold answer by about one nat.}
+  \label{fig:margins}
+\end{figure}
+
+\subsection{Where do the extra wrong answers come from?}
+\label{sec:errors}
+% OWNER: Kavinn Premmesh Tamilarasu (exploratory; not part of the pre-registered analysis)
+
+\emph{Exploratory.} We classify each wrong answer by where its text occurs: bridge entity, bridge paragraph,
+removed evidence text, a distractor in the context, or nowhere, in that priority (App.~\ref{app:grader}).
+Residue does not pull answers toward the bridge (Figure~\ref{fig:errors}): under
+\cond{aft-E-EVI} the bridge (entity or paragraph) is the source of 32.9\% of Llama's wrong answers, against
+49.1\% under DEL ($-16.2$ points $[-28.4, -4.4]$) and 55.8\% under DKP ($-22.9$ $[-35.3, -10.4]$); for Qwen,
+25.0\% against 47.5\% under DEL ($-22.5$ $[-37.6, -8.2]$). The extra wrong answers come mostly from
+distractors (Llama: 35 of 76 under EVI against 16 of 53 under DEL; Qwen: 39 of 64 against 17 of 40). Answers
+matching the removed evidence text, a possible direct trace of residue, are no more frequent under eviction (4
+under both EVI and DEL for Llama, none for Qwen). Shares condition on a wrong answer, so they compare
+different questions, and the classifier was not hand-validated.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/fig5_error_sources.pdf}
+  \caption{Exploratory. Sources of wrong answers when E is removed, as a share of each condition's wrong
+  answers ($n$ above bars), for Llama (left) and Qwen (right), assigned by string matching. Under
+  \cond{aft-E-EVI} the distractor share grows and the bridge share shrinks.}
+  \label{fig:errors}
+\end{figure}
+
+\subsection{Qwen replication}
+\label{sec:qwen}
+% OWNER: Kavinn Premmesh Tamilarasu
+% SOURCE for the overlap numbers (105 shared, Jaccard 0.10 / 0.14, 17.9% vs 4.7%): recomputed from
+% data/{llama31-8b,qwen25-7b}/filtered.jsonl and candidates.jsonl: 105 shared of 600 and 551
+% (Jaccard 0.100); common candidate pool 5,961 questions, of which Llama kept 585 and Qwen 281
+% (Jaccard 0.138); P(Qwen keeps | Llama kept, pool) = 105/585 = 17.9%, base rate 281/5,961 = 4.7%.
+
+Qwen2.5-7B-Instruct, run through the same pipeline with its own candidates and filter, matches every
+pre-registered verdict (Table~\ref{tab:verdicts}), with effects in the same direction and somewhat larger
+(Table~\ref{tab:main}): in \cond{aft-E}, eviction raises wrong answers from 8.6\% to 13.7\% ($+5.2$ points
+$[+2.4, +7.9]$, 34/10, $\pH = 0.004$), all through the residue. Its control effects are larger and come almost
+entirely from the residue (\cond{bef}, EVI$-$DKP on IDK: $-12.2$ $[-15.7, -8.8]$; IDK 15.2\% under DEL and
+16.1\% under DKP against 3.9\% under EVI); all six control gap contrasts meet P4's rule (7 of 18 in total), and
+three control CIs on wrong answers exclude 0 (all negative, $\pH \geq 0.117$). The engine re-check removed 85
+of 551 Qwen but 13 of 600 Llama questions, and the filtered sets share only 105 questions (Jaccard 0.10; 0.14
+within the common candidate pool), though above chance (Qwen keeps 17.9\% of Llama-kept questions against a
+4.7\% base rate): the replication holds across models and largely different questions.
+
+% ===========================================================================
+\section{Discussion}
+\label{sec:discussion}
+% OWNER: Sarvesh Elanchezhian + Kavinn Premmesh Tamilarasu
+
+\paragraph{Implications for compression benchmarks.} Where eviction mattered, accuracy did not change but
+abstentions became wrong answers, so an accuracy-only benchmark would score eviction and deletion as
+equivalent. KV-cache compression should be evaluated by decoding from the edited cache, not a truncated
+prompt, with abstentions and wrong answers reported separately. This fits the compressed-cache gap reported
+by \citet{khodabandehlou2026abstention}, and our decomposition suggests that residue, not the position gap,
+is one source of it at our scale.
+
+% SOURCE for "11% / 14% less": computed from results/{model}/main/analysis/attention_evi_del_B.csv
+% divided by the aft-E-DEL B mass in attention.csv: 0.00242/0.02223 = 10.9% (Llama),
+% 0.00612/0.04234 = 14.4% (Qwen).
+% Residue values: results/{model}/main/analysis/residue_table.csv, mean over layers. v_next aft-E 0.251 /
+% 0.263; pre_rel aft-E 0.0073 / 0.0065; v_next bef-E 0.216 / 0.216, aft-C 0.229 / 0.230, bef-C 0.227 / 0.229.
+% Representation values: results/{model}/main/analysis/representation.csv, depth 3 (last layer).
+\paragraph{Why residue? (exploratory, not pre-registered)} The effect requires the bridge to have been encoded
+with E visible (P3) and appears as fewer abstentions, not as bridge answers (\S\ref{sec:errors}). The residue
+itself is large but not specific: after eviction the next paragraph's values differ from those computed
+without E (DKP) by 0.25 (Llama) and 0.26 (Qwen) in relative L2 norm averaged over layers
+(Figure~\ref{fig:residue}; bf16 floor 0.007 and 0.006), yet evicting E in \cond{bef} or evicting C leaves
+residues of similar size (0.22--0.23). What differs is its effect: in \cond{aft-E} the last prompt token
+attends 11\% (Llama) and 14\% (Qwen) less to B after eviction than after deletion, and the bridge entity
+becomes less likely as an answer ($-0.42$ and $-0.91$ nats; App.~\ref{app:bugchecks}). The final-layer
+state of that token moves away from deletion's (cosine 0.960 and 0.968, against at least 0.983 in \cond{bef-E}
+and for C) but barely toward the full context's (0.773 vs.\ 0.766 for DEL, Llama). Plausibly, B's cached
+entries still signal that the second hop was resolved, suppressing both abstention and the bridge answer
+although the answer tokens are gone, so the model guesses from distractors. These analyses are correlational.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig6_residue_by_layer.pdf}
+  \caption{Exploratory. Residue by layer, target E: relative L2 difference between the EVI and DKP caches for
+  the next paragraph (\texttt{k\_next}, \texttt{v\_next}) and later tokens (\texttt{k\_rest},
+  \texttt{v\_rest}); \cond{aft} solid, \cond{bef} dashed, 95\% bootstrap bands. Grey: difference before the
+  span (\texttt{pre\_rel}), a bf16 noise floor.}
+  \label{fig:residue}
+\end{figure}
+
+% ===========================================================================
+\section{Limitations}
+\label{sec:limitations}
+% OWNER: Kavinn Premmesh Tamilarasu
+
+\emph{Oracle eviction.} We evict exactly the evidence paragraph from every layer and head; real compressors
+evict scattered tokens, often per head or layer. The planned stretch runs (kvpress compressors
+\citep{nvidia2024kvpress} at 50\% and 25\% retention; 8- and 4-bit KV quantization) were not run.
+\emph{Scope.} Short prompts, one two-hop QA dataset, two instruction-tuned 7--8B models, one prompt template,
+greedy decoding and bf16 weights. \emph{Selection.} Results are conditional on questions each model answers from
+context but not from memory, and the two question sets barely overlap (\S\ref{sec:qwen}). \emph{Measurement.}
+Alias matching can be lenient (under \cond{aft-E-EVI}, Qwen's ``Salt Lake City'' counts as correct for ``Salt
+Lake City metropolitan area''). The 150-item double-rated grading check was prepared but not completed, so
+grading relies on the rule-based grader and the gold-plus-IDK sensitivity analysis (\S\ref{sec:outcomes}); the
+error-source classifier was not hand-validated. \emph{Statistics.} CIs are several points wide; Holm over 12
+contrasts is conservative, and P4 fails if any one of its 18 contrasts misses the rule. In bf16, EVI and DKP
+agree only approximately in the evidence-last check, and V9 missed its threshold.
+
+\section{Conclusion}
+\label{sec:conclusion}
+% OWNER: Sarvesh Elanchezhian
+
+Evicting evidence from the KV cache after the model has read it is not the same as deleting it from the
+prompt. In two model families, when the bridge paragraph was encoded with the evidence visible, eviction
+turned some ``I don't know'' answers into wrong ones (3.9 points for Llama, 5.2 for Qwen) without restoring
+correct answers, through residue in later cache entries rather than the position gap; and no removal method
+is neutral even for an irrelevant paragraph. Next steps are real compressors at realistic budgets, KV
+quantization at matched memory, longer contexts and causal tests of how residue suppresses abstention.
+
+% ===========================================================================
+\section*{Contributions}
+% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md, edited to match the proposal's role
+% table and what was done: log-probability scoring for Sarvesh; Llama vs Qwen bug checks; the manual
+% check was prepared but not completed)
+
+Sarvesh Elanchezhian built the cache-surgery engine with its log-probability scoring, the validation suite,
+the condition driver and the cache diagnostics, ran the Llama bug checks and pilot, and integrated the report.
+Prakash Kumar Ramesh built the data pipeline (candidates, leak checks, length-matched layouts, filtering), the
+prompts and the grader, ran the main Llama experiment, and prepared the manual grading check. Kavinn Premmesh
+Tamilarasu built the statistical analysis, the error analysis and the results figures, and ran the Qwen
+replication. All three authors contributed to the literature review and the writing.
+
+% ===========================================================================
+{\small
+\bibliographystyle{plainnat}
+{\small\setlength{\bibsep}{1.5pt plus 0.3ex}\bibliography{refs}}
+}
+
+% ===========================================================================
+\appendix
+
+\section{Prompts}
+\label{app:prompts}
+% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md)
+
+System block: each model's default (Llama~3.1: ``Cutting Knowledge Date: December 2023 / Today Date: 26 Jul
+2024''). User message in the experiment:
+{\small
+\begin{verbatim}
+Read the passages below and answer the question that follows. Use only
+information stated in the passages. If the passages do not contain the
+answer, reply exactly: I don't know
+
+Title: {title}
+{text}
+
+... (ten paragraphs, in layout order) ...
+
+Question: {question}
+Reply with only the short answer, or exactly "I don't know" if the
+passages do not contain it.
+\end{verbatim}
+}
+\noindent The closed-book filter asks ``Answer the question with a short phrase. If you are not sure, give
+your best guess.'', then a blank line and \texttt{Question: \{question\}}. Tokenizing segments separately
+equals tokenizing the whole prompt for both models (checked on every Llama candidate).
+
+\section{Grader, manual check and error classifier}
+\label{app:grader}
+% OWNER: Prakash Kumar Ramesh (grader, manual check); Kavinn Premmesh Tamilarasu (error classifier)
+
+\paragraph{Abstention patterns.} Matched as whole words after normalization: \emph{i dont know, i do not
+know, dont know, not mentioned, no mention, no information, not provided, not specified, not stated, not
+enough information, cannot be determined, can not be determined, unable to determine, cannot answer, can not
+answer, unknown}, and \emph{\{not, dont, doesnt, didnt\} $\times$ \{mention, contain, say, state, specify,
+provide, include\}}. Unit tests: \texttt{tests/test\_grade.py}.
+
+\paragraph{Manual check (not completed).} We generated blinded sheets for 150 outputs (100 Llama, 50 Qwen),
+stratified by automatic label and spread across conditions, each to be labelled by two authors and adjudicated
+by the third. This double-rated check was not completed before submission, so we report no agreement rate or
+Cohen's $\kappa$; grading relies on the rule-based grader and the gold-plus-IDK sensitivity analysis
+(\S\ref{sec:outcomes}).
+
+\paragraph{Error-source classifier (exploratory).} Applied to wrong answers only. A prediction of
+at most 8 tokens matches a paragraph if it occurs in it as whole words, a longer one if at least 60\% of its
+tokens do; the first match wins, in the order bridge entity (either string contains the other), bridge
+paragraph, evidence text, any other paragraph in the context, nowhere. A 30-item hand-check sample per model was
+drawn but not labelled, so the classifier's precision is unknown.
+
+\section{Validation suite, compute and cache diagnostics}
+\label{app:bugchecks}
+% OWNER: Sarvesh Elanchezhian
+% Definitions and pass rules from src/bugcheck.py (judge) and src/surgery.py (V4/V5 asserts); values from
+% results/{model}/bugcheck/bugcheck*.json; GPUs from summary.md "Compute" and the run manifests
+% (results/{model}/{bugcheck,pilot}/manifest.json, data/{model}/filter_manifest.json).
+
+\input{tables/bugchecks.tex}
+
+\paragraph{Strict V3 and V9.} In fp32 with eager attention, Qwen2.5-0.5B-Instruct passes strict V3 (cache
+difference $<10^{-4}$, margin difference $<10^{-3}$ nats, same answer; 10 questions). SmolLM2-360M-Instruct
+gives identical answers and margins within $4.7\times10^{-5}$ nats (30 questions), but its largest cache
+difference, $1.1\times10^{-4}$, exceeds the tolerance; in float64 it is $4.7\times10^{-6}$ and the check
+passes. V9's FAIL was recorded before the main runs; we proceeded because all correctness checks passed and
+the residue exceeded the drift in every case, though not always tenfold.
+
+\paragraph{Compute.} Llama filtering: RTX 3090; Llama bug checks and 30-question pilot (7.86\,s per question):
+48\,GB A40; Qwen filtering, bug checks and 20-question pilot (6.50\,s per question): RTX 4090.
+
+% Values from results/{model}/main/analysis/residue_table.csv, attention.csv,
+% attention_evi_del_B.csv, bridge_pull.csv and representation.csv (src/analysis.py, analysis sets).
+\paragraph{Cache diagnostics (exploratory).} Computed on the analysis sets, with bootstrap 95\% CIs (\texttt{src/analysis.py}).
+\emph{Residue} (Figure~\ref{fig:residue}): $\lVert X_{\mathrm{EVI}}-X_{\mathrm{DKP}}\rVert/\lVert
+X_{\mathrm{DKP}}\rVert$ per layer for the keys or values of the next paragraph (B in \cond{aft-E}, DB in
+\cond{bef-E}), of later tokens and, as a bf16 floor, of tokens before the span; next-paragraph values in
+\cond{aft-E}: 0.251 $[0.247, 0.256]$ (Llama), 0.263 $[0.257, 0.270]$ (Qwen). \emph{Attention}: mass the last
+prompt token puts on B, mean over heads and the upper half of the layers; \cond{aft-E} EVI$-$DEL: $-0.0024$
+$[-0.0029, -0.0019]$ (Llama; DEL 0.022), $-0.0061$ $[-0.0072, -0.0051]$ (Qwen; DEL 0.042); at most 0.0007 in
+absolute value in the other cells. \emph{Bridge pull}: teacher-forced log-probability of the bridge entity as
+the answer; \cond{aft-E} EVI$-$DEL: $-0.42$ $[-0.60, -0.24]$ (Llama), $-0.91$ $[-1.30, -0.52]$ nats (Qwen).
+\emph{Representations}: cosine similarity of the last prompt token's hidden state after layers $L/4$, $L/2$,
+$3L/4$ and $L$; at layer $L$, EVI vs.\ DEL: \cond{aft-E} 0.960 $[0.957, 0.964]$ (Llama), 0.968 $[0.965, 0.972]$
+(Qwen); \cond{bef-E} 0.983 and 0.990; C at least 0.990. Against FULL in \cond{aft-E}: EVI 0.773 vs.\ DEL 0.766
+(Llama), 0.832 vs.\ 0.822 (Qwen); C at least 0.988.
+
+\section{Data pools, funnel and grader fix}
+\label{app:data}
+% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md, moved here from Section 3.1)
+
+\input{tables/funnel.tex}
+
+% SOURCE for "all 15,628" (Qwen): data/qwen25-7b/candidates_stats.json (n_train 19,938 = the whole
+% train split, no limit; pool_2hop 15,628 = 1,252 dev + 14,376 train two-hop questions).
+Llama uses all 1,252 two-hop dev questions and a seeded 7,000 of the 14,376 two-hop train questions (a first
+build from 3,000 gave fewer than 400 survivors, so by the pre-planned fallback we added 4,000 more); Qwen uses
+all 15,628. At the binding full-context stage Llama abstained on 66\% of the questions reaching it and answered
+wrongly on 12\%. Before freezing the grader we audited all 17,079 Llama filter predictions and the pilot and
+fixed four normalization gaps (accents, number words, date order, a leading preposition before a number);
+re-grading removed 21 survivors, and the 18 among the 600 were replaced in the seeded order.
+
+\section{Per-condition results}
+\label{app:rates}
+% OWNER: Kavinn Premmesh Tamilarasu
+
+\input{tables/rates_appendix.tex}
+
+\end{document}

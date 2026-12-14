@@ -20,7 +20,8 @@ three methods, plus full-context baselines) on Llama 3.1 8B Instruct and Qwen2.5
 answers than deleting it, and the difference comes from residue, not the position gap
 (Llama: residue +4.1 pts [1.7, 6.5], gap -0.2; Qwen: residue +5.8 pts [3.0, 8.6], gap -0.6).
 All numbers: [`results/summary.md`](results/summary.md); pre-registered verdicts:
-[`results/verdicts.md`](results/verdicts.md); figures: [`figures/`](figures/).
+[`results/verdicts.md`](results/verdicts.md); figures: [`figures/`](figures/); final report:
+[`report/Report.pdf`](report/Report.pdf).
 
 ## Repository layout
 
@@ -46,7 +47,8 @@ src/
   manual_sheet.py   blinded manual-grading sheets and agreement
   make_mock.py      synthetic graded data with planted effects (tests the statistics)
   stretch.py        kvpress / KV-quantization runner (stretch goal, not run; needs kvpress)
-results/{model}/{run}/  raw.jsonl, graded.jsonl, diag.jsonl, manifest.json, progress.csv, stats/
+results/{model}/{run}/  raw.jsonl, graded.jsonl, diag.jsonl, manifest.json, progress.csv, stats/, analysis/
+report/             final report (NeurIPS 2026 LaTeX source, tables, figures, Report.pdf)
 pod/                scripts used on the RunPod GPU pods (setup, filtering, checks, main runs)
 scripts/            collect.sh (validate + checksum + bundle a run), autosave.sh
 tests/              unit tests (prompts, grader, data build, statistics, error analysis, Qwen template checks)

@@ -1,0 +1,30 @@
+% Validation suite V1-V9. Definitions and pass rules from src/bugcheck.py (judge) and the V4/V5 asserts
+% in src/surgery.py (run_question); bf16 values from results/{llama31-8b,qwen25-7b}/bugcheck/bugcheck.json
+% (30 questions per model; V1/V6 use the first 5, V8 the first 3, V9 the first 10). V7 is not in
+% bugcheck.py: it is the share of filtered questions that the engine answers correctly in both FULL
+% conditions (N analysed / N filtered in results/summary.md).
+% SOURCE for 97.8% and 84.6%: 587/600 and 466/551 (summary.md), computed.
+% SOURCE for the V2 medians: bugcheck.json, median over questions of max_diff and of noise_floor
+% (0.375 / 0.411 Llama, 0.500 / 0.469 Qwen), computed.
+\begin{table}[ht]
+  \caption{Validation suite (\texttt{src/bugcheck.py}) in bf16, 30 filtered questions per model unless stated;
+  V7 comes from the main runs.}
+  \label{tab:bugchecks}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.05in}>{\raggedright\arraybackslash}p{0.82in}>{\raggedright\arraybackslash}p{0.82in}@{}}
+    \toprule
+    Check & What is compared (pass rule) & Llama 3.1 8B & Qwen2.5-7B \\
+    \midrule
+    V1 & Evicting an empty span leaves the logits unchanged (difference $=0$; 5 questions) & PASS (5/5) & PASS (5/5) \\
+    V2 & Engine DEL vs.\ a plain forward pass: same top-1 token in $\geq n-1$ cases; median max.\ logit difference $<\max(0.25,\,2\times$ drift$)$ & PASS (0.38 vs.\ 0.41) & PASS (0.50 vs.\ 0.47) \\
+    V3 & Evidence-last layout: EVI and DKP give the same greedy answer in $\geq n-1$ cases & PASS (30/30) & PASS (29/30) \\
+    V4--V5 & Question start and cache length after eviction, asserted on every question & PASS & PASS \\
+    V6 & DKP with an empty span reproduces the full prefill's logits exactly (5 questions) & PASS (5/5) & PASS (5/5) \\
+    V7 & Engine FULL correct in both orders (the analysis set; no threshold) & 587/600 & 466/551 \\
+    V8 & A question run twice gives identical rows (3 questions) & PASS (3/3) & PASS (3/3) \\
+    V9 & Residue after E $\geq 10\times$ the largest drift before E (\texttt{aft}; 10 questions) & FAIL (8/10; min.\ $6.5\times$) & FAIL (0/10; $2.9$--$9.1\times$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
