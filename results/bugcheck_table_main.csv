@@ -1,0 +1,25 @@
+model,suite,check,pass,detail
+llama31-8b,bf16,V3,True,"max_kv_diff=5.62e+00, margin_diff=6.39e-01, same_pred=30/30"
+llama31-8b,bf16,V1,True,max_diff=0.0
+llama31-8b,bf16,V2,True,"same_top1=30/30, median_max_diff=0.375, median_noise_floor=0.411"
+llama31-8b,bf16,V4_V5,True,
+llama31-8b,bf16,V6,True,max_diff=0.0
+llama31-8b,bf16,V8,True,identical=3/3
+llama31-8b,bf16,V9,False,min_ratio=6.5
+llama31-8b,bf16,ALL_PASS,False,
+llama31-8b,main,seconds_per_question,,"mean=8.38, peak_mem_mb=17277"
+llama31-8b,main,FULL correct,,0.989
+llama31-8b,main,C-removal correct,,0.943
+llama31-8b,main,E-DEL correct,,0.035
+qwen25-7b,bf16,V3,True,"max_kv_diff=9.19e+00, margin_diff=1.09e+00, same_pred=29/30"
+qwen25-7b,bf16,V1,True,max_diff=0.0
+qwen25-7b,bf16,V2,True,"same_top1=30/30, median_max_diff=0.500, median_noise_floor=0.469"
+qwen25-7b,bf16,V4_V5,True,
+qwen25-7b,bf16,V6,True,max_diff=0.0
+qwen25-7b,bf16,V8,True,identical=3/3
+qwen25-7b,bf16,V9,False,min_ratio=2.9
+qwen25-7b,bf16,ALL_PASS,False,
+qwen25-7b,main,seconds_per_question,,"mean=7.32, peak_mem_mb=15461"
+qwen25-7b,main,FULL correct,,0.911
+qwen25-7b,main,C-removal correct,,0.841
+qwen25-7b,main,E-DEL correct,,0.041
