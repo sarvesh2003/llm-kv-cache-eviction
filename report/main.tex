@@ -94,7 +94,7 @@ alone; and (iii) two qualifications: removing an unrelated paragraph is not neut
 answers come mostly from distractors (exploratory).
 
 % ===========================================================================
-\section{Related work}
+\section{Literature review}
 \label{sec:related}
 
 % OWNER: Sarvesh Elanchezhian (KV eviction: H2O, SnapKV, KVzip; RoPE)
@@ -120,7 +120,7 @@ examples. Their controlled-deletion experiments remove evidence from the \emph{i
 evidence \emph{evicted from the cache} after being read behaves the same way.
 
 % ===========================================================================
-\section{Method}
+\section{Methodology}
 \label{sec:method}
 
 \subsection{Task, data and filtering}
@@ -292,7 +292,7 @@ not into correct ones.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.92\linewidth]{figures/fig2_outcomes_llama31-8b.pdf}
+  \includegraphics[width=0.85\linewidth]{figures/fig2_outcomes_llama31-8b.pdf}
   \caption{Outcomes by condition for Llama~3.1~8B Instruct ($N=587$; CIs for the wrong-answer rate). Only
   \cond{aft-E-EVI} adds wrong answers; removing C leaves fewer abstentions under EVI. Qwen:
   Table~\ref{tab:rates}.}
@@ -311,7 +311,7 @@ the gap CI rules out increases in the wrong-answer rate above 1.4 points.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/fig3_decomposition.pdf}
+  \includegraphics[width=0.85\linewidth]{figures/fig3_decomposition.pdf}
   \caption{Residue (EVI$-$DKP) and gap (DKP$-$DEL) effects on the wrong-answer and IDK rates (points, 95\%
   CIs). Only the residue for E in \cond{aft} raises wrong answers; for C, eviction lowers IDK.}
   \label{fig:decomp}
@@ -333,7 +333,7 @@ needs for the first hop, not a distractor.
 % OWNER: Kavinn Premmesh Tamilarasu
 
 Removing the control C leaves most answers correct (Llama: 89.9--98.1\% correct, at most 1.4\% wrong), but
-P4 is not supported: only 4 of Llama's 18 control contrasts meet its rule. Eviction makes the model abstain
+P4 is not supported: only 4 of Llama's 18 control contrasts meet its rule. Unexpectedly, eviction makes the model abstain
 less and answer correctly more than deletion does: in \cond{bef}, IDK falls from 8.9\% (DEL) to 1.5\% (EVI),
 $-7.3$ points $[-9.7, -4.9]$ (5/48, $\pH < .001$), and the correct rate rises by $+8.2$ $[+5.8, +10.6]$; in
 \cond{aft} the same contrasts are $-3.6$ and $+4.4$ points (both $\pH \leq 0.002$). Wrong-answer effects are
@@ -360,7 +360,7 @@ than abstaining, consistent with eviction not restoring correct answers.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.92\linewidth]{figures/fig4_margins.pdf}
+  \includegraphics[width=0.85\linewidth]{figures/fig4_margins.pdf}
   \caption{Mean margin $\log p(\text{gold})-\log p(\text{IDK})$ per condition (nats, 95\% bootstrap CIs) for
   Llama (left) and Qwen (right). With E removed it is strongly negative under every method; eviction moves it
   toward the gold answer by about one nat.}
@@ -384,7 +384,7 @@ different questions, and the classifier was not hand-validated.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.9\linewidth]{figures/fig5_error_sources.pdf}
+  \includegraphics[width=0.85\linewidth]{figures/fig5_error_sources.pdf}
   \caption{Exploratory. Sources of wrong answers when E is removed, as a share of each condition's wrong
   answers ($n$ above bars), for Llama (left) and Qwen (right), assigned by string matching. Under
   \cond{aft-E-EVI} the distractor share grows and the bridge share shrinks.}
@@ -417,8 +417,7 @@ within the common candidate pool), though above chance (Qwen keeps 17.9\% of Lla
 
 \paragraph{Implications for compression benchmarks.} Where eviction mattered, accuracy did not change but
 abstentions became wrong answers, so an accuracy-only benchmark would score eviction and deletion as
-equivalent. KV-cache compression should be evaluated by decoding from the edited cache, not a truncated
-prompt, with abstentions and wrong answers reported separately. This fits the compressed-cache gap reported
+equivalent; abstentions and wrong answers should be reported separately. This fits the compressed-cache gap reported
 by \citet{khodabandehlou2026abstention}, and our decomposition suggests that residue, not the position gap,
 is one source of it at our scale.
 
@@ -443,7 +442,7 @@ although the answer tokens are gone, so the model guesses from distractors. Thes
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.85\linewidth]{figures/fig6_residue_by_layer.pdf}
+  \includegraphics[width=0.8\linewidth]{figures/fig6_residue_by_layer.pdf}
   \caption{Exploratory. Residue by layer, target E: relative L2 difference between the EVI and DKP caches for
   the next paragraph (\texttt{k\_next}, \texttt{v\_next}) and later tokens (\texttt{k\_rest},
   \texttt{v\_rest}); \cond{aft} solid, \cond{bef} dashed, 95\% bootstrap bands. Grey: difference before the
@@ -468,9 +467,11 @@ mismatches are answers it marks wrong that people accept, so it overcounts wrong
 cannot show whether this differs by condition (App.~\ref{app:grader}). The error-source classifier was not
 hand-validated. \emph{Statistics.} CIs are several points wide; Holm over 12
 contrasts is conservative, and P4 fails if any one of its 18 contrasts misses the rule. In bf16, EVI and DKP
-agree only approximately in the evidence-last check, and V9 missed its threshold.
+agree only approximately in the evidence-last check, and V9 missed its threshold. \emph{With more time} we
+would use one question set that both models answer, run the strict EVI\,=\,DKP check in fp32 on the 8B
+models, hand-check the error classifier, and enlarge the manual check, stratified by condition.
 
-\section{Conclusion}
+\section{Conclusion and future work}
 \label{sec:conclusion}
 % OWNER: Sarvesh Elanchezhian
 
@@ -478,8 +479,15 @@ Evicting evidence from the KV cache after the model has read it is not the same 
 prompt. In two model families, when the bridge paragraph was encoded with the evidence visible, eviction
 turned some ``I don't know'' answers into wrong ones (3.9 points for Llama, 5.2 for Qwen) without restoring
 correct answers, through residue in later cache entries rather than the position gap; and no removal method
-is neutral even for an irrelevant paragraph. Next steps are real compressors at realistic budgets, KV
-quantization at matched memory, longer contexts and causal tests of how residue suppresses abstention.
+is neutral even for an irrelevant paragraph. Accuracy at a cache budget can therefore hide a shift from
+abstentions to wrong answers, so compression should be evaluated by decoding from the edited cache, not a
+truncated prompt.
+
+Next, we would (i) replace oracle eviction with kvpress compressors (e.g., SnapKV) at 50\% and 25\% retention
+and compare 8- and 4-bit KV quantization at matched memory; (ii) use longer contexts and more hops; (iii) test
+residue causally, by re-encoding only the bridge paragraph after eviction and checking whether abstentions
+return; and (iv) test whether compression-aware abstention training \citep{khodabandehlou2026abstention}
+removes the effect.
 
 % ===========================================================================
 \section*{Contributions}
@@ -535,8 +543,7 @@ equals tokenizing the whole prompt for both models (checked on every Llama candi
 
 \paragraph{Abstention patterns.} Matched as whole words after normalization: \emph{i dont know, i do not
 know, dont know, not mentioned, no mention, no information, not provided, not specified, not stated, not
-enough information, cannot be determined, can not be determined, unable to determine, cannot answer, can not
-answer, unknown}, and \emph{\{not, dont, doesnt, didnt\} $\times$ \{mention, contain, say, state, specify,
+enough information, cannot / can not be determined, unable to determine, cannot / can not answer, unknown}, and \emph{\{not, dont, doesnt, didnt\} $\times$ \{mention, contain, say, state, specify,
 provide, include\}}. Unit tests: \texttt{tests/test\_grade.py}.
 
 \paragraph{Manual check.} We drew 150 outputs from the analysis set (100 Llama, 50 Qwen; 51 correct, 50 IDK and
@@ -568,10 +575,9 @@ drawn but not labelled, so the classifier's precision is unknown.
 
 \paragraph{Strict V3 and V9.} In fp32 with eager attention, Qwen2.5-0.5B-Instruct passes strict V3 (cache
 difference $<10^{-4}$, margin difference $<10^{-3}$ nats, same answer; 10 questions). SmolLM2-360M-Instruct
-gives identical answers and margins within $4.7\times10^{-5}$ nats (30 questions), but its largest cache
-difference, $1.1\times10^{-4}$, exceeds the tolerance; in float64 it is $4.7\times10^{-6}$ and the check
-passes. V9's FAIL was recorded before the main runs; we proceeded because all correctness checks passed and
-the residue exceeded the drift in every case, though not always tenfold.
+gives identical answers and margins within $4.7\times10^{-5}$ nats (30 questions), but a largest cache
+difference of $1.1\times10^{-4}$ ($4.7\times10^{-6}$ in float64, which passes). V9 failed before the main
+runs; we proceeded because all correctness checks passed and the residue always exceeded the drift.
 
 \paragraph{Compute.} Llama filtering: RTX 3090; Llama bug checks and 30-question pilot (7.86\,s/question):
 A40; Qwen filtering, bug checks and 20-question pilot (6.50\,s/question): RTX 4090.
@@ -591,25 +597,23 @@ the answer; \cond{aft-E} EVI$-$DEL: $-0.42$ $[-0.60, -0.24]$ (Llama), $-0.91$ $[
 \cond{aft-E} 0.960 $[0.957, 0.964]$ (Llama), 0.968 $[0.965, 0.972]$ (Qwen), \cond{bef-E} 0.983 and 0.990, C
 at least 0.990; against FULL in \cond{aft-E}, EVI 0.773 and 0.832, DEL 0.766 and 0.822.
 
-\section{Data pools, funnel and grader fix}
+\section{Data pools, funnel, grader fix and per-condition results}
 \label{app:data}
+\label{app:rates}
 % OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md, moved here from Section 3.1)
 
 \input{tables/funnel.tex}
 
 % SOURCE for "all 15,628" (Qwen): data/qwen25-7b/candidates_stats.json (n_train 19,938 = the whole
 % train split, no limit; pool_2hop 15,628 = 1,252 dev + 14,376 train two-hop questions).
-Llama uses all 1,252 two-hop dev questions and a seeded 7,000 of the 14,376 two-hop train questions (a first
-build from 3,000 gave fewer than 400 survivors, so by the pre-planned fallback we added 4,000 more); Qwen uses
+Llama uses all 1,252 two-hop dev questions and a seeded 7,000 of the 14,376 two-hop train questions (3,000 first,
+then 4,000 more by the pre-planned fallback when the first build gave fewer than 400 survivors); Qwen uses
 all 15,628. At the binding full-context stage Llama abstained on 66\% of the questions reaching it and answered
 wrongly on 12\%. Before freezing the grader we audited all 17,079 Llama filter predictions and the pilot and
 fixed four normalization gaps (accents, number words, date order, a leading preposition before a number);
 re-grading removed 21 survivors, and the 18 among the 600 were replaced in the seeded order.
 
-\section{Per-condition results}
-\label{app:rates}
-% OWNER: Kavinn Premmesh Tamilarasu
-
+% Per-condition results (OWNER: Kavinn Premmesh Tamilarasu)
 \input{tables/rates_appendix.tex}
 
 \end{document}
