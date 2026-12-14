@@ -17,11 +17,11 @@
     \toprule
     Check & What is compared (pass rule) & Llama 3.1 8B & Qwen2.5-7B \\
     \midrule
-    V1 & Evicting an empty span leaves the logits unchanged (difference $=0$; 5 questions) & PASS (5/5) & PASS (5/5) \\
+    V1 & Evicting an empty span leaves logits unchanged (5 questions) & PASS (5/5) & PASS (5/5) \\
     V2 & Engine DEL vs.\ a plain forward pass: same top-1 token in $\geq n-1$ cases; median max.\ logit difference $<\max(0.25,\,2\times$ drift$)$ & PASS (0.38 vs.\ 0.41) & PASS (0.50 vs.\ 0.47) \\
-    V3 & Evidence-last layout: EVI and DKP give the same greedy answer in $\geq n-1$ cases & PASS (30/30) & PASS (29/30) \\
-    V4--V5 & Question start and cache length after eviction, asserted on every question & PASS & PASS \\
-    V6 & DKP with an empty span reproduces the full prefill's logits exactly (5 questions) & PASS (5/5) & PASS (5/5) \\
+    V3 & Evidence last: EVI and DKP give the same answer in $\geq n-1$ cases & PASS (30/30) & PASS (29/30) \\
+    V4--V5 & Question start and cache length after eviction (all questions) & PASS & PASS \\
+    V6 & Empty-span DKP reproduces the full prefill's logits (5 questions) & PASS (5/5) & PASS (5/5) \\
     V7 & Engine FULL correct in both orders (the analysis set; no threshold) & 587/600 & 466/551 \\
     V8 & A question run twice gives identical rows (3 questions) & PASS (3/3) & PASS (3/3) \\
     V9 & Residue after E $\geq 10\times$ the largest drift before E (\texttt{aft}; 10 questions) & FAIL (8/10; min.\ $6.5\times$) & FAIL (0/10; $2.9$--$9.1\times$) \\

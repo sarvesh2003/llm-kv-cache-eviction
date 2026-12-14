@@ -459,9 +459,10 @@ evict scattered tokens, often per head or layer. The planned stretch runs (kvpre
 greedy decoding and bf16 weights. \emph{Selection.} Results are conditional on questions each model answers from
 context but not from memory, and the two question sets barely overlap (\S\ref{sec:qwen}). \emph{Measurement.}
 Alias matching can be lenient (under \cond{aft-E-EVI}, Qwen's ``Salt Lake City'' counts as correct for ``Salt
-Lake City metropolitan area''). The 150-item double-rated grading check was prepared but not completed, so
-grading relies on the rule-based grader and the gold-plus-IDK sensitivity analysis (\S\ref{sec:outcomes}); the
-error-source classifier was not hand-validated. \emph{Statistics.} CIs are several points wide; Holm over 12
+Lake City metropolitan area''). The grader matched the human consensus on 90.7\% of 150 outputs, but most
+mismatches are answers it marks wrong that people accept, so it overcounts wrong answers somewhat; 150 items
+cannot show whether this differs by condition (App.~\ref{app:grader}). The error-source classifier was not
+hand-validated. \emph{Statistics.} CIs are several points wide; Holm over 12
 contrasts is conservative, and P4 fails if any one of its 18 contrasts misses the rule. In bf16, EVI and DKP
 agree only approximately in the evidence-last check, and V9 missed its threshold.
 
@@ -479,8 +480,8 @@ quantization at matched memory, longer contexts and causal tests of how residue 
 % ===========================================================================
 \section*{Contributions}
 % OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md, edited to match the proposal's role
-% table and what was done: log-probability scoring for Sarvesh; Llama vs Qwen bug checks; the manual
-% check was prepared but not completed)
+% table and what was done: log-probability scoring for Sarvesh; Llama vs Qwen bug checks; Prakash led
+% the manual check)
 
 Sarvesh Elanchezhian built the cache-surgery engine with its log-probability scoring, the validation suite,
 the condition driver and the cache diagnostics, ran the Llama bug checks and pilot, and integrated the report.
@@ -534,32 +535,17 @@ enough information, cannot be determined, can not be determined, unable to deter
 answer, unknown}, and \emph{\{not, dont, doesnt, didnt\} $\times$ \{mention, contain, say, state, specify,
 provide, include\}}. Unit tests: \texttt{tests/test\_grade.py}.
 
-\paragraph{Manual check.} We drew 150 outputs from the analysis set (100 Llama, 50 Qwen), stratified by
-automatic label (51 correct, 50 IDK, 49 wrong) and spread across conditions. Two authors labelled each output,
-blind to its condition and automatic label. They agreed on 138 items (92\%, Cohen's $\kappa = 0.88$). The 12
-disagreements were settled with tiebreak labels proposed by an LLM assistant and approved by the team, not by
-an independent third rater. With these, the consensus matches the grader on 136 of 150 items (90.7\%; Llama
-90/100, Qwen 46/50), just above the 90\% threshold we set in advance. The grader agrees with 6 of the 12
-tiebreaks, so other tiebreaks would put agreement anywhere from 86.7\% to 94.7\%.
-
-\begin{center}\small
-\begin{tabular}{lrrr}
-\toprule
-Consensus $\backslash$ grader & correct & IDK & wrong \\
-\midrule
-correct & 49 & 0 & 11 \\
-IDK & 0 & 50 & 1 \\
-wrong & 2 & 0 & 37 \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\noindent Of the 14 mismatches, 11 are outputs people judged correct that the grader marked wrong, mostly
-answers more or less specific than the gold (``Norton, Kansas'' for Norton County, ``1763'' for 10 February
-1763, ``East London'' for Leyton). The grader therefore overcounts wrong answers; 150 items are too few to
-tell whether this differs by condition. Two go the other way: a short prediction that covers half of a gold
-alias passes the alias rule (``New York'' for ``Rockland County, New York''). One output that only rules out a
-candidate (``Ralph Gonsalves is not the answer.'') was judged IDK rather than wrong.
+\paragraph{Manual check.} We drew 150 outputs from the analysis set (100 Llama, 50 Qwen; 51 correct, 50 IDK and
+49 wrong by the grader), spread across conditions. Two authors labelled each, blind to condition and automatic
+label, and agreed on 138 (92\%, Cohen's $\kappa = 0.88$). The 12 disagreements were settled with tiebreak
+labels proposed by an LLM assistant and approved by the team, not by an independent third rater. The consensus
+then matches the grader on 136 of 150 items (90.7\%; Llama 90/100, Qwen 46/50), just above our pre-set 90\%
+threshold; the grader agrees with 6 of the 12 tiebreaks, so other tiebreaks would give 86.7--94.7\%. Of the 14
+mismatches, 11 are outputs people judged correct that the grader marked wrong, mostly answers more or less
+specific than the gold (``Norton, Kansas'' for Norton County, ``1763'' for 10 February 1763), so the grader
+overcounts wrong answers; 150 items cannot show whether this differs by condition. In two, a short prediction
+covering half of a gold alias passes the alias rule (``New York'' for ``Rockland County, New York''); one
+output that only rules out a candidate was judged IDK, not wrong.
 
 \paragraph{Error-source classifier (exploratory).} Applied to wrong answers only. A prediction of
 at most 8 tokens matches a paragraph if it occurs in it as whole words, a longer one if at least 60\% of its
@@ -583,8 +569,8 @@ difference, $1.1\times10^{-4}$, exceeds the tolerance; in float64 it is $4.7\tim
 passes. V9's FAIL was recorded before the main runs; we proceeded because all correctness checks passed and
 the residue exceeded the drift in every case, though not always tenfold.
 
-\paragraph{Compute.} Llama filtering: RTX 3090; Llama bug checks and 30-question pilot (7.86\,s per question):
-48\,GB A40; Qwen filtering, bug checks and 20-question pilot (6.50\,s per question): RTX 4090.
+\paragraph{Compute.} Llama filtering: RTX 3090; Llama bug checks and 30-question pilot (7.86\,s/question):
+A40; Qwen filtering, bug checks and 20-question pilot (6.50\,s/question): RTX 4090.
 
 % Values from results/{model}/main/analysis/residue_table.csv, attention.csv,
 % attention_evi_del_B.csv, bridge_pull.csv and representation.csv (src/analysis.py, analysis sets).
@@ -597,10 +583,9 @@ prompt token puts on B, mean over heads and the upper half of the layers; \cond{
 $[-0.0029, -0.0019]$ (Llama; DEL 0.022), $-0.0061$ $[-0.0072, -0.0051]$ (Qwen; DEL 0.042); at most 0.0007 in
 absolute value in the other cells. \emph{Bridge pull}: teacher-forced log-probability of the bridge entity as
 the answer; \cond{aft-E} EVI$-$DEL: $-0.42$ $[-0.60, -0.24]$ (Llama), $-0.91$ $[-1.30, -0.52]$ nats (Qwen).
-\emph{Representations}: cosine similarity of the last prompt token's hidden state after layers $L/4$, $L/2$,
-$3L/4$ and $L$; at layer $L$, EVI vs.\ DEL: \cond{aft-E} 0.960 $[0.957, 0.964]$ (Llama), 0.968 $[0.965, 0.972]$
-(Qwen); \cond{bef-E} 0.983 and 0.990; C at least 0.990. Against FULL in \cond{aft-E}: EVI 0.773 vs.\ DEL 0.766
-(Llama), 0.832 vs.\ 0.822 (Qwen); C at least 0.988.
+\emph{Representations}: cosine similarity of the last prompt token's final-layer hidden state; EVI vs.\ DEL:
+\cond{aft-E} 0.960 $[0.957, 0.964]$ (Llama), 0.968 $[0.965, 0.972]$ (Qwen), \cond{bef-E} 0.983 and 0.990, C
+at least 0.990; against FULL in \cond{aft-E}, EVI 0.773 and 0.832, DEL 0.766 and 0.822.
 
 \section{Data pools, funnel and grader fix}
 \label{app:data}
