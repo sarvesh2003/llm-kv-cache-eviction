@@ -62,7 +62,7 @@ questions. Filtering uses batched greedy decoding. The
 full-context stage is the binding one: with all evidence present, Llama abstained on 66% of the
 questions that reached it and answered wrongly on 12%. Our filter therefore selects questions
 Llama can answer from context, so results are conditional on that set (§7). The analysis set re-applies the full-context condition inside the experiment engine
-(§3.4), leaving [[TBD: N analysed]] Llama questions and [[TBD]] Qwen questions.
+(§3.4), leaving 587 Llama questions and 466 Qwen questions.
 
 ## §3.2 Context layouts
 
@@ -100,7 +100,11 @@ the questions labelled correct in both `aft-FULL` and `bef-FULL` by the experime
 validate the grader, two team members independently labelled 150 stratified outputs (100 Llama,
 50 Qwen) blind to condition and automatic label, with a third member settling disagreements.
 Human–human agreement was κ = [[TBD]], and consensus agreed with the grader on [[TBD]]% of items
-(App B).
+(App B). Gold takes precedence by design, so an output that names the gold answer while abstaining
+("Pierce County is not mentioned, but …") counts as correct: 11 of 8,218 analysed Llama outputs and 6 of
+6,524 Qwen outputs. Counting them as IDK instead leaves the primary wrong-answer contrast unchanged
+(aft EVI − DEL: +3.9 points for Llama, +5.2 for Qwen) and shrinks the IDK contrast from −4.4 to −3.6
+points for Llama and from −6.0 to −5.8 for Qwen.
 
 ## §4.1 Models, decoding, versions and compute
 
@@ -117,7 +121,7 @@ own repository".]]
 
 *Compute.* The proposal planned a single A100/H100 via Northeastern HPC or Colab Pro. We instead
 used on-demand RunPod pods with 24 GB GPUs, one per team member (Llama filtering: RTX 3090, PyTorch
-2.8, CUDA 12.9 build; [[TBD: GPU per main run]]). All code was first validated end to end on two small local models with the same
+2.8, CUDA 12.9 build; both main runs: RTX 3090). All code was first validated end to end on two small local models with the same
 architectures (SmolLM2-360M-Instruct for Llama, Qwen2.5-0.5B-Instruct for Qwen). Library versions,
 GPU names and model revisions for every run are recorded in its `manifest.json`.
 
