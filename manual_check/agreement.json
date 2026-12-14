@@ -1,0 +1,34 @@
+{
+  "n_items": 150,
+  "kappa_human_human": 0.8776675275248063,
+  "raw_agreement_human_human": 0.92,
+  "n_adjudicated": 12,
+  "agreement_consensus_vs_grader": 0.9066666666666666,
+  "per_model": {
+    "llama31-8b": {
+      "n": 100,
+      "agreement": 0.9
+    },
+    "qwen25-7b": {
+      "n": 50,
+      "agreement": 0.92
+    }
+  },
+  "confusion_consensus_rows_grader_cols": {
+    "correct": {
+      "correct": 49,
+      "idk": 0,
+      "wrong": 11
+    },
+    "idk": {
+      "correct": 0,
+      "idk": 50,
+      "wrong": 1
+    },
+    "wrong": {
+      "correct": 2,
+      "idk": 0,
+      "wrong": 37
+    }
+  }
+}
