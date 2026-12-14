@@ -4,5 +4,4 @@ results/*/*/tensors/
 .venv/
 plan.md
 PROGRESS.md
-CLAUDE.md
 __pycache__/

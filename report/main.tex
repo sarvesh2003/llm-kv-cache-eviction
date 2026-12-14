@@ -28,8 +28,8 @@
 % Every number in this file comes from results/summary.md, results/verdicts.md, the stats CSVs
 % (results/{model}/main/stats/), results/{model}/data_tables.md, the bug-check JSONs
 % (results/{model}/bugcheck/bugcheck*.json), Sarvesh's analysis tables
-% (results/{model}/main/analysis/*.csv, written by src/analysis.py) or Prakash's section text
-% (report/drafts/prakash_sections.md), with the same rounding. Numbers computed from other
+% (results/{model}/main/analysis/*.csv, written by src/analysis.py) or Prakash's section
+% drafts, with the same rounding. Numbers computed from other
 % files carry a "% SOURCE" comment next to them.
 
 \title{Deleted or Evicted? Does It Matter How Evidence Goes Missing from an LLM's KV Cache?}
@@ -109,7 +109,7 @@ silently removed \citep{lei2026seld}. Because keys are cached after their RoPE r
 eviction leaves the survivors at their original positions with a gap, which our DKP condition isolates.
 
 % OWNER: Prakash Kumar Ramesh (MuSiQue; Compression-Aware Abstention). Text from
-% prakash_sections_updated.md, shortened. Paraphrase checked against the arXiv:2608.29934 abstract and
+% the section draft, shortened. Paraphrase checked against the arXiv:2608.29934 abstract and
 % HTML (2026-12-13): LoRA adapter, over-abstaining prompt-only baselines, controlled deletion on the input.
 \paragraph{MuSiQue and compression-aware abstention.} MuSiQue-Ans \citep{trivedi2022musique} composes
 single-hop questions so that each hop depends on the previous one and names each hop's supporting paragraph,
@@ -125,7 +125,7 @@ evidence \emph{evicted from the cache} after being read behaves the same way.
 
 \subsection{Task, data and filtering}
 \label{sec:data}
-% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md, shortened; pools, stage counts
+% OWNER: Prakash Kumar Ramesh (text from the section draft, shortened; pools, stage counts
 % and the grader-fix audit are in Appendix D)
 
 We use two-hop dev and train questions of MuSiQue-Ans v1.0 (test labels are hidden). From the
@@ -143,7 +143,7 @@ of 587 and 466 questions.
 
 \subsection{Context layouts}
 \label{sec:layouts}
-% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md, lightly edited)
+% OWNER: Prakash Kumar Ramesh (text from the section draft, lightly edited)
 
 Every prompt holds ten unnumbered \texttt{Title: \ldots} paragraphs (numbering would itself reveal a deletion):
 F1 F2 F3 C DB E B F4 F5 F6 in \cond{aft} and F1 F2 F3 C B E DB F4 F5 F6 in \cond{bef}; the bug-check layout
@@ -191,7 +191,7 @@ gives 14 conditions, all run on every question.
 
 \subsection{Outcomes}
 \label{sec:outcomes}
-% OWNER: Prakash Kumar Ramesh (labels; text from prakash_sections_updated.md, shortened: abstention list
+% OWNER: Prakash Kumar Ramesh (labels; text from the section draft, shortened: abstention list
 % in App. B) + Sarvesh Elanchezhian (margin)
 
 The first line of each generation is labelled after normalization (NFKC, straight
@@ -238,7 +238,7 @@ $\pH \geq .05$. Everything else is exploratory and labelled so.
 
 \subsection{Models, decoding, versions and compute}
 \label{sec:models}
-% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md; per-stage GPUs in Appendix C)
+% OWNER: Prakash Kumar Ramesh (text from the section draft; per-stage GPUs in Appendix C)
 
 We study Llama~3.1~8B Instruct \citep{grattafiori2024llama3} (primary) and Qwen2.5-7B-Instruct
 \citep{qwen2024qwen25} (replication) in bf16, their native precision, without weight quantization, using
@@ -491,7 +491,7 @@ removes the effect.
 
 % ===========================================================================
 \section*{Contributions}
-% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md, edited to match the proposal's role
+% OWNER: Prakash Kumar Ramesh (text from the section draft, edited to match the proposal's role
 % table and what was done: log-probability scoring for Sarvesh; Llama vs Qwen bug checks; Prakash led
 % the manual check)
 
@@ -513,7 +513,7 @@ replication, and integrated the report. All three authors contributed to the lit
 
 \section{Prompts}
 \label{app:prompts}
-% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md)
+% OWNER: Prakash Kumar Ramesh (text from the section draft)
 
 System block: each model's default (Llama~3.1: ``Cutting Knowledge Date: December 2023 / Today Date: 26 Jul
 2024''). User message in the experiment:
@@ -600,7 +600,7 @@ at least 0.990; against FULL in \cond{aft-E}, EVI 0.773 and 0.832, DEL 0.766 and
 \section{Data pools, funnel, grader fix and per-condition results}
 \label{app:data}
 \label{app:rates}
-% OWNER: Prakash Kumar Ramesh (text from prakash_sections_updated.md, moved here from Section 3.1)
+% OWNER: Prakash Kumar Ramesh (text from the section draft, moved here from Section 3.1)
 
 \input{tables/funnel.tex}
 
