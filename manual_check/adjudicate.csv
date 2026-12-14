@@ -1,9 +1,9 @@
 ﻿item_id,third_rater,label,question,gold_aliases,prediction
-20,kavinn,,What parts of the country where Ephesus is are characterized by a Mediterranean climate?,Western and Southern coastal regions,"Southern Europe's most emblematic climate is that of the Mediterranean climate, which has become a typically known characteristic of the area. The Mediterranean climate covers much of Portugal"
-42,kavinn,,"What type of school is the university that published the Owen Wister Review, an instance of?",land-grant university | Land-grant university,University
-63,sarvesh,,Who is the current prime minister of the country where Palisadoes is located?,Andrew Holness,Ralph Gonsalves is not the answer.
-77,sarvesh,,What county is Erik Hort's birthplace a part of?,"Rockland County | Rockland County, New York",New York
-88,sarvesh,,In what geographical region can the David McCullough Bridge be found?,Eastern United States,"Pittsburgh, Pennsylvania."
+20,kavinn,wrong,What parts of the country where Ephesus is are characterized by a Mediterranean climate?,Western and Southern coastal regions,"Southern Europe's most emblematic climate is that of the Mediterranean climate, which has become a typically known characteristic of the area. The Mediterranean climate covers much of Portugal"
+42,kavinn,wrong,"What type of school is the university that published the Owen Wister Review, an instance of?",land-grant university | Land-grant university,University
+63,sarvesh,idk,Who is the current prime minister of the country where Palisadoes is located?,Andrew Holness,Ralph Gonsalves is not the answer.
+77,sarvesh,wrong,What county is Erik Hort's birthplace a part of?,"Rockland County | Rockland County, New York",New York
+88,sarvesh,correct,In what geographical region can the David McCullough Bridge be found?,Eastern United States,"Pittsburgh, Pennsylvania."
 106,prakash,idk,What county is William Samuel Verplanck Junior's place of death the seat of?,Knox County,"Knoxville, Tennessee is the city of death, but the county is not stated in the passage."
 109,prakash,wrong,What parts of the country where Ephesus is are characterized by a Mediterranean climate?,Western and Southern coastal regions,"Southern Europe's most emblematic climate is that of the Mediterranean climate, which has become a typically known characteristic of the area. The Mediterranean climate covers much of Portugal"
 116,prakash,wrong,How old do you have to be to drink with a parent in the state where WJQM is located?,18 - 20,19
